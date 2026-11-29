@@ -71,7 +71,7 @@ The skill is a self-contained folder — no dependencies to install, nothing hos
 
 ## Development
 
-Tests: `node tests/test_world_library.mjs`, `node tests/test_social_evidence.mjs`, `node tests/test_modes.mjs`, `python3 -m pytest tests/`.
+Tests: `node tests/test_world_library.mjs`, `node tests/test_social_evidence.mjs`, `node tests/test_modes.mjs`, `node tests/test_endcard.mjs`, `node tests/test_kill_switch.mjs`, `node tests/test_trust_boundary.mjs`, `python3 -m unittest discover -s tests` (stdlib only, no pytest needed).
 
 The repository uses pre-commit to catch secrets and basic lint/format problems:
 

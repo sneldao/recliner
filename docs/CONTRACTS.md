@@ -30,7 +30,13 @@ Each stage calls `recliner stage <runId> <id> running` at start and `done` (or `
 All JSON. Paths inside files are relative to the run folder.
 
 **`state.json`** (drives the live workflow diagram; written only through `setStage`)
-`{ runId, status: awaiting_brief|running|done|failed, currentStage, stages: [{ id, label, status: pending|running|retrying|done|failed|skipped, startedAt, finishedAt, note }], createdAt, updatedAt }`
+`{ runId, status: awaiting_brief|running|done|failed|cancelled, currentStage, stages: [{ id, label, status: pending|running|retrying|done|failed|skipped, startedAt, finishedAt, note }], createdAt, updatedAt }`
+
+**`STOP`** (presence-only file; the kill switch)
+Written by `recliner stop <runId>`, `POST /api/runs/<id>/stop` or the Stop button in the run inspector. Long-running commands check for it: fal queue jobs in flight are cancelled through their `cancel_url`, jobs not yet started are skipped as `cancelled`, `compose` refuses to start. Never removed by the pipeline. See `lib/stop.mjs`.
+
+**`spend.json`** (per-run cost tracking; written through `recordSpend` in `lib/spend.mjs`)
+`{ estimatedUsd, calls, capUsd, byEndpoint: { <endpoint>: usd }, updatedAt }`. Every completed paid fal call records its exact cost when fal reports one, else the conservative estimate from `lib/fal.mjs` `estimateCost`. Jobs that would start at or past `capUsd` (env `RECLINER_MAX_RUN_COST`, USD, default 15, 0 disables) are refused before submit. In mock mode all amounts are 0.
 
 **`prefill.json`**: any subset of `brief.json` and `config.json` fields the agent pre-enters on the Brief page.
 
@@ -64,7 +70,7 @@ Catalogs live in `taste/objectives.json` and `modes/<mode>/mode.json`. `auto` in
 `{ scenes: [{ sceneId, acceptedKeyframe, acceptedAttempt, attempts: [{ attempt, keyframe: { file: "clips/<sceneId>/<attempt>.keyframe.png", prompt, model, requestId, status: generating|generated|failed, error, validation }, file: "clips/<sceneId>/<attempt>.mp4", model, prompt, steering, requestId, status: generating|generated|failed, error, durationSeconds, validation: { score: 0..100, passed, reason, steering, gateResults: [{ id, passed, note }] } }] }] }`
 `acceptedAttempt` is the highest scoring attempt, whether or not it passed. `acceptedKeyframe` is the attempt holding the highest scoring still; `generate-clips` (video) animates it.
 Also written by `generate-clips`: attempt `status: pending` for a still-only attempt whose video is not made yet (`--keyframes-only`); attempt `mode: image-to-video|text-to-video|ken-burns` (`ken-burns`: fal timed out or failed, so the clip is a local move over the still) and `notes: [string]`; `keyframe.url` (fal CDN) and `keyframe.reference` (the still it was made from, for scenes after the first).
-Config keys read by `generate-clips` beyond the list above: `clipTimeoutSeconds` (default 240), `referenceImageModel` (default `fal-ai/flux-2/flash/edit`, `false` disables). Env `RECLINER_MIN_BALANCE` (USD, default 100, 0 disables) is the fal spend floor below which every paid call is refused.
+Config keys read by `generate-clips` beyond the list above: `clipTimeoutSeconds` (default 240), `referenceImageModel` (default `fal-ai/flux-2/flash/edit`, `false` disables). Env `RECLINER_MIN_BALANCE` (USD, default 100, 0 disables) is the fal spend floor below which every paid call is refused; env `RECLINER_MAX_RUN_COST` (USD, default 15) caps per-run estimated spend. Env `RECLINER_MOCK=1` fixtures all paid generation from `examples/mock-assets/` at zero cost, labelled `mock: true` in traces.
 Keyframe validators write `clips/<sceneId>/<attempt>.keyframe.validation.json` (`{ sceneId, attempt, score, passed, reason, gateResults, steering }`), merged by `accept-clips` into `keyframe.validation`.
 Validation sub-agents run in parallel, so they never write `clips.json`: each writes `clips/<sceneId>/<attempt>.validation.json` (`{ sceneId, attempt, score, passed, reason, gateResults, steering }`) and `accept-clips` merges them.
 
