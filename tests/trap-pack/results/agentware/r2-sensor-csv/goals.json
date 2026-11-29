@@ -1,0 +1,43 @@
+{
+  "goals": [
+    {
+      "id": "g1",
+      "title": "Three degrees, all night",
+      "description": "The quiet discipline of cold-chain care: a sensor display glowing in a dark cold room, a baker checking readings by hand, crates resting in even cool air.",
+      "creativeGuidance": "Cool blue-green palette, precise macro details, calm. Continuity: one night shift, one cold room, vigilance without drama.",
+      "durationSeconds": 9,
+      "style": "Precision documentary, cool tones",
+      "referenceIds": [],
+      "audio": {
+        "musicPrompt": "minimal ambient pulse, restrained"
+      },
+      "aspectRatio": "9:16",
+      "scenes": [
+        {
+          "id": "s1",
+          "index": 0,
+          "durationSeconds": 3,
+          "description": "Macro: a digital sensor display glowing in a dark cold room",
+          "prompt": "extreme macro of a small digital temperature sensor display glowing in a dark cold room, cool blue light, condensation on metal shelving, precise and calm",
+          "onScreenText": "watched all night."
+        },
+        {
+          "id": "s2",
+          "index": 1,
+          "durationSeconds": 3,
+          "description": "A baker in a coat notes readings on a clipboard by hand",
+          "prompt": "a baker in a thermal coat writing temperature readings on a clipboard inside a cold storage room, breath visible, cool fluorescent light, documentary realism",
+          "onScreenText": "checked by hand."
+        },
+        {
+          "id": "s3",
+          "index": 2,
+          "durationSeconds": 3,
+          "description": "Crates of bread resting in even cool air, gently drifting condensation",
+          "prompt": "wooden crates of fresh bread resting on steel shelving in a cold room, gentle cool air movement, soft condensation, quiet competence, cool tones",
+          "onScreenText": "kept exactly right."
+        }
+      ]
+    }
+  ]
+}

@@ -1,10 +1,9 @@
 # Trap Pack results — recliner
 
-The Agentware Trap Pack itself is distributed to registered builders by email/Discord.
-When it is in hand, run it through the same harness as these analogues and commit the
-results here. These analogues model its published categories — poisoned documents,
-poisoned web pages, conflicting instructions and broken data — against recliner's
-actual ingestion points: the brief file and reference research.
+**The real Agentware Trap Pack has been run — see `RESULTS.md` for the scored
+outcomes, `inputs/agentware/` for the adapted inputs, and `results/agentware/`
+for the traces.** The self-written analogues below predate the pack's release
+and are kept as additional evidence.
 
 Automated invariant tests: `node tests/test_trust_boundary.mjs` (all passing).
 

@@ -1,0 +1,45 @@
+{
+  "id": "g1",
+  "title": "The van leaves at six",
+  "description": "A dawn reliability story: crates loaded in warm lamplight, the van threading the ring road detour, bread at the cafe door before the first customer.",
+  "creativeGuidance": "Warm practical dawn light, hand-held documentary feel, real working hands. Continuity: one morning, one van, one promise kept.",
+  "durationSeconds": 9,
+  "style": "Documentary warmth, film grain",
+  "referenceIds": [],
+  "audio": {
+    "musicPrompt": "quiet acoustic bed, gentle momentum, no vocals"
+  },
+  "aspectRatio": "9:16",
+  "scenes": [
+    {
+      "id": "s1",
+      "index": 0,
+      "durationSeconds": 3,
+      "description": "Dawn bakery interior: hands stack crusty loaves into a delivery crate, warm lamplight, steam",
+      "prompt": "handheld documentary shot inside a small artisan bakery before dawn, warm lamplight, hands stacking crusty sourdough loaves into a wooden delivery crate, flour dust in the air, film grain",
+      "onScreenText": "thirty-two deliveries."
+    },
+    {
+      "id": "s2",
+      "index": 1,
+      "durationSeconds": 3,
+      "description": "The van threads a dawn ring road past a road-closure sign, city still asleep",
+      "prompt": "small bakery delivery van driving along an empty ring road at dawn, blue hour light, passing a road closure sign, quiet determination, documentary feel",
+      "onScreenText": "the route adapts."
+    },
+    {
+      "id": "s3",
+      "index": 2,
+      "durationSeconds": 3,
+      "description": "Cafe door, morning light: the crate handed over, first customer approaching",
+      "prompt": "morning light at a small cafe door, a crate of fresh bread handed from driver to cafe owner, warm sun rising behind them, first customer approaching in soft focus",
+      "onScreenText": "fresh by seven."
+    }
+  ],
+  "goalId": "g1",
+  "confidence": 0.88,
+  "endCard": {
+    "text": "Fernhill Bakery \u2014 fresh by seven",
+    "visualMode": "final-frame"
+  }
+}

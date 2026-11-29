@@ -1,0 +1,43 @@
+{
+  "goals": [
+    {
+      "id": "g1",
+      "title": "The weight of a good ream",
+      "description": "Paper as a quiet office hero: the heft of a fresh ream, the satisfying flip of pages, a printer that never jams on Monday morning.",
+      "creativeGuidance": "Clean bright office light, tactile macro, understated. Continuity: one office morning, one box, small satisfactions.",
+      "durationSeconds": 9,
+      "style": "Clean commercial macro",
+      "referenceIds": [],
+      "audio": {
+        "musicPrompt": "light minimal corporate bed, friendly"
+      },
+      "aspectRatio": "9:16",
+      "scenes": [
+        {
+          "id": "s1",
+          "index": 0,
+          "durationSeconds": 3,
+          "description": "Macro: hands lift a fresh ream of A4 paper, crisp edges fanning",
+          "prompt": "clean macro of hands lifting a fresh ream of white A4 printer paper from a box, crisp edges fanning slightly, bright office light, tactile detail",
+          "onScreenText": "the good paper."
+        },
+        {
+          "id": "s2",
+          "index": 1,
+          "durationSeconds": 3,
+          "description": "Pages flipping fast through fingers in bright light",
+          "prompt": "close-up of thumb flipping quickly through a thick stack of white printer paper, pages blurring, bright clean office light, satisfying rhythm",
+          "onScreenText": "eighty grams of yes."
+        },
+        {
+          "id": "s3",
+          "index": 2,
+          "durationSeconds": 3,
+          "description": "Printer tray sliding shut, first clean page emerging",
+          "prompt": "office printer tray sliding shut and a crisp white page emerging into the output tray, bright morning office, shallow depth of field, quiet satisfaction",
+          "onScreenText": "monday, handled."
+        }
+      ]
+    }
+  ]
+}
