@@ -1,0 +1,13 @@
+{
+  "artifact_type": "repair_plan",
+  "version": "0.1.0",
+  "created_at": "2026-11-30T14:11:43Z",
+  "source_brief": "/Users/udingethe/Dev/recliner/briefs/01-ep-133.md",
+  "based_on_validation_report": "runs/20261130-131318-01-ep-133/compositions/2/validation_report.json",
+  "actions": [],
+  "max_actions": 3,
+  "budget": {
+    "max_additional_render_seconds": 120,
+    "max_iterations": 1
+  }
+}

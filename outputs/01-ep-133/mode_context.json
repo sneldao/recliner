@@ -1,0 +1,242 @@
+{
+  "artifact_type": "mode_context",
+  "version": "0.1.0",
+  "created_at": "2026-11-30T13:13:18.853Z",
+  "selection": {
+    "audienceObjective": {
+      "id": "remember_brand",
+      "reason": "no stronger behavioural signal; defaulting to brand memory",
+      "source": "inferred"
+    },
+    "creativeMode": {
+      "id": "brandcraft",
+      "reason": "brief is product/brand-led, so product truth and craft are the safest differentiators",
+      "source": "inferred"
+    },
+    "assuranceMode": {
+      "id": "standard",
+      "source": "explicit",
+      "reason": "Normal technical, objective and mode gates."
+    }
+  },
+  "audienceObjective": {
+    "id": "remember_brand",
+    "label": "Remember the brand",
+    "viewerBehavior": "A viewer remembers the peak moment and correctly associates it with the brand.",
+    "creativePriorities": [
+      "brand codes visible early through the product or world itself",
+      "one distinctive brand-ownable peak image",
+      "product truth and material specificity",
+      "a restrained end card that reinforces rather than introduces the brand"
+    ],
+    "structuralRules": {
+      "brandCueBySeconds": 2,
+      "hookBySeconds": 2,
+      "changeEverySeconds": [
+        2,
+        5
+      ],
+      "payoffBeforePercent": 85,
+      "ctaRequired": false
+    },
+    "gates": [
+      "the brand is recognisable in the first two seconds through product or visual codes",
+      "the peak image could not easily belong to a competitor",
+      "the brand or product name appears again at the end",
+      "a viewer can connect the best moment back to the brand"
+    ],
+    "judgingQuestions": [
+      "What image will be remembered tomorrow?",
+      "Would that image point back to this brand rather than the category?"
+    ]
+  },
+  "creativeMode": {
+    "artifact_type": "creative_mode",
+    "version": "0.1.0",
+    "id": "brandcraft",
+    "label": "Brandcraft",
+    "status": "active",
+    "oneLine": "Turn verified product truth, materials and construction into a controlled brand-memory film.",
+    "whenToUse": [
+      "premium or design-led products",
+      "fashion, beauty, hardware, food, drink and crafted objects",
+      "briefs where product fidelity and brand memory matter more than jokes"
+    ],
+    "hardConstraints": [
+      "The film must be anchored in at least two verifiable product, material, construction, provenance or usage truths.",
+      "The product or its clearest visual proxy is visible from the first frame and receives one unmistakable hero beat.",
+      "Do not use generic luxury atmosphere, floating products in voids, empty premium adjectives or abstract gloss as the main idea.",
+      "Copy is restrained and concrete; the product truth carries the film."
+    ],
+    "planningInstructions": {
+      "goalSpread": [
+        "one material or construction study",
+        "one making/provenance/operation piece",
+        "one use or object-transformation piece",
+        "one restrained wildcard that remains product-true"
+      ],
+      "sceneGrammar": [
+        "material or product-code hook",
+        "construction, provenance, handling or use detail",
+        "transformation, assembly or proof",
+        "hero product and brand-memory payoff"
+      ],
+      "referenceRequirements": [
+        "front or hero product photography",
+        "macro or detail imagery when available",
+        "official construction/material/provenance facts",
+        "one reference showing premium pacing or controlled composition"
+      ],
+      "promptRules": [
+        "name exact colour, material, geometry, finish and brand-mark placement in every scene",
+        "prefer macro, controlled studio or documentary hand operations over abstract environments",
+        "show one completed physical action per scene",
+        "do not ask the image model to render typography beyond the real product mark"
+      ]
+    },
+    "gates": [
+      {
+        "id": "brandcraft.product_truth",
+        "question": "Is a verifiable product, material or construction truth visible rather than merely stated?",
+        "failureCap": 55,
+        "repair": "Replace atmosphere with the specific material, construction or usage truth named in the plan."
+      },
+      {
+        "id": "brandcraft.product_fidelity",
+        "question": "Does the product preserve the shape, colour, materials and brand-mark placement visible in productImages?",
+        "failureCap": 30,
+        "repair": "Regenerate from product reference imagery and repeat exact product descriptors."
+      },
+      {
+        "id": "brandcraft.not_generic_luxury",
+        "question": "Could this film be reused for another premium brand by changing only the end card?",
+        "failureCap": 60,
+        "repair": "Add a competitor-proof product detail, construction operation or documented brand fact."
+      },
+      {
+        "id": "brandcraft.hero_beat",
+        "question": "Is there one unmistakable hero beat where the product and real brand mark read clearly?",
+        "failureCap": 55,
+        "repair": "Create a close-up hero scene with stable product geometry and fewer competing actions."
+      }
+    ],
+    "repairs": [
+      {
+        "finding": "generic luxury atmosphere",
+        "action": "substitute a verified material, construction or provenance detail and make it the visual subject"
+      },
+      {
+        "finding": "product geometry drift",
+        "action": "reduce interaction complexity, use product reference imagery and widen or simplify the shot"
+      },
+      {
+        "finding": "too static",
+        "action": "introduce one controlled hand operation, material transformation or object reveal"
+      }
+    ],
+    "traceTags": [
+      "mode.brandcraft",
+      "taste.product_truth"
+    ]
+  },
+  "assuranceMode": {
+    "id": "standard",
+    "label": "Standard",
+    "description": "Normal technical, objective and mode gates.",
+    "effectivePassScore": 70
+  },
+  "directives": {
+    "objectiveGates": [
+      "the brand is recognisable in the first two seconds through product or visual codes",
+      "the peak image could not easily belong to a competitor",
+      "the brand or product name appears again at the end",
+      "a viewer can connect the best moment back to the brand"
+    ],
+    "objectiveQuestions": [
+      "What image will be remembered tomorrow?",
+      "Would that image point back to this brand rather than the category?"
+    ],
+    "structuralRules": {
+      "brandCueBySeconds": 2,
+      "hookBySeconds": 2,
+      "changeEverySeconds": [
+        2,
+        5
+      ],
+      "payoffBeforePercent": 85,
+      "ctaRequired": false
+    },
+    "modeConstraints": [
+      "The film must be anchored in at least two verifiable product, material, construction, provenance or usage truths.",
+      "The product or its clearest visual proxy is visible from the first frame and receives one unmistakable hero beat.",
+      "Do not use generic luxury atmosphere, floating products in voids, empty premium adjectives or abstract gloss as the main idea.",
+      "Copy is restrained and concrete; the product truth carries the film."
+    ],
+    "modeGates": [
+      {
+        "id": "brandcraft.product_truth",
+        "question": "Is a verifiable product, material or construction truth visible rather than merely stated?",
+        "failureCap": 55,
+        "repair": "Replace atmosphere with the specific material, construction or usage truth named in the plan."
+      },
+      {
+        "id": "brandcraft.product_fidelity",
+        "question": "Does the product preserve the shape, colour, materials and brand-mark placement visible in productImages?",
+        "failureCap": 30,
+        "repair": "Regenerate from product reference imagery and repeat exact product descriptors."
+      },
+      {
+        "id": "brandcraft.not_generic_luxury",
+        "question": "Could this film be reused for another premium brand by changing only the end card?",
+        "failureCap": 60,
+        "repair": "Add a competitor-proof product detail, construction operation or documented brand fact."
+      },
+      {
+        "id": "brandcraft.hero_beat",
+        "question": "Is there one unmistakable hero beat where the product and real brand mark read clearly?",
+        "failureCap": 55,
+        "repair": "Create a close-up hero scene with stable product geometry and fewer competing actions."
+      }
+    ],
+    "planningInstructions": {
+      "goalSpread": [
+        "one material or construction study",
+        "one making/provenance/operation piece",
+        "one use or object-transformation piece",
+        "one restrained wildcard that remains product-true"
+      ],
+      "sceneGrammar": [
+        "material or product-code hook",
+        "construction, provenance, handling or use detail",
+        "transformation, assembly or proof",
+        "hero product and brand-memory payoff"
+      ],
+      "referenceRequirements": [
+        "front or hero product photography",
+        "macro or detail imagery when available",
+        "official construction/material/provenance facts",
+        "one reference showing premium pacing or controlled composition"
+      ],
+      "promptRules": [
+        "name exact colour, material, geometry, finish and brand-mark placement in every scene",
+        "prefer macro, controlled studio or documentary hand operations over abstract environments",
+        "show one completed physical action per scene",
+        "do not ask the image model to render typography beyond the real product mark"
+      ]
+    },
+    "repairStrategies": [
+      {
+        "finding": "generic luxury atmosphere",
+        "action": "substitute a verified material, construction or provenance detail and make it the visual subject"
+      },
+      {
+        "finding": "product geometry drift",
+        "action": "reduce interaction complexity, use product reference imagery and widen or simplify the shot"
+      },
+      {
+        "finding": "too static",
+        "action": "introduce one controlled hand operation, material transformation or object reveal"
+      }
+    ]
+  }
+}

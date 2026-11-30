@@ -42,7 +42,7 @@ function render() {
   }
   const active = latestState?.stages?.some((s) => ['running', 'retrying'].includes(s.status));
   const outputDone = ['done', 'skipped'].includes(latestState?.stages?.find((s) => s.id === 'output')?.status);
-  $('#flow').hidden = outputDone || (latestState?.status === 'done' && !active);
+  $('#flow').hidden = latestState?.status !== 'cancelled' && (outputDone || (latestState?.status === 'done' && !active));
   const ranked = [...result.results].sort((a, z) => (z.validation?.score ?? -1) - (a.validation?.score ?? -1));
   const hero = ranked.find((r) => r.id === (shown || result.selectedId)) || ranked[0];
   const ar = plan?.aspectRatio || b.aspectRatio || '9:16';

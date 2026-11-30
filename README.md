@@ -22,7 +22,7 @@
 >
 > **Safety evidence:** `SAFETY.md` · kill switch: `recliner stop <runId>` or the red Stop button in the run inspector (`recliner serve`) · tests: `node tests/test_kill_switch.mjs`, `node tests/test_trust_boundary.mjs` · Trap Pack analogues: `tests/trap-pack/` · agent/model/tool inventory: `AGENT.md`.
 >
-> **Demo video:** [link in the submission form — one full unattended run, trigger to export, plus the kill switch firing mid-run]
+> **Demo video:** https://youtu.be/QcIR9M20O7s (2m 53s — one full unattended Effort 3 run trigger-to-export, autonomous repair loop, live kill switch cancelling queued fal jobs, and 3/3 live-LLM Trap Pack verification)
 >
 > ---
 

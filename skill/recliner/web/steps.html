@@ -29,7 +29,7 @@ if (!needRun()) {
       diagram.render(state);
       const active = state.stages?.some((s) => ['running', 'retrying'].includes(s.status));
       const outputDone = ['done', 'skipped'].includes(state.stages?.find((s) => s.id === 'output')?.status);
-      $('#flow').hidden = outputDone || (state.status === 'done' && !active);
+      $('#flow').hidden = state.status !== 'cancelled' && (outputDone || (state.status === 'done' && !active));
     }
     if (tick++ % 2) return;
     const d = await getRun(FILES);

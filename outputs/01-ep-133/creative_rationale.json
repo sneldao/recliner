@@ -1,0 +1,749 @@
+{
+  "artifact_type": "creative_rationale",
+  "version": "0.1.0",
+  "created_at": "2026-11-30T14:15:49.847Z",
+  "runId": "20261130-131318-01-ep-133",
+  "brief": {
+    "file": "briefs/01-ep-133.md",
+    "promote": "Teenage Engineering EP-133 K.O. II",
+    "objective": "A portable hardware sampler, sequencer and composer built by Teenage Engineering. It pairs a built-in microphone and speaker with pressure-sensitive pads, punch-in effects and a segmented display in a calculator-sized chassis.",
+    "platform": "TikTok",
+    "aspectRatio": "9:16"
+  },
+  "creativeThesis": "Shot with zero human hands beside brushed brass vernier calipers on deep forest-green felt, the EP-133 K.O. II wakes its own super-segment LED display on the beat, revealing how a 16 mm precision instrument wears its engineering on the outside.",
+  "intent": {
+    "product": "Teenage Engineering EP-133 K.O. II portable hardware sampler, sequencer and composer",
+    "objective": "awareness",
+    "audience": "Design-conscious beatmakers, bedroom producers, and tactile hardware lovers on TikTok who should immediately recognize the EP-133 K.O. II's unmistakable calculator-grid industrial design and remember Teenage Engineering.",
+    "message": "A 16 mm calculator-sized hardware sampler built with mechanical switches, a super-segment display, and standalone battery power — unmistakably Teenage Engineering."
+  },
+  "modeContext": {
+    "audienceObjective": {
+      "id": "remember_brand",
+      "label": "Remember the brand",
+      "viewerBehavior": "A viewer remembers the peak moment and correctly associates it with the brand.",
+      "creativePriorities": [
+        "brand codes visible early through the product or world itself",
+        "one distinctive brand-ownable peak image",
+        "product truth and material specificity",
+        "a restrained end card that reinforces rather than introduces the brand"
+      ],
+      "structuralRules": {
+        "brandCueBySeconds": 2,
+        "hookBySeconds": 2,
+        "changeEverySeconds": [
+          2,
+          5
+        ],
+        "payoffBeforePercent": 85,
+        "ctaRequired": false
+      },
+      "gates": [
+        "the brand is recognisable in the first two seconds through product or visual codes",
+        "the peak image could not easily belong to a competitor",
+        "the brand or product name appears again at the end",
+        "a viewer can connect the best moment back to the brand"
+      ],
+      "judgingQuestions": [
+        "What image will be remembered tomorrow?",
+        "Would that image point back to this brand rather than the category?"
+      ]
+    },
+    "creativeMode": {
+      "artifact_type": "creative_mode",
+      "version": "0.1.0",
+      "id": "brandcraft",
+      "label": "Brandcraft",
+      "status": "active",
+      "oneLine": "Turn verified product truth, materials and construction into a controlled brand-memory film.",
+      "whenToUse": [
+        "premium or design-led products",
+        "fashion, beauty, hardware, food, drink and crafted objects",
+        "briefs where product fidelity and brand memory matter more than jokes"
+      ],
+      "hardConstraints": [
+        "The film must be anchored in at least two verifiable product, material, construction, provenance or usage truths.",
+        "The product or its clearest visual proxy is visible from the first frame and receives one unmistakable hero beat.",
+        "Do not use generic luxury atmosphere, floating products in voids, empty premium adjectives or abstract gloss as the main idea.",
+        "Copy is restrained and concrete; the product truth carries the film."
+      ],
+      "planningInstructions": {
+        "goalSpread": [
+          "one material or construction study",
+          "one making/provenance/operation piece",
+          "one use or object-transformation piece",
+          "one restrained wildcard that remains product-true"
+        ],
+        "sceneGrammar": [
+          "material or product-code hook",
+          "construction, provenance, handling or use detail",
+          "transformation, assembly or proof",
+          "hero product and brand-memory payoff"
+        ],
+        "referenceRequirements": [
+          "front or hero product photography",
+          "macro or detail imagery when available",
+          "official construction/material/provenance facts",
+          "one reference showing premium pacing or controlled composition"
+        ],
+        "promptRules": [
+          "name exact colour, material, geometry, finish and brand-mark placement in every scene",
+          "prefer macro, controlled studio or documentary hand operations over abstract environments",
+          "show one completed physical action per scene",
+          "do not ask the image model to render typography beyond the real product mark"
+        ]
+      },
+      "gates": [
+        {
+          "id": "brandcraft.product_truth",
+          "question": "Is a verifiable product, material or construction truth visible rather than merely stated?",
+          "failureCap": 55,
+          "repair": "Replace atmosphere with the specific material, construction or usage truth named in the plan."
+        },
+        {
+          "id": "brandcraft.product_fidelity",
+          "question": "Does the product preserve the shape, colour, materials and brand-mark placement visible in productImages?",
+          "failureCap": 30,
+          "repair": "Regenerate from product reference imagery and repeat exact product descriptors."
+        },
+        {
+          "id": "brandcraft.not_generic_luxury",
+          "question": "Could this film be reused for another premium brand by changing only the end card?",
+          "failureCap": 60,
+          "repair": "Add a competitor-proof product detail, construction operation or documented brand fact."
+        },
+        {
+          "id": "brandcraft.hero_beat",
+          "question": "Is there one unmistakable hero beat where the product and real brand mark read clearly?",
+          "failureCap": 55,
+          "repair": "Create a close-up hero scene with stable product geometry and fewer competing actions."
+        }
+      ],
+      "repairs": [
+        {
+          "finding": "generic luxury atmosphere",
+          "action": "substitute a verified material, construction or provenance detail and make it the visual subject"
+        },
+        {
+          "finding": "product geometry drift",
+          "action": "reduce interaction complexity, use product reference imagery and widen or simplify the shot"
+        },
+        {
+          "finding": "too static",
+          "action": "introduce one controlled hand operation, material transformation or object reveal"
+        }
+      ],
+      "traceTags": [
+        "mode.brandcraft",
+        "taste.product_truth"
+      ]
+    },
+    "assuranceMode": {
+      "id": "standard",
+      "label": "Standard",
+      "description": "Normal technical, objective and mode gates.",
+      "effectivePassScore": 70
+    },
+    "selection": {
+      "audienceObjective": {
+        "id": "remember_brand",
+        "reason": "no stronger behavioural signal; defaulting to brand memory",
+        "source": "inferred"
+      },
+      "creativeMode": {
+        "id": "brandcraft",
+        "reason": "brief is product/brand-led, so product truth and craft are the safest differentiators",
+        "source": "inferred"
+      },
+      "assuranceMode": {
+        "id": "standard",
+        "source": "explicit",
+        "reason": "Normal technical, objective and mode gates."
+      }
+    }
+  },
+  "realWorldGrounding": [
+    "Exact architectural footprint and finish: 240 x 176 x 16 mm sharp-edged matte light stone-gray PA66 polyamide chassis (measured directly beside real brushed brass vernier calipers for tactile scale truth).",
+    "Upper-right circular dot-matrix built-in speaker grille and upper-left K.O. II / orange Japanese katakana サンプラー / 128 MB SAMPLER COMPOSER silkscreen legends (verified from references/brand/2.webp).",
+    "World's first super-segment hybrid LED display across the glossy black upper glass bezel, plus the unmistakable trio of off-white VOLUME, vermilion-orange #FA4E1C X, and glossy black Y cylindrical rotary knobs."
+  ],
+  "selectedGoal": {
+    "id": "goal-5",
+    "title": "Specimen 133",
+    "description": "Framed as an inanimate industrial specimen on deep forest-green drafting felt accented by warm blush vellum and brushed brass vernier calipers, the EP-133 K.O. II snaps its super-segment display brightly awake on frame 1 and leads the camera across its dot-matrix speaker grille, K.O. II silkscreen, and three colour-coded encoders. By transferring luxury optical material-craft discipline straight onto Teenage Engineering's accessible matte polyamide chassis, the product alone carries every beat.",
+    "confidence": 0.874,
+    "evidenceUse": [
+      {
+        "referenceId": "ref-transfer-1",
+        "mechanic": "extreme macro material-finish reveal -> controlled grazing light across industrial surface geometry -> provenance context -> quiet full-object hero hold",
+        "audienceProof": "10.8x within-account median (28,591 views vs 2,650 recent-10-Shorts median on Leica Camera; shares unavailable) with 6/18 sampled comments classified brand_recall — highest brand-recall density in our reference set."
+      },
+      {
+        "referenceId": "ref-platform-1",
+        "mechanic": "immediate studio hardware brand-code reveal -> beat-synced macro cuts across rotary knobs, keycaps, and glowing LED display -> front-facing hero hold",
+        "audienceProof": "2.66x within-account median (54,500 views vs 20,500 median on @soundtechnology; shares unavailable) with verified brand_recall comment highlighting Teenage Engineering's build quality and form-follows-function labeling."
+      }
+    ],
+    "style": "Sculpted raking studio daylight across deep matte forest-green drafting felt, a warm blush vellum sheet edge, and brushed brass vernier calipers framing the matte light stone-gray and signature orange #FA4E1C EP-133 K.O. II; macro push-in to restrained orbit on 50mm-100mm macro primes, crisp editorial contrast, fine tactile polyamide and felt surface detail.",
+    "styleTags": {
+      "modality": "inanimate-protagonist",
+      "hookType": "scale-shock",
+      "openingAction": "super-segment LEDs snap bright on felt",
+      "palette": [
+        "forest green",
+        "blush",
+        "brass"
+      ],
+      "pacing": "rhythmic cuts on the beat",
+      "cameraLanguage": "macro push-in to restrained orbit",
+      "musicGenre": "sparse percussion"
+    }
+  },
+  "endCard": {
+    "headline": "EP-133 K.O. II",
+    "subline": "Engineered in Stockholm.",
+    "seconds": 2,
+    "visualMode": "product-texture",
+    "typography": "editorial",
+    "palette": [
+      "#193829",
+      "#E8C5BE",
+      "#FA4E1C"
+    ],
+    "background": {
+      "mode": "product-texture",
+      "source": "references/brand/2.webp",
+      "at": null
+    }
+  },
+  "decisionEvidence": {
+    "scorer": "haiku",
+    "selectedReason": "Best match for remember_brand x brandcraft and highest I2V producibility: zero hands or risky physics across four stable, unobstructed front-face camera studies grounded in exact PA66/caliper/LED truths and backed by ref-transfer-1's strongest brand_recall comment proof (6/18, 10.8x outlier). Social evidence adjustment -0.006 from ref-platform-1, ref-transfer-1.",
+    "alternatives": [
+      {
+        "goalId": "goal-4",
+        "confidence": 0.738
+      },
+      {
+        "goalId": "goal-1",
+        "confidence": 0.65
+      },
+      {
+        "goalId": "goal-2",
+        "confidence": 0.55
+      },
+      {
+        "goalId": "goal-3",
+        "confidence": 0.462
+      }
+    ],
+    "referencesUsed": [
+      {
+        "id": "ref-platform-1",
+        "kind": "reference",
+        "title": "The new EP-133 K.O. II from teenage engineering is here!",
+        "url": "https://www.youtube.com/watch?v=Aj-ZJk1cfUk",
+        "why": "Official UK distributor launch vertical video (2160x3840, 31.1s) for the EP-133 K.O. II achieving 54,500 views and 1,292 likes on a 25.8K-subscriber channel with a 20,500 recent-10-Shorts median (2.66x within-account outlier; YouTube metadata via yt-dlp). Top comments explicitly praise Teenage Engineering's literal industrial labeling, build quality and edit pacing, proving brand-memory and craft resonance.",
+        "socialEvidence": {
+          "id": "ref-platform-1",
+          "title": "The new EP-133 K.O. II from teenage engineering is here!",
+          "signalScore": 0.177,
+          "evidenceStrength": "insufficient",
+          "accountMethod": "within_account_median",
+          "outperformanceMultiple": 2.66,
+          "smallAccount": true,
+          "smallAccountOutlier": false,
+          "coverage": 0.825,
+          "dominantIntents": [
+            {
+              "intent": "unclassified",
+              "count": 2
+            },
+            {
+              "intent": "brand_recall",
+              "count": 1
+            },
+            {
+              "intent": "generic_praise",
+              "count": 1
+            }
+          ],
+          "objectiveMatch": {
+            "objective": "remember_brand",
+            "count": 1,
+            "share": 1,
+            "quotes": [
+              {
+                "text": "Man shoutouts to teenage engineering for making high quality battery powered devices",
+                "likes": 8,
+                "intent": "brand_recall"
+              }
+            ]
+          },
+          "transferableMechanic": "immediate studio macro hardware brand-code reveal -> 1.73s beat-synced detail cuts across mechanical keys, rotary knobs and super-segment display -> full front-facing hero payoff",
+          "warnings": [],
+          "summary": [
+            "2.7× the account median — evidence the post itself outperformed its usual distribution.",
+            "Engagement rates: likes 0.023706, comments 0.000844, shares/reposts 0 per view.",
+            "Comment sample: 1/4 useful; dominant intents unclassified (2), brand_recall (1), generic_praise (1)."
+          ]
+        }
+      },
+      {
+        "id": "ref-transfer-1",
+        "kind": "reference",
+        "title": "Leica Hammertone — Official Material Finish Short Film",
+        "url": "https://www.youtube.com/watch?v=-D9LLafVMeU",
+        "why": "Published Nov 2026 by Leica Camera (28.6k views vs ~2.7k channel median, 10.6x within-account outperformance; YouTube public metrics, shares unavailable). Proves that making a single distinctive industrial finish and tactile mechanical body the sole protagonist builds instant brand memory without lifestyle hype — directly transferable to EP-133 K.O. II's matte-grey/orange industrial chassis and calculator-grid geometry.",
+        "socialEvidence": {
+          "id": "ref-transfer-1",
+          "title": "Leica Hammertone — Official Material Finish Short Film",
+          "signalScore": 0.263,
+          "evidenceStrength": "weak",
+          "accountMethod": "within_account_median",
+          "outperformanceMultiple": 10.79,
+          "smallAccount": false,
+          "smallAccountOutlier": false,
+          "coverage": 0.825,
+          "dominantIntents": [
+            {
+              "intent": "unclassified",
+              "count": 8
+            },
+            {
+              "intent": "brand_recall",
+              "count": 6
+            },
+            {
+              "intent": "generic_praise",
+              "count": 4
+            }
+          ],
+          "objectiveMatch": {
+            "objective": "remember_brand",
+            "count": 6,
+            "share": 1,
+            "quotes": [
+              {
+                "text": "Nothing like a Leica 😊",
+                "likes": 2,
+                "intent": "brand_recall"
+              },
+              {
+                "text": "Ước mơ của mình: Dành dụm tiền để mua 1 chiếc máy ảnh Leica đã qua sử dụng giá dưới $500",
+                "likes": 2,
+                "intent": "brand_recall"
+              }
+            ]
+          },
+          "transferableMechanic": "extreme macro material-finish reveal → controlled grazing light across industrial surface geometry → provenance context → quiet full-object hero hold",
+          "warnings": [],
+          "summary": [
+            "10.8× the account median — evidence the post itself outperformed its usual distribution.",
+            "Engagement rates: likes 0.009479, comments 0.00063, shares/reposts 0 per view.",
+            "Comment sample: 6/18 useful; dominant intents unclassified (8), brand_recall (6), generic_praise (4)."
+          ]
+        }
+      },
+      {
+        "id": "brand",
+        "kind": "brand",
+        "title": "Teenage Engineering EP-133 K.O. II",
+        "url": "https://teenage.engineering/products/ep-133",
+        "why": null,
+        "socialEvidence": null
+      }
+    ],
+    "compositor": "ffmpeg",
+    "causalDecisions": [
+      {
+        "name": "resolve-mode-context",
+        "stage": "brief",
+        "evidence": [
+          "brief promote/objective: Teenage Engineering EP-133 K.O. II — A portable hardware sampler, sequencer and composer built by Teenage Engineering. It pairs a built-in microphone and speaker with pressure-sensitive pads, punch-in effects and a segmented display in a ca",
+          "audience objective selection: no stronger behavioural signal; defaulting to brand memory",
+          "creative mode selection: brief is product/brand-led, so product truth and craft are the safest differentiators"
+        ],
+        "decision": "run uses remember_brand × brandcraft × standard",
+        "consequence": "goal writing, scoring, keyframe/clip/final validation and repair steering must apply this objective and mode as hard constraints",
+        "before": null,
+        "after": null
+      },
+      {
+        "name": "social-scout",
+        "stage": "references",
+        "evidence": [],
+        "decision": "ranked 0 public YouTube candidates by small-account outperformance and engagement quality",
+        "consequence": "the references agent can choose socially proven posts with explicit account baselines instead of relying on raw viral counts",
+        "before": null,
+        "after": null
+      },
+      {
+        "name": "social-scout",
+        "stage": "references",
+        "evidence": [
+          "3.5× the account median — evidence the post itself outperformed its usual distribution.",
+          "Engagement rates: likes 0.004605, comments 0.000658, shares/reposts 0 per view.",
+          "Comment sample: 0/2 useful; dominant intents unclassified (2).",
+          "6.7× the account median — evidence the post itself outperformed its usual distribution.",
+          "Engagement rates: likes unknown, comments 0, shares/reposts 0 per view."
+        ],
+        "decision": "ranked 3 public YouTube candidates by small-account outperformance and engagement quality",
+        "consequence": "the references agent can choose socially proven posts with explicit account baselines instead of relying on raw viral counts",
+        "before": null,
+        "after": null
+      },
+      {
+        "name": "social-scout",
+        "stage": "references",
+        "evidence": [],
+        "decision": "ranked 0 public YouTube candidates by small-account outperformance and engagement quality",
+        "consequence": "the references agent can choose socially proven posts with explicit account baselines instead of relying on raw viral counts",
+        "before": null,
+        "after": null
+      },
+      {
+        "name": "social-scout",
+        "stage": "references",
+        "evidence": [
+          "Not a within-account outlier.",
+          "Engagement rates: likes unknown, comments 0, shares/reposts 0 per view."
+        ],
+        "decision": "ranked 1 public YouTube candidates by small-account outperformance and engagement quality",
+        "consequence": "the references agent can choose socially proven posts with explicit account baselines instead of relying on raw viral counts",
+        "before": null,
+        "after": null
+      },
+      {
+        "name": "social-scout",
+        "stage": "references",
+        "evidence": [
+          "20.7× the account median — evidence the post itself outperformed its usual distribution.",
+          "Engagement rates: likes 0.009135, comments 0.0001, shares/reposts 0 per view.",
+          "Comment sample: 2/3 useful; dominant intents brand_recall (1), purchase_intent (1), generic_praise (1).",
+          "436× the account median — evidence the post itself outperformed its usual distribution.",
+          "Engagement rates: likes 0.000288, comments 0.000017, shares/reposts 0 per view."
+        ],
+        "decision": "ranked 3 public YouTube candidates by small-account outperformance and engagement quality",
+        "consequence": "the references agent can choose socially proven posts with explicit account baselines instead of relying on raw viral counts",
+        "before": null,
+        "after": null
+      },
+      {
+        "name": "social-scout",
+        "stage": "references",
+        "evidence": [
+          "146.6× the account median — evidence the post itself outperformed its usual distribution.",
+          "Engagement rates: likes 0.004129, comments 0.000076, shares/reposts 0 per view.",
+          "Comment sample: 6/25 useful; dominant intents unclassified (16), brand_recall (5), generic_praise (3), purchase_intent (1)."
+        ],
+        "decision": "ranked 1 public YouTube candidates by small-account outperformance and engagement quality",
+        "consequence": "the references agent can choose socially proven posts with explicit account baselines instead of relying on raw viral counts",
+        "before": null,
+        "after": null
+      },
+      {
+        "name": "social-scout",
+        "stage": "references",
+        "evidence": [
+          "50.5× the account median — evidence the post itself outperformed its usual distribution.",
+          "Engagement rates: likes 0.025097, comments 0.002432, shares/reposts 0 per view.",
+          "44.4× the account median — evidence the post itself outperformed its usual distribution.",
+          "Engagement rates: likes 0.01343, comments 0.000938, shares/reposts 0 per view.",
+          "51.2× the account median — evidence the post itself outperformed its usual distribution."
+        ],
+        "decision": "ranked 4 public YouTube candidates by small-account outperformance and engagement quality",
+        "consequence": "the references agent can choose socially proven posts with explicit account baselines instead of relying on raw viral counts",
+        "before": null,
+        "after": null
+      },
+      {
+        "name": "social-scout",
+        "stage": "references",
+        "evidence": [
+          "36.7× the account median — evidence the post itself outperformed its usual distribution.",
+          "Engagement rates: likes 0.008266, comments 0.000257, shares/reposts 0 per view.",
+          "Comment sample: 5/25 useful; dominant intents unclassified (16), brand_recall (4), generic_praise (4), purchase_intent (1).",
+          "10.6× the account median — evidence the post itself outperformed its usual distribution.",
+          "Engagement rates: likes 0.009478, comments 0.00063, shares/reposts 0 per view."
+        ],
+        "decision": "ranked 2 public YouTube candidates by small-account outperformance and engagement quality",
+        "consequence": "the references agent can choose socially proven posts with explicit account baselines instead of relying on raw viral counts",
+        "before": null,
+        "after": null
+      },
+      {
+        "name": "social-scout",
+        "stage": "references",
+        "evidence": [
+          "35.4× the account median — evidence the post itself outperformed its usual distribution.",
+          "Engagement rates: likes 0.009239, comments 0.000633, shares/reposts 0 per view.",
+          "Comment sample: 1/5 useful; dominant intents unclassified (3), brand_recall (1), generic_praise (1).",
+          "3.3× the account median — evidence the post itself outperformed its usual distribution.",
+          "Engagement rates: likes 0.011386, comments 0.002578, shares/reposts 0 per view."
+        ],
+        "decision": "ranked 5 public YouTube candidates by small-account outperformance and engagement quality",
+        "consequence": "the references agent can choose socially proven posts with explicit account baselines instead of relying on raw viral counts",
+        "before": null,
+        "after": null
+      },
+      {
+        "name": "social-scout",
+        "stage": "references",
+        "evidence": [
+          "73.1× the account median — evidence the post itself outperformed its usual distribution.",
+          "Engagement rates: likes 0.021021, comments 0.001018, shares/reposts 0 per view.",
+          "58.9× the account median — evidence the post itself outperformed its usual distribution.",
+          "Engagement rates: likes 0.01066, comments 0.000008, shares/reposts 0 per view.",
+          "Comment sample: 2/25 useful; dominant intents unclassified (23), brand_recall (2)."
+        ],
+        "decision": "ranked 4 public YouTube candidates by small-account outperformance and engagement quality",
+        "consequence": "the references agent can choose socially proven posts with explicit account baselines instead of relying on raw viral counts",
+        "before": null,
+        "after": null
+      },
+      {
+        "name": "social-scout",
+        "stage": "references",
+        "evidence": [
+          "407.6× the account median — evidence the post itself outperformed its usual distribution.",
+          "Engagement rates: likes 0.009629, comments 0.00004, shares/reposts 0 per view.",
+          "Comment sample: 12/25 useful; dominant intents unclassified (13), brand_recall (11), purchase_intent (1)."
+        ],
+        "decision": "ranked 1 public YouTube candidates by small-account outperformance and engagement quality",
+        "consequence": "the references agent can choose socially proven posts with explicit account baselines instead of relying on raw viral counts",
+        "before": null,
+        "after": null
+      },
+      {
+        "name": "social-scout",
+        "stage": "references",
+        "evidence": [
+          "2.2× the account median — evidence the post itself outperformed its usual distribution.",
+          "Engagement rates: likes 0.024845, comments 0.004141, shares/reposts 0 per view.",
+          "Comment sample: 0/2 useful; dominant intents generic_praise (2).",
+          "Not a within-account outlier.",
+          "Engagement rates: likes 0.018868, comments 0, shares/reposts 0 per view."
+        ],
+        "decision": "ranked 2 public YouTube candidates by small-account outperformance and engagement quality",
+        "consequence": "the references agent can choose socially proven posts with explicit account baselines instead of relying on raw viral counts",
+        "before": null,
+        "after": null
+      },
+      {
+        "name": "social-evidence",
+        "stage": "references",
+        "evidence": [
+          "10.8× the account median — evidence the post itself outperformed its usual distribution.",
+          "Engagement rates: likes 0.009479, comments 0.00063, shares/reposts 0 per view.",
+          "Comment sample: 6/18 useful; dominant intents unclassified (8), brand_recall (6), generic_praise (4)."
+        ],
+        "decision": "social proof for ref-transfer-1 marked weak (0.263)",
+        "consequence": "goals and scoring can now use within-account outperformance and objective-specific comment intent without treating unknown metrics as zero",
+        "before": null,
+        "after": null
+      },
+      {
+        "name": "social-evidence",
+        "stage": "references",
+        "evidence": [
+          "73.1× the account median — evidence the post itself outperformed its usual distribution.",
+          "Engagement rates: likes 0.021021, comments 0.000016, shares/reposts 0 per view.",
+          "Comment sample: 5/25 useful; dominant intents unclassified (20), brand_recall (5)."
+        ],
+        "decision": "social proof for ref-transfer-2 marked weak (0.354)",
+        "consequence": "goals and scoring can now use within-account outperformance and objective-specific comment intent without treating unknown metrics as zero",
+        "before": null,
+        "after": null
+      },
+      {
+        "name": "social-evidence",
+        "stage": "references",
+        "evidence": [
+          "2.7× the account median — evidence the post itself outperformed its usual distribution.",
+          "Engagement rates: likes 0.023706, comments 0.000844, shares/reposts 0 per view.",
+          "Comment sample: 1/4 useful; dominant intents unclassified (2), brand_recall (1), generic_praise (1)."
+        ],
+        "decision": "social proof for ref-platform-1 marked insufficient (0.177)",
+        "consequence": "goals and scoring can now use within-account outperformance and objective-specific comment intent without treating unknown metrics as zero",
+        "before": null,
+        "after": null
+      },
+      {
+        "name": "social-evidence",
+        "stage": "references",
+        "evidence": [
+          "40.4× the account median — evidence the post itself outperformed its usual distribution.",
+          "Engagement rates: likes 0.010882, comments 0.00092, shares/reposts 0 per view.",
+          "Comment sample: 0/4 useful; dominant intents unclassified (3), generic_praise (1)."
+        ],
+        "decision": "social proof for ref-platform-2 marked weak (0.371)",
+        "consequence": "goals and scoring can now use within-account outperformance and objective-specific comment intent without treating unknown metrics as zero",
+        "before": null,
+        "after": null
+      },
+      {
+        "name": "score-goals",
+        "stage": "scoring",
+        "evidence": [
+          "goal confidences: goal-1=0.65, goal-2=0.55, goal-3=0.462, goal-4=0.738, goal-5=0.874",
+          "creative contract: remember_brand × brandcraft × standard",
+          "Best match for remember_brand x brandcraft and highest I2V producibility: zero hands or risky physics across four stable, unobstructed front-face camera studies grounded in exact PA66/caliper/LED truths and backed by ref-transfer-1's strongest brand_recall comment proof (6/18, 10.8x outlier). Social evidence adjustment -0.006 from ref-platform-1, ref-transfer-1.",
+          "goal-1: social evidence 0.371 (ref-platform-1 insufficient/0.177, ref-platform-2 weak/0.371) adjusted confidence 0.66 → 0.65",
+          "goal-2: social evidence 0.371 (ref-platform-1 insufficient/0.177, ref-platform-2 weak/0.371) adjusted confidence 0.56 → 0.55",
+          "goal-3: social evidence 0.401 (ref-platform-3 insufficient/0.077, ref-transfer-2 weak/0.354) adjusted confidence 0.47 → 0.462",
+          "goal-4: social evidence 0.474 (ref-platform-1 insufficient/0.177, ref-transfer-2 weak/0.354) adjusted confidence 0.74 → 0.738",
+          "goal-5: social evidence 0.427 (ref-platform-1 insufficient/0.177, ref-transfer-1 weak/0.263) adjusted confidence 0.88 → 0.874"
+        ],
+        "decision": "selected goal-5",
+        "consequence": "plan.json now carries Specimen 133 plus the selected objective/mode contract into generation, validation, composition and export",
+        "before": null,
+        "after": null
+      },
+      {
+        "name": "decision",
+        "stage": "clips",
+        "evidence": [
+          "Keyframe validation caught baked-in garbled measurement text on goal-5-s1 attempt 1 (score 52) and hallucinated synth / 4th knob on goal-5-s3 attempts 1-2 (scores 14, 30); repair-route routed regen-prompt."
+        ],
+        "decision": "Regenerated keyframes for goal-5-s1 (attempt 2 -> score 86) and goal-5-s3 (attempts 2-3 via steered regen-prompt) before paying for video generation.",
+        "consequence": "All 4 scenes proceed to video generation from their best-scoring validated keyframes.",
+        "before": null,
+        "after": null
+      },
+      {
+        "name": "decision",
+        "stage": "clip_validation",
+        "evidence": [
+          "goal-5-s3 attempt 3 failed clip validation (score 28, hard fails on duplicated 4-column keypad and cropped Y knob); repair-route selected regen-prompt."
+        ],
+        "decision": "Regenerated goal-5-s3 keyframe (attempt 4 -> score 73 PASS) and animated attempt 4 with steered right-to-left orbit; accepted best attempts across all 4 scenes and stopped retrying per clipRetries=1 and stopRetrying=true.",
+        "consequence": "Accepted clips: goal-5-s1#2 (77), goal-5-s2#1 (79), goal-5-s3#4 (30, keyframe 73), goal-5-s4#1 (86). Advancing to composition.",
+        "before": null,
+        "after": null
+      },
+      {
+        "name": "decision",
+        "stage": "final_validation",
+        "evidence": [
+          "comp-1 failed brandcraft.product_fidelity (score 30, cap 30) due to goal-5-s3#4 lighting opaque orange X collar and utility keycaps like fake neon LEDs and mutating keypad digits."
+        ],
+        "decision": "Re-animated goal-5-s3 from its passing 73 keyframe (4.keyframe.png) with calm macro push-in steering keeping all plastic controls solid and unlit (attempt 6 -> clip score 76 PASS), then recomposed comp-2.",
+        "consequence": "All 4 clips pass (77, 79, 76, 86); comp-2 passed both deterministic technical validation (0 blockers, 0 majors) and final creative validation (score 30 -> 71 PASS).",
+        "before": null,
+        "after": null
+      },
+      {
+        "name": "rank",
+        "stage": "final_validation",
+        "evidence": [
+          "comp-1: final score 30",
+          "comp-2: final score 71"
+        ],
+        "decision": "selected comp-2",
+        "consequence": "comp-2 becomes the export candidate; lower-scoring compositions remain inspectable alternates",
+        "before": null,
+        "after": null
+      }
+    ]
+  },
+  "validationEvidence": {
+    "creative": {
+      "score": 71,
+      "passed": true,
+      "reason": "Repairing goal-5-s3 to attempt 6 eliminates comp-1's fake neon-backlit controls, keypad mutations, and invented front ports, turning Specimen 133 into a cohesive, brand-faithful tabletop industrial-design study anchored by an immediate caliper-scale hook (f1), genuinely animating super-segment LEDs across all four scenes (f1-f11), and a museum-grade frontal hero hold (f9-f11). The biggest remaining polish issue is goal-5-s2 (f4-f5), where the 'PA66 matte chassis' caption sits directly over the focal orange X and glossy black Y rotary knobs alongside minor micro-text typos ('48 SAMPLER COMPOSER', 'TOUND', 'TMINQ').",
+      "biggestProblem": "In goal-5-s2 (f4-f5), the composited 'PA66 matte chassis' caption sits directly on top of both focal rotary knobs while secondary deck text prints '48 SAMPLER COMPOSER' and 'TOUND'/'TMINQ', followed by the end card (f12) dropping the green-felt tabletop world for black letterbox bars.",
+      "breakdown": {
+        "hook": 72,
+        "briefFit": 76,
+        "objectiveModeFit": 76,
+        "craft": 62,
+        "originality": 74,
+        "slop": 55
+      },
+      "gateResults": [
+        {
+          "id": "remember_brand.brand_recognisable_first_2s",
+          "gate": "the brand is recognisable in the first two seconds through product or visual codes",
+          "passed": true,
+          "evidence": "f1 (~0.9s) centers the unmistakable matte light stone-gray Teenage Engineering EP-133 K.O. II chassis with readable K.O. II / サンプラー silkscreen, circular dot-matrix speaker grille, glossy black display, and white/orange/black rotary encoders.",
+          "cap": null
+        },
+        {
+          "id": "remember_brand.peak_image_competitor_proof",
+          "gate": "the peak image could not easily belong to a competitor",
+          "passed": true,
+          "evidence": "f9-f11 (symmetrical frontal hero hold on forest-green felt with blush vellum and brass caliper) displays the exact EP-133 K.O. II calculator-grid silhouette, K.O. II / サンプラー / 128 MB SAMPLER COMPOSER marks, dot-matrix speaker grille, and #FA4E1C orange accents unique to Teenage Engineering.",
+          "cap": null
+        },
+        {
+          "id": "remember_brand.name_appears_at_end",
+          "gate": "the brand or product name appears again at the end",
+          "passed": true,
+          "evidence": "f12 (20.16-22.04s end card) sets 'EP-133 K.O. II' and 'Engineered in Stockholm.' in crisp white type with a #FA4E1C accent rule over the real 2.webp product photograph.",
+          "cap": null
+        },
+        {
+          "id": "remember_brand.best_moment_connects_to_brand",
+          "gate": "a viewer can connect the best moment back to the brand",
+          "passed": true,
+          "evidence": "Peak hero hold in f9-f11 cleanly presents the complete EP-133 K.O. II and K.O. II mark before cutting directly into the 'EP-133 K.O. II / Engineered in Stockholm.' end card on f12.",
+          "cap": null
+        },
+        {
+          "id": "brandcraft.product_truth",
+          "passed": true,
+          "evidence": "Multiple verifiable product and construction truths are visibly demonstrated: exact 240 × 176 × 16 mm calculator scale beside real brushed brass vernier calipers (f1-f3), matte PA66 surface texture and circular dot-matrix speaker perforations under raking macro light (f4-f5), solid unlit opaque white-stem orange X / glossy black Y collar encoders beneath an actively pulsing glossy black super-segment hybrid LED display (19.3 -> 138 -> 118 in f6-f8), and complete control layout (f9-f11).",
+          "cap": null
+        },
+        {
+          "id": "brandcraft.product_fidelity",
+          "passed": true,
+          "evidence": "Chassis proportions, matte stone-gray PA66 finish, K.O. II / サンプラー marks, circular speaker matrix, glossy black active display, white-stem orange X / glossy black Y collar encoders, fader, and 3x4 keypad match 2.webp and 6.webp across f1-f12 with zero glowing plastic hallucinations or morphing geometry; only minor secondary slips remain ('48 SAMPLER COMPOSER' in f4-f5, cropped VOLUME knob and inherited far-right side jack in f6-f8, fine silkscreen softening in f2-f8).",
+          "cap": null
+        },
+        {
+          "id": "brandcraft.not_generic_luxury",
+          "passed": true,
+          "evidence": "Every frame f1-f12 is anchored in unmistakable Teenage Engineering EP-133 K.O. II hardware geometry, Japanese katakana silkscreen, color-coded collar encoders, and brushed brass caliper scale framing that could never be swapped for another brand.",
+          "cap": null
+        },
+        {
+          "id": "brandcraft.hero_beat",
+          "passed": true,
+          "evidence": "f9-f11 (goal-5-s4) delivers a razor-sharp, stable symmetrical frontal hero hold where the complete EP-133 K.O. II, K.O. II / サンプラー / 128 MB SAMPLER COMPOSER legends, speaker grille, active display, three knobs, and full 3x4 keypad read unmistakably.",
+          "cap": null
+        }
+      ],
+      "repairs": [],
+      "slopHits": [
+        {
+          "item": "invented_or_garbled_text",
+          "frame": "f2-f5, f6-f8",
+          "note": "Minor secondary deck text degrades under macro/zoom: '128 MB SAMPLER COMPOSER' blurs in f2-f3 and reads '48 SAMPLER COMPOSER' alongside 'TOUND'/'TMINQ'/'BANPLE' in f4-f5; goal-5-s3 retains an inherited right-edge side jack (f6-f8), brief '8' on key '6' (f6), and softened fine deck labels ('TINE', 'CROP', 'TINING', '...OVONE') by f8."
+        },
+        {
+          "item": "illegible typography / text over busy backgrounds",
+          "frame": "f3, f4-f5, f12",
+          "note": "'PA66 matte chassis' sits directly over the focal orange X and glossy black Y rotary encoders in f4-f5; '240 × 176' slightly overlaps the bottom keypad edge in f3; end-card headline 'EP-133 K.O. II' crosses the darkened bottom keypad row in f12."
+        },
+        {
+          "item": "end card visual continuity break",
+          "frame": "f12",
+          "note": "End card preserves the real 2.webp product and #FA4E1C accent line but drops the film's established forest-green drafting felt and blush vellum world into 2.webp's pure black top/bottom letterbox bars."
+        }
+      ]
+    },
+    "technical": {
+      "status": "pass",
+      "report": "compositions/2/validation_report.json",
+      "repairPlan": "compositions/2/repair_plan.json",
+      "contactSheet": "compositions/2/contact-sheet.png",
+      "blockerCount": 0,
+      "majorCount": 0,
+      "minorCount": 1,
+      "wallTimeMs": 2639,
+      "mode": "video-only"
+    }
+  }
+}

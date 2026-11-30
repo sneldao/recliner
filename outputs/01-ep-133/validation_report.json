@@ -1,0 +1,158 @@
+{
+  "artifact_type": "validation_report",
+  "version": "0.1.0",
+  "created_at": "2026-11-30T14:11:43Z",
+  "source_brief": "/Users/udingethe/Dev/recliner/briefs/01-ep-133.md",
+  "target_video": "runs/20261130-131318-01-ep-133/compositions/2/final.mp4",
+  "status": "pass",
+  "hard_gates": [
+    {
+      "id": "video.exists",
+      "passed": true,
+      "severity": "blocker",
+      "evidence": [
+        "runs/20261130-131318-01-ep-133/compositions/2/final.mp4"
+      ]
+    },
+    {
+      "id": "video.playable",
+      "passed": true,
+      "severity": "blocker",
+      "actual": {
+        "duration_seconds": 22.04,
+        "has_video_stream": true
+      }
+    },
+    {
+      "id": "duration.in_range",
+      "passed": true,
+      "severity": "blocker",
+      "actual": 22.04,
+      "details": "required range 18-24s"
+    },
+    {
+      "id": "resolution.minimum",
+      "passed": true,
+      "severity": "major",
+      "actual": {
+        "width": 1080,
+        "height": 1920,
+        "short_edge": 1080
+      }
+    },
+    {
+      "id": "frame_rate.valid",
+      "passed": true,
+      "severity": "major",
+      "actual": 30.0
+    },
+    {
+      "id": "video.black_segments",
+      "passed": true,
+      "severity": "major",
+      "actual": {
+        "total_black_seconds": 0,
+        "segments": []
+      }
+    },
+    {
+      "id": "video.frozen_segments",
+      "passed": true,
+      "severity": "major",
+      "actual": {
+        "total_frozen_seconds": 0,
+        "segments": []
+      }
+    },
+    {
+      "id": "audio.present",
+      "passed": true,
+      "severity": "major",
+      "actual": {
+        "audio_stream_count": 1
+      }
+    },
+    {
+      "id": "audio.not_silent",
+      "passed": true,
+      "severity": "major",
+      "actual": {
+        "mean_db": -20.8,
+        "max_db": 0.0
+      }
+    },
+    {
+      "id": "audio.not_clipping",
+      "passed": false,
+      "severity": "minor",
+      "actual": {
+        "mean_db": -20.8,
+        "max_db": 0.0
+      }
+    }
+  ],
+  "scores": {
+    "hook": 0,
+    "clarity": 0,
+    "visual_craft": 0,
+    "originality": 0,
+    "brief_fit": 0,
+    "reference_alignment": 0,
+    "diversity": 0,
+    "emotional_payoff": 0
+  },
+  "findings": [
+    {
+      "id": "finding-audio-clipping",
+      "severity": "minor",
+      "standard_id": "audio.not_clipping",
+      "reviewer": "technical-validator",
+      "finding": "Audio peak is 0.0dB and may be clipping.",
+      "evidence": [
+        "runs/20261130-131318-01-ep-133/compositions/2/final.mp4"
+      ],
+      "recommendation": "Lower the mix or add limiting before final render.",
+      "repairable": true,
+      "target": "audio.mix"
+    }
+  ],
+  "summary": "Validation passed with 1 minor finding(s).",
+  "agentic_review_status": "not_run",
+  "cost": {
+    "band_plan": "not_used",
+    "model_input_tokens": 0,
+    "model_output_tokens": 0,
+    "estimated_model_cost_usd": 0,
+    "tavily_credits": 0,
+    "wall_time_ms": 2639
+  },
+  "inputs": {
+    "artifact_root": "runs/20261130-131318-01-ep-133/compositions/2",
+    "scene_metadata": "runs/20261130-131318-01-ep-133/compositions/2/scene_metadata.json",
+    "scene_plan": "runs/20261130-131318-01-ep-133/compositions/2/scene_plan.json",
+    "contact_sheet": "runs/20261130-131318-01-ep-133/compositions/2/contact-sheet.png"
+  },
+  "probes": {
+    "video": {
+      "path": "runs/20261130-131318-01-ep-133/compositions/2/final.mp4",
+      "duration_seconds": 22.04,
+      "width": 1080,
+      "height": 1920,
+      "fps": 30.0,
+      "video_codec": "h264",
+      "audio_stream_count": 1,
+      "black_segments": [],
+      "freeze_segments": [],
+      "audio_volume": {
+        "mean_db": -20.8,
+        "max_db": 0.0
+      }
+    },
+    "scene": {
+      "mode": "video_only"
+    }
+  },
+  "warnings": [
+    "scene validation skipped: video-only mode"
+  ]
+}
