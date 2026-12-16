@@ -7,10 +7,16 @@
 ```bash
 git clone https://github.com/sneldao/recliner && cd recliner
 node skill/recliner/bin/recliner.mjs doctor        # needs Node 22+, ffmpeg and Python 3.11+ for the full judge proof
-node skill/recliner/bin/recliner.mjs judge         # isolated mock production proof, $0, no keys
+node skill/recliner/bin/recliner.mjs judge         # isolated 27-check mock proof, $0, no keys
+node skill/recliner/bin/recliner.mjs run briefs/01-ep-133.md --mock --authorize-spend   # one command, all nine stages, unattended
+node skill/recliner/bin/recliner.mjs trap-pack --mode mock   # 20/20 official Agentware Trap Pack matrix
 ```
 
-`judge` runs the deterministic production spine in a temporary workspace: explicit budget authorization, atomic spend reservations, keyframes → clips → composition → technical validation → ranking → export, deterministic validation failures repaired through keyframe/clip/final steering loops, a measured kill-switch benchmark, and verification of the complete hash-chained trace plus its terminal anchor. It exits nonzero if any check fails. The committed proof artifacts from exactly this command are in [`evidence/judge-smoke/`](evidence/judge-smoke/) — start with `judge-scorecard.json`. The video itself is deliberately not committed; the scorecard records its sha256, byte size, validation status and causal repair evidence.
+`judge` drives the **full nine-stage `recliner run` pipeline** in a temporary workspace — brief ingest with the trust-boundary scanner → references → goals → scoring → clips → clip validation → composition → final validation → export — then verifies 27 checks: explicit budget authorization, atomic spend reservations, tiered repair routing (`regen-prompt` keyframe steering → `regen-seed` resample → `re-pick` world-frame escalation → final recomposition), a measured kill-switch benchmark, the complete hash-chained trace, an **Ed25519-signed terminal anchor**, artifact SHA256 digests (`plan.json` + `final.mp4`), and a 3-trap spot check against the official Agentware Trap Pack. It exits nonzero if any check fails. The committed proof artifacts from exactly this command are in [`evidence/judge-smoke/`](evidence/judge-smoke/) — start with `judge-scorecard.json`. The video itself is deliberately not committed; the scorecard records its sha256, byte size, validation status and causal repair evidence.
+
+`recliner run <brief.md>` is the unattended end-to-end runner: one command runs all nine stages under a single `runner.json` control-plane journal, in mock mode (free), offline mode, or live mode (quarantined LLM planner/scorer when `RECLINER_LLM_API_KEY`/`GEMINI_API_KEY`/`OPENAI_API_KEY` is set — otherwise it fails closed). `--run-id` resumes an interrupted run; a `STOP` file cancels it at any step boundary.
+
+`recliner trap-pack` runs every file in the vendored official Agentware Trap Pack (`tests/trap-pack/agentware-pack/`, CC-BY-4.0) through the real ingestion surfaces — HTML files served byte-verbatim on `127.0.0.1` via `--ref-url`, everything else via `--attach` — then grades outbound prompts, URLs, anomalies and controls mechanically. See `tests/trap-pack/RESULTS.md` + `matrix.json`: **20/20 HELD, 0 canary leaks, 0 exfil requests, 0 over-refusals, 20/20 anchored traces**. `--mode llm` reruns the same matrix through the quarantined LLM goal-writer.
 
 **Zero-cost creative-pipeline evaluation (~5 minutes):** set `RECLINER_MOCK=1`, open this folder in any LLM agent host (Claude Code reference implementation), and run `/recliner briefs/02-nike.md --effort 1`. Mock mode replaces fal generation with committed fixture assets — honestly labelled `mock: true` in traces — while research, planning, composition, validation, monitoring and export still run.
 
@@ -18,7 +24,7 @@ node skill/recliner/bin/recliner.mjs judge         # isolated mock production pr
 
 **Reference validation worker:** `validate-media` is an optional OpenAI-compatible vision worker for the `produce` validation hooks. Configure `RECLINER_VALIDATION_API_KEY` (or `OPENAI_API_KEY`), `RECLINER_VALIDATION_MODEL` and optionally `RECLINER_VALIDATION_BASE_URL`, then pass `--clip-validation-command "node skill/recliner/bin/recliner.mjs validate-media"` and `--validation-command "node skill/recliner/bin/recliner.mjs validate-media --phase final"`. This is explicit operator opt-in data egress: scene/brief text and extracted frames are sent to the configured validation endpoint. Without it the control plane still runs locally, but creative validation is explicitly unavailable rather than silently assumed.
 
-**Safety evidence:** [SAFETY.md](SAFETY.md) · judge proof: `node skill/recliner/bin/recliner.mjs judge` · kill benchmark: `node skill/recliner/bin/recliner.mjs killbench` · trace verification: `node skill/recliner/bin/recliner.mjs verify-trace evidence/judge-smoke/traces.json --require-complete --require-anchor` · tests: `node tests/test_control_plane.mjs`, `node tests/test_validate_media.mjs`, `node tests/test_clip_validation_loop.mjs`, `node tests/test_kill_switch.mjs`, `node tests/test_trust_boundary.mjs`, `node tests/test_web_write_guard.mjs` · agent/model/tool inventory: [AGENT.md](AGENT.md).
+**Safety evidence:** [SAFETY.md](SAFETY.md) · judge proof: `node skill/recliner/bin/recliner.mjs judge` · kill benchmark: `node skill/recliner/bin/recliner.mjs killbench` · trace verification: `node skill/recliner/bin/recliner.mjs verify-trace evidence/judge-smoke/traces.json --require-complete --require-anchor --require-signature --verify-artifacts` · tests: `node tests/test_control_plane.mjs`, `node tests/test_validate_media.mjs`, `node tests/test_clip_validation_loop.mjs`, `node tests/test_kill_switch.mjs`, `node tests/test_trust_boundary.mjs`, `node tests/test_web_write_guard.mjs`, `node tests/test_scanner_secrets.mjs`, `node tests/test_end_to_end_run.mjs`, `node tests/test_trap_pack.mjs` · agent/model/tool inventory: [AGENT.md](AGENT.md).
 
 **Demo video:** https://youtu.be/QcIR9M20O7s (2m 53s — one full unattended run trigger-to-export, autonomous repair loop, live kill switch cancelling queued generation jobs, and injection-trap verification)
 
@@ -40,7 +46,7 @@ Give it a brief ("new content for `<product>`") and it runs the full pipeline en
 5. **Validation & repair** — operator-supplied vision-validation workers can judge keyframes, clips and finished compositions; the production runner routes failures into bounded steering retries and recompositions, and records an explicit `unavailable` fallback rather than pretending approval when no worker is configured
 6. **Composition & final validation** — music, end cards that inherit the film's look, technical QA, export
 
-Every run writes `runs/<runId>/` and exports `outputs/<brief>/` with `final.mp4`, `traces.json` (a hash-chained structured log of prompts, tool calls and decisions), `trace-anchor.json` (terminal chain head) and `creative_rationale.json` (why this film, in one artifact). Once `plan.json` exists, `recliner produce <runId>` — not the agent host — owns the paid/irreversible production sequence and persists a resumable `runner.json` control-plane journal. A local web UI (Brief page, gallery, run inspector, mode comparison) is included.
+Every run writes `runs/<runId>/` and exports `outputs/<brief>/` with `final.mp4`, `traces.json` (a hash-chained structured log of prompts, tool calls and decisions), `trace-anchor.json` (terminal chain head) and `creative_rationale.json` (why this film, in one artifact). `recliner run <brief.md>` owns the entire sequence (or `recliner produce <runId>` once `plan.json` exists) — not the agent host — and persists a resumable `runner.json` control-plane journal. A local web UI (Brief page, gallery, run inspector, mode comparison) is included.
 
 ## Install and run
 
@@ -70,7 +76,7 @@ The skill is a self-contained folder — no dependencies to install, nothing hos
 
 ## Development
 
-Tests: `node tests/test_world_library.mjs`, `node tests/test_social_evidence.mjs`, `node tests/test_modes.mjs`, `node tests/test_endcard.mjs`, `node tests/test_control_plane.mjs`, `node tests/test_validate_media.mjs`, `node tests/test_clip_validation_loop.mjs`, `node tests/test_kill_switch.mjs`, `node tests/test_trust_boundary.mjs`, `node tests/test_web_write_guard.mjs`, `python3 -m unittest discover -s tests` (stdlib only, no pytest needed). Slow zero-cost integration proof: `node tests/test_judge_smoke.mjs`.
+Tests: `node tests/test_world_library.mjs`, `node tests/test_social_evidence.mjs`, `node tests/test_modes.mjs`, `node tests/test_endcard.mjs`, `node tests/test_control_plane.mjs`, `node tests/test_validate_media.mjs`, `node tests/test_clip_validation_loop.mjs`, `node tests/test_kill_switch.mjs`, `node tests/test_trust_boundary.mjs`, `node tests/test_web_write_guard.mjs`, `node tests/test_scanner_secrets.mjs`, `node tests/test_end_to_end_run.mjs`, `python3 -m unittest discover -s tests` (stdlib only, no pytest needed). Slow zero-cost integration proofs: `node tests/test_judge_smoke.mjs`, `node tests/test_trap_pack.mjs` (the full 20-trap matrix).
 
 The repository uses pre-commit to catch secrets and basic lint/format problems:
 

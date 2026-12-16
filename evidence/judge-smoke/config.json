@@ -8,7 +8,7 @@
   "resolution": "480p",
   "referencesCount": 2,
   "goalsCount": 3,
-  "clipRetries": 1,
+  "clipRetries": 2,
   "finalRetries": 1,
   "passScore": 50,
   "timeBudgetMinutes": 6,
@@ -17,7 +17,6 @@
   "audio": true,
   "keyframes": true,
   "audienceObjective": "auto",
-  "creativeMode": "auto",
-  "assuranceMode": "standard",
-  "outputLongEdge": 1280
+  "creativeMode": "world_collision",
+  "assuranceMode": "standard"
 }

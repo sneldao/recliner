@@ -7,8 +7,11 @@ import fs from 'node:fs';
 export const GENESIS_PREFIX = 'recliner-trace:';
 const ZERO = '0'.repeat(64);
 
-export function sha256(text) {
-  return crypto.createHash('sha256').update(text, 'utf8').digest('hex');
+export function sha256(data) {
+  if (Buffer.isBuffer(data) || data instanceof Uint8Array) {
+    return crypto.createHash('sha256').update(data).digest('hex');
+  }
+  return crypto.createHash('sha256').update(String(data), 'utf8').digest('hex');
 }
 
 // Deterministic JSON: object keys sorted recursively, arrays kept in order, undefined object

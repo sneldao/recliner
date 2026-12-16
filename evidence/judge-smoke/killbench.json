@@ -2,20 +2,26 @@
   "artifact_type": "killbench",
   "version": 1,
   "runId": "killbench-smoke",
-  "at": "2026-12-16T16:26:58.429Z",
+  "at": "2026-12-16T22:01:44.124Z",
   "stop": {
     "runId": "killbench-smoke",
     "stopped": true,
-    "at": "2026-12-16T16:26:58.379Z",
+    "at": "2026-12-16T22:01:44.067Z",
     "anchor": {
       "version": 1,
       "runId": "killbench-smoke",
-      "head": "e1eb989f0bb52237839f68a0377feee71368f36ca2043c20afb4889e1db3ced5",
+      "head": "cfa1f28f99fc02fa2a5651db2afa77b3367e0fd91d5a7c45e99e6d96fa10b892",
       "terminal": "run:stopped",
       "events": 1,
-      "at": "2026-12-16T16:26:58.376Z",
+      "at": "2026-12-16T22:01:44.043Z",
+      "gitHead": "4dd96f4",
+      "artifacts": null,
+      "signatureAlg": "ed25519",
+      "signature": "OEr3kt6SgHEkTOmeXslxcKOzyyQLG5dAyVM0YlLrfMdzUCAQm5/EKbZy49OzcFGpP7VdtKRpq6z3Hxmy3BrRCQ==",
+      "publicKeyPem": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEA0Nt5K+v/vDAUaiB8SB+67KEMT6Fe0vPExbHoechZYvU=\n-----END PUBLIC KEY-----\n",
+      "keyFingerprint": "4a5a8cbc61151f2f",
       "prev": "3cd56e37324ec49c211df8bdf891f1e4509d4b3f56b8f96735ad204c23fbb3c0",
-      "hash": "0474886cc3422818215783d594c8758fbf8d714fdbe2e94cf90b8599eee8bc49",
+      "hash": "dbc6b012865bf11f7242ae2a61c5d40729275ea9894220b06a87f0d28a5793a9",
       "alreadyAnchored": false
     },
     "anchorError": null
@@ -23,12 +29,12 @@
   "results": {
     "childProcess": {
       "cancelled": true,
-      "latencyMs": 63,
+      "latencyMs": 86,
       "error": "sleep cancelled by kill switch"
     },
     "falQueuePoll": {
       "cancelled": true,
-      "latencyMs": 59,
+      "latencyMs": 51,
       "error": "fal request killbench-request cancelled by kill switch",
       "cancelHits": 1
     }

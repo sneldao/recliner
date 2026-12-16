@@ -3,6 +3,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { execSync } from 'node:child_process';
 import { sealStep } from './trace-chain.mjs';
+import { redactValue } from './secrets.mjs';
 
 export const STAGES = [
   ['brief', 'Brief'],
@@ -43,7 +44,7 @@ export function writeJson(runId, name, data) {
   const file = runPath(runId, name);
   fs.mkdirSync(path.dirname(file), { recursive: true });
   const tmp = `${file}.${process.pid}.tmp`;
-  fs.writeFileSync(tmp, JSON.stringify(data, null, 2));
+  fs.writeFileSync(tmp, `${JSON.stringify(data, null, 2)}\n`);
   fs.renameSync(tmp, file);
   return file;
 }
@@ -108,7 +109,10 @@ export function appendTrace(runId, step) {
     at: new Date().toISOString(),
     ...(step.extra || {}),
   };
-  traces.steps.push(sealStep(runId, base, traces.steps[traces.steps.length - 1]));
+  // Configured environment secrets must never land in traces.json, even if a worker
+  // echoes them into a prompt, tool result or error string.
+  const sealed = redactValue(base);
+  traces.steps.push(sealStep(runId, sealed, traces.steps[traces.steps.length - 1]));
   writeJson(runId, 'traces.json', traces);
   return traces;
 }

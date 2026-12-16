@@ -1,79 +1,111 @@
 {
   "version": 1,
-  "name": "production",
-  "runId": "judge-smoke",
-  "pid": 13957,
+  "name": "full-pipeline",
+  "runId": "20261216-220144-judge-smoke",
+  "pid": 66839,
   "status": "done",
-  "startedAt": "2026-12-16T16:26:58.510Z",
-  "updatedAt": "2026-12-16T16:27:45.645Z",
+  "startedAt": "2026-12-16T22:01:44.126Z",
+  "updatedAt": "2026-12-16T22:02:22.701Z",
   "currentStep": null,
   "steps": {
+    "ingest-brief": {
+      "id": "ingest-brief",
+      "stage": "brief",
+      "status": "done",
+      "startedAt": "2026-12-16T22:01:44.126Z",
+      "finishedAt": "2026-12-16T22:01:45.264Z",
+      "note": "scan, parse and submit the brief"
+    },
+    "gather-references": {
+      "id": "gather-references",
+      "stage": "references",
+      "status": "done",
+      "startedAt": "2026-12-16T22:01:45.268Z",
+      "finishedAt": "2026-12-16T22:01:45.273Z",
+      "note": "operator command, ref urls, search, or an honest offline artifact"
+    },
+    "generate-goals": {
+      "id": "generate-goals",
+      "stage": "goals",
+      "status": "done",
+      "startedAt": "2026-12-16T22:01:45.276Z",
+      "finishedAt": "2026-12-16T22:01:45.283Z",
+      "note": "operator command, quarantined LLM, or deterministic offline goals"
+    },
+    "score-and-plan": {
+      "id": "score-and-plan",
+      "stage": "scoring",
+      "status": "done",
+      "startedAt": "2026-12-16T22:01:45.285Z",
+      "finishedAt": "2026-12-16T22:01:45.310Z",
+      "note": "Jev, quarantined LLM scorer, or deterministic rubric"
+    },
     "keyframes": {
       "id": "keyframes",
       "stage": "clips",
       "status": "done",
-      "startedAt": "2026-12-16T16:26:58.518Z",
-      "finishedAt": "2026-12-16T16:27:02.476Z",
+      "startedAt": "2026-12-16T22:01:45.340Z",
+      "finishedAt": "2026-12-16T22:01:47.131Z",
       "note": "generate and validate one still per scene before paying for video"
     },
     "animate-clips": {
       "id": "animate-clips",
       "stage": "clips",
       "status": "done",
-      "startedAt": "2026-12-16T16:27:02.477Z",
-      "finishedAt": "2026-12-16T16:27:08.595Z",
+      "startedAt": "2026-12-16T22:01:47.133Z",
+      "finishedAt": "2026-12-16T22:01:53.558Z",
       "note": "animate accepted keyframes into scene clips"
     },
     "compose": {
       "id": "compose",
       "stage": "composition",
       "status": "done",
-      "startedAt": "2026-12-16T16:27:08.598Z",
-      "finishedAt": "2026-12-16T16:27:28.186Z",
+      "startedAt": "2026-12-16T22:01:53.562Z",
+      "finishedAt": "2026-12-16T22:02:06.625Z",
       "note": "compose accepted clips into a deliverable"
     },
     "technical-validation": {
       "id": "technical-validation",
       "stage": "final_validation",
       "status": "done",
-      "startedAt": "2026-12-16T16:27:28.189Z",
-      "finishedAt": "2026-12-16T16:27:30.414Z",
+      "startedAt": "2026-12-16T22:02:06.628Z",
+      "finishedAt": "2026-12-16T22:02:08.056Z",
       "note": "deterministic ffmpeg/audio QA"
     },
     "creative-validation": {
       "id": "creative-validation",
       "stage": "final_validation",
       "status": "done",
-      "startedAt": "2026-12-16T16:27:30.417Z",
-      "finishedAt": "2026-12-16T16:27:30.514Z",
+      "startedAt": "2026-12-16T22:02:08.058Z",
+      "finishedAt": "2026-12-16T22:02:08.110Z",
       "note": "creative final review or an explicitly labelled unavailable fallback"
     },
     "final-repair": {
       "id": "final-repair",
       "stage": "final_validation",
       "status": "done",
-      "startedAt": "2026-12-16T16:27:30.516Z",
-      "finishedAt": "2026-12-16T16:27:45.615Z",
+      "startedAt": "2026-12-16T22:02:08.113Z",
+      "finishedAt": "2026-12-16T22:02:22.666Z",
       "note": "apply at most config.finalRetries validation-driven recomposition loops"
     },
     "rank": {
       "id": "rank",
       "stage": "final_validation",
       "status": "done",
-      "startedAt": "2026-12-16T16:27:45.616Z",
-      "finishedAt": "2026-12-16T16:27:45.623Z",
+      "startedAt": "2026-12-16T22:02:22.669Z",
+      "finishedAt": "2026-12-16T22:02:22.677Z",
       "note": "select the highest-scoring composition"
     },
     "export": {
       "id": "export",
       "stage": "output",
       "status": "done",
-      "startedAt": "2026-12-16T16:27:45.625Z",
-      "finishedAt": "2026-12-16T16:27:45.643Z",
+      "startedAt": "2026-12-16T22:02:22.679Z",
+      "finishedAt": "2026-12-16T22:02:22.698Z",
       "note": "copy final artifacts to outputs/"
     }
   },
   "events": [],
-  "finishedAt": "2026-12-16T16:27:45.645Z",
+  "finishedAt": "2026-12-16T22:02:22.701Z",
   "note": "exported outputs/judge-smoke/final.mp4"
 }

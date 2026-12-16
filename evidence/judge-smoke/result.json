@@ -6,38 +6,40 @@
       "file": "compositions/1/final.mp4",
       "thumbnail": "compositions/1/thumb.jpg",
       "compositor": "ffmpeg",
-      "durationSeconds": 11.9,
-      "width": 720,
-      "height": 1280,
+      "durationSeconds": 12.4,
+      "width": 1080,
+      "height": 1920,
       "clips": [
         {
           "sceneId": "s1",
-          "attempt": 3,
-          "file": "clips/s1/3.mp4"
+          "attempt": 4,
+          "file": "clips/s1/4.mp4"
         },
         {
           "sceneId": "s2",
-          "attempt": 3,
-          "file": "clips/s2/3.mp4"
+          "attempt": 4,
+          "file": "clips/s2/4.mp4"
         }
       ],
       "endCard": {
-        "headline": "Dawn Roasters",
-        "subline": "Small-batch coffee, roasted at first light",
-        "seconds": 1.5,
+        "headline": "Judge smoke kettle promo",
+        "subline": "see it for yourself",
+        "seconds": 2,
         "visualMode": "final-frame",
-        "typography": "editorial",
-        "palette": [],
+        "typography": "native",
+        "palette": [
+          "neutral"
+        ],
         "background": {
           "mode": "final-frame",
-          "source": "clips/s2/3.mp4",
+          "source": "clips/s2/4.mp4",
           "at": 4.82
         }
       },
       "audio": {
         "present": true,
         "bed": "compositions/1/bed.wav",
-        "lufs": -14.2,
+        "lufs": -14.4,
         "truePeak": -1.4,
         "audible": true
       },
@@ -65,7 +67,7 @@
         "blockerCount": 0,
         "majorCount": 0,
         "minorCount": 0,
-        "wallTimeMs": 1876,
+        "wallTimeMs": 1316,
         "mode": "video-only"
       }
     },
@@ -75,38 +77,40 @@
       "file": "compositions/2/final.mp4",
       "thumbnail": "compositions/2/thumb.jpg",
       "compositor": "ffmpeg",
-      "durationSeconds": 11.9,
-      "width": 720,
-      "height": 1280,
+      "durationSeconds": 12.4,
+      "width": 1080,
+      "height": 1920,
       "clips": [
         {
           "sceneId": "s1",
-          "attempt": 4,
-          "file": "clips/s1/4.mp4"
+          "attempt": 5,
+          "file": "clips/s1/5.mp4"
         },
         {
           "sceneId": "s2",
-          "attempt": 3,
-          "file": "clips/s2/3.mp4"
+          "attempt": 4,
+          "file": "clips/s2/4.mp4"
         }
       ],
       "endCard": {
-        "headline": "Dawn Roasters",
-        "subline": "Small-batch coffee, roasted at first light",
-        "seconds": 1.5,
+        "headline": "Judge smoke kettle promo",
+        "subline": "see it for yourself",
+        "seconds": 2,
         "visualMode": "final-frame",
-        "typography": "editorial",
-        "palette": [],
+        "typography": "native",
+        "palette": [
+          "neutral"
+        ],
         "background": {
           "mode": "final-frame",
-          "source": "clips/s2/3.mp4",
+          "source": "clips/s2/4.mp4",
           "at": 4.82
         }
       },
       "audio": {
         "present": true,
         "bed": "compositions/2/bed.wav",
-        "lufs": -14.2,
+        "lufs": -14.4,
         "truePeak": -1.4,
         "audible": true
       },
@@ -129,7 +133,7 @@
         "blockerCount": 0,
         "majorCount": 0,
         "minorCount": 0,
-        "wallTimeMs": 1927,
+        "wallTimeMs": 1318,
         "mode": "video-only"
       }
     }

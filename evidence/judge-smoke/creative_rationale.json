@@ -1,17 +1,19 @@
 {
   "artifact_type": "creative_rationale",
   "version": "0.1.0",
-  "created_at": "2026-12-16T16:27:45.635Z",
-  "runId": "judge-smoke",
+  "created_at": "2026-12-16T22:02:22.688Z",
+  "runId": "20261216-220144-judge-smoke",
   "brief": {
-    "file": null,
-    "promote": "Judge smoke artifact",
-    "objective": "Prove the deterministic production control plane offline in mock mode.",
+    "file": "judge-smoke.md",
+    "promote": "Judge smoke kettle promo",
+    "objective": "Objective: a 10-second short-form promo spot for a countertop pour-over kettle.\nPlatform: TikTok, 9:16. Tone: warm, tactile, quiet confidence.",
     "platform": "TikTok",
     "aspectRatio": "9:16"
   },
-  "creativeThesis": "Judge smoke proof",
-  "intent": null,
+  "creativeThesis": "A ugc-creator approach where Judge smoke kettle promo is the agent of the reveal hook, built for remember_brand.",
+  "intent": {
+    "product": "Judge smoke kettle promo"
+  },
   "modeContext": {
     "audienceObjective": {
       "id": "remember_brand",
@@ -47,90 +49,119 @@
     "creativeMode": {
       "artifact_type": "creative_mode",
       "version": "0.1.0",
-      "id": "brandcraft",
-      "label": "Brandcraft",
+      "id": "world_collision",
+      "label": "World Collision",
       "status": "active",
-      "oneLine": "Turn verified product truth, materials and construction into a controlled brand-memory film.",
+      "oneLine": "Drop the product into a recognisable narrative world and make it the causal object in the surprise.",
       "whenToUse": [
-        "premium or design-led products",
-        "fashion, beauty, hardware, food, drink and crafted objects",
-        "briefs where product fidelity and brand memory matter more than jokes"
+        "shareable or humorous briefs",
+        "products that benefit from incongruity or cultural recognition",
+        "commodity categories that need a memorable narrative device",
+        "audiences who need a reason to stop before they care about the product"
       ],
       "hardConstraints": [
-        "The film must be anchored in at least two verifiable product, material, construction, provenance or usage truths.",
-        "The product or its clearest visual proxy is visible from the first frame and receives one unmistakable hero beat.",
-        "Do not use generic luxury atmosphere, floating products in voids, empty premium adjectives or abstract gloss as the main idea.",
-        "Copy is restrained and concrete; the product truth carries the film."
+        "Use broad genre grammar (heist, expedition, sports broadcast, control room, nature documentary, courtroom, silent-film, cooking show), not exact copyrighted scenes, characters or celebrity likenesses.",
+        "The product must cause, interrupt, enable or resolve the central action; it cannot be a pasted prop.",
+        "The world must be recognisable within two seconds.",
+        "The joke or surprise must have one clear setup, escalation and payoff.",
+        "Product identity remains readable even inside the stylised world."
       ],
       "planningInstructions": {
         "goalSpread": [
-          "one material or construction study",
-          "one making/provenance/operation piece",
-          "one use or object-transformation piece",
-          "one restrained wildcard that remains product-true"
+          "one deadpan institutional world",
+          "one high-stakes cinematic world",
+          "one documentary or broadcast world",
+          "one tactile miniature or absurd-world wildcard"
         ],
         "sceneGrammar": [
-          "material or product-code hook",
-          "construction, provenance, handling or use detail",
-          "transformation, assembly or proof",
-          "hero product and brand-memory payoff"
+          "world established with product already implicated",
+          "escalation or comic obstruction",
+          "product causes the turn",
+          "payoff that connects back to the brand"
         ],
         "referenceRequirements": [
-          "front or hero product photography",
-          "macro or detail imagery when available",
-          "official construction/material/provenance facts",
-          "one reference showing premium pacing or controlled composition"
+          "product photography for identity",
+          "one reference for the chosen world's visual grammar",
+          "one reference for comic timing, documentary tone or cinematic pacing where available"
         ],
         "promptRules": [
-          "name exact colour, material, geometry, finish and brand-mark placement in every scene",
-          "prefer macro, controlled studio or documentary hand operations over abstract environments",
-          "show one completed physical action per scene",
-          "do not ask the image model to render typography beyond the real product mark"
+          "state the genre world through props, wardrobe, framing and behaviour rather than naming copyrighted IP",
+          "when a worldAnchor frame is attached, describe the shot as an original composition inside that world — same location grammar, lighting, palette and era — never a copy of the anchor frame",
+          "the product enters the action in scene 1 and remains visible or causally present",
+          "prefer one clear gag or dramatic incongruity over many unrelated jokes",
+          "keep faces, hand interaction and complex choreography simple enough to survive generation"
+        ],
+        "worldAnchorRules": [
+          "choose one world frame per goal from world-offer.json whose setting, era or mood gives the product a genuine reason to exist there; a forced fit loses to a quieter natural fit",
+          "play the world completely straight: its characters behave as they always do, its stakes stay real, its tone is never winking; the comedy or drama comes only from the product colliding with that grammar",
+          "the product occupies the frame's productSlot or its nearest equivalent: the object the characters already care about, hold, guard, covet or use",
+          "characters react to the product in the world's own voice and logic, never with advertising language or explanations of benefits",
+          "one world per goal: do not blend frames from different worlds inside a single film"
         ]
       },
       "gates": [
         {
-          "id": "brandcraft.product_truth",
-          "question": "Is a verifiable product, material or construction truth visible rather than merely stated?",
+          "id": "world_collision.world_legible",
+          "question": "Can a stranger identify the narrative world or genre grammar within two seconds?",
           "failureCap": 55,
-          "repair": "Replace atmosphere with the specific material, construction or usage truth named in the plan."
+          "repair": "Strengthen world-specific props, wardrobe, framing, sound cues or procedural behaviour."
         },
         {
-          "id": "brandcraft.product_fidelity",
-          "question": "Does the product preserve the shape, colour, materials and brand-mark placement visible in productImages?",
+          "id": "world_collision.product_causal",
+          "question": "Does the product cause, interrupt, enable or resolve the action rather than sit beside it?",
+          "failureCap": 45,
+          "repair": "Rewrite the scene so the product is the object the characters or camera action depends on."
+        },
+        {
+          "id": "world_collision.payoff",
+          "question": "Is there a setup, escalation and payoff that a viewer can retell?",
+          "failureCap": 55,
+          "repair": "Cut extra setup, move the turn earlier and end on the consequence of the product's action."
+        },
+        {
+          "id": "world_collision.ip_safe",
+          "question": "Does the film avoid exact copyrighted characters, scenes, logos or celebrity likenesses while preserving broad genre grammar?",
+          "failureCap": 20,
+          "repair": "Replace exact references with original characters and generic genre cues."
+        },
+        {
+          "id": "world_collision.product_identity",
+          "question": "Does the product remain recognisably the real product inside the stylised world?",
           "failureCap": 30,
-          "repair": "Regenerate from product reference imagery and repeat exact product descriptors."
+          "repair": "Repeat exact product shape, colour, material and scale; simplify costume and environment detail."
         },
         {
-          "id": "brandcraft.not_generic_luxury",
-          "question": "Could this film be reused for another premium brand by changing only the end card?",
-          "failureCap": 60,
-          "repair": "Add a competitor-proof product detail, construction operation or documented brand fact."
-        },
-        {
-          "id": "brandcraft.hero_beat",
-          "question": "Is there one unmistakable hero beat where the product and real brand mark read clearly?",
-          "failureCap": 55,
-          "repair": "Create a close-up hero scene with stable product geometry and fewer competing actions."
+          "id": "world_collision.world_fidelity",
+          "question": "Does the shot read as inside the anchor world's grammar — location, light, palette, era — rather than a generic version of the genre?",
+          "failureCap": 50,
+          "repair": "Re-anchor: name the world's concrete props, light and texture from the anchor frame; if the world itself fights the product, re-pick a different frame."
         }
       ],
       "repairs": [
         {
-          "finding": "generic luxury atmosphere",
-          "action": "substitute a verified material, construction or provenance detail and make it the visual subject"
+          "finding": "product is decorative",
+          "action": "make the product trigger, interrupt or complete the central action"
         },
         {
-          "finding": "product geometry drift",
-          "action": "reduce interaction complexity, use product reference imagery and widen or simplify the shot"
+          "finding": "world reads as generic",
+          "action": "add genre-specific procedure, props, framing and performance rhythm"
         },
         {
-          "finding": "too static",
-          "action": "introduce one controlled hand operation, material transformation or object reveal"
+          "finding": "joke is scattered",
+          "action": "remove side gags and build one incongruity to a single payoff"
+        },
+        {
+          "finding": "world reads as a generic imitation of the genre",
+          "action": "tie the shot to the anchor frame's concrete location grammar, light and era, or re-pick a frame that fits the product better"
+        },
+        {
+          "finding": "characters notice the product like advertisers",
+          "action": "rewrite reactions in the world's own voice: the characters want the object for the world's own reasons"
         }
       ],
       "traceTags": [
-        "mode.brandcraft",
-        "taste.product_truth"
+        "mode.world_collision",
+        "taste.controlled_incongruity"
       ]
     },
     "assuranceMode": {
@@ -146,9 +177,9 @@
         "source": "inferred"
       },
       "creativeMode": {
-        "id": "brandcraft",
-        "reason": "brief is product/brand-led, so product truth and craft are the safest differentiators",
-        "source": "inferred"
+        "id": "world_collision",
+        "source": "explicit",
+        "reason": "creative mode selected by the user or run configuration"
       },
       "assuranceMode": {
         "id": "standard",
@@ -157,33 +188,60 @@
       }
     }
   },
-  "realWorldGrounding": [],
+  "realWorldGrounding": [
+    "grounded in Judge smoke kettle promo's physical design and use context"
+  ],
   "selectedGoal": {
-    "id": "goal-2",
-    "title": "Judge smoke proof",
-    "description": "A 15 second vertical teaser for a small-batch coffee roaster: dawn mood, tactile close-ups, one clear call to action.",
-    "confidence": 0.82,
+    "id": "goal-3",
+    "title": "Judge smoke kettle promo — ugc-creator reveal cut",
+    "description": "Judge smoke kettle promo short-form promo in a ugc-creator register with a reveal opening.",
+    "confidence": 0.91,
     "evidenceUse": [],
-    "style": "cinematic macro photography, warm golden morning light, shallow depth of field, 35mm film grain",
-    "styleTags": null
+    "style": "ugc-creator reveal",
+    "styleTags": {
+      "modality": "ugc-creator",
+      "hookType": "reveal",
+      "openingAction": "Judge smoke kettle promo enters frame with a decisive physical action",
+      "palette": [
+        "neutral"
+      ],
+      "pacing": "2 shots of 5s",
+      "cameraLanguage": "locked-off then push-in",
+      "musicGenre": "ugc-creator instrumental bed",
+      "derived": [
+        "openingAction",
+        "musicGenre"
+      ]
+    }
   },
   "endCard": {
-    "headline": "Dawn Roasters",
-    "subline": "Small-batch coffee, roasted at first light",
-    "seconds": 1.5,
+    "headline": "Judge smoke kettle promo",
+    "subline": "see it for yourself",
+    "seconds": 2,
     "visualMode": "final-frame",
-    "typography": "editorial",
-    "palette": [],
+    "typography": "native",
+    "palette": [
+      "neutral"
+    ],
     "background": {
       "mode": "final-frame",
-      "source": "clips/s2/3.mp4",
+      "source": "clips/s2/4.mp4",
       "at": 4.82
     }
   },
   "decisionEvidence": {
-    "scorer": null,
-    "selectedReason": null,
-    "alternatives": [],
+    "scorer": "deterministic-offline",
+    "selectedReason": "deterministic-offline rubric: brief fit, mode gate, producibility, grounding",
+    "alternatives": [
+      {
+        "goalId": "goal-2",
+        "confidence": 0.9
+      },
+      {
+        "goalId": "goal-1",
+        "confidence": 0.89
+      }
+    ],
     "referencesUsed": [],
     "compositor": "ffmpeg",
     "causalDecisions": [
@@ -191,12 +249,38 @@
         "name": "resolve-mode-context",
         "stage": "brief",
         "evidence": [
-          "brief promote/objective: Judge smoke artifact — Prove the deterministic production control plane offline in mock mode.",
+          "brief promote/objective: Judge smoke kettle promo — Objective: a 10-second short-form promo spot for a countertop pour-over kettle.\nPlatform: TikTok, 9:16. Tone: warm, tactile, quiet confidence.",
           "audience objective selection: no stronger behavioural signal; defaulting to brand memory",
-          "creative mode selection: brief is product/brand-led, so product truth and craft are the safest differentiators"
+          "creative mode selection: creative mode selected by the user or run configuration"
         ],
-        "decision": "run uses remember_brand × brandcraft × standard",
+        "decision": "run uses remember_brand × world_collision × standard",
         "consequence": "goal writing, scoring, keyframe/clip/final validation and repair steering must apply this objective and mode as hard constraints",
+        "before": null,
+        "after": null
+      },
+      {
+        "name": "resolve-mode-context",
+        "stage": "brief",
+        "evidence": [
+          "brief promote/objective: Judge smoke kettle promo — Objective: a 10-second short-form promo spot for a countertop pour-over kettle.\nPlatform: TikTok, 9:16. Tone: warm, tactile, quiet confidence.",
+          "audience objective selection: no stronger behavioural signal; defaulting to brand memory",
+          "creative mode selection: creative mode selected by the user or run configuration"
+        ],
+        "decision": "run uses remember_brand × world_collision × standard",
+        "consequence": "goal writing, scoring, keyframe/clip/final validation and repair steering must apply this objective and mode as hard constraints",
+        "before": null,
+        "after": null
+      },
+      {
+        "name": "score-goals",
+        "stage": "scoring",
+        "evidence": [
+          "goal confidences: goal-1=0.89, goal-2=0.9, goal-3=0.91",
+          "creative contract: remember_brand × world_collision × standard",
+          "deterministic-offline rubric: brief fit, mode gate, producibility, grounding"
+        ],
+        "decision": "selected goal-3",
+        "consequence": "plan.json now carries Judge smoke kettle promo — ugc-creator reveal cut plus the selected objective/mode contract into generation, validation, composition and export",
         "before": null,
         "after": null
       },
@@ -205,6 +289,15 @@
         "stage": "clip_validation",
         "evidence": [],
         "decision": "validation-driven keyframe retry",
+        "consequence": null,
+        "before": null,
+        "after": null
+      },
+      {
+        "name": "clip-validation:repair-round",
+        "stage": "clip_validation",
+        "evidence": [],
+        "decision": "validation-driven clip retry",
         "consequence": null,
         "before": null,
         "after": null
@@ -260,7 +353,7 @@
       "blockerCount": 0,
       "majorCount": 0,
       "minorCount": 0,
-      "wallTimeMs": 1927,
+      "wallTimeMs": 1318,
       "mode": "video-only"
     }
   }

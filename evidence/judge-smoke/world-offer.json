@@ -1,0 +1,462 @@
+{
+  "seed": 47253,
+  "method": "bm25",
+  "query": "Judge smoke kettle promo\nObjective: a 10-second short-form promo spot for a countertop pour-over kettle.\nPlatform: TikTok, 9:16. Tone: warm, tactile, quiet confidence.\n# Judge smoke kettle promo\nObjective: a 10-second short-form promo spot for a countertop pour-over kettle.\nPlatform: TikTok, 9:16. T",
+  "offer": [
+    {
+      "id": "elephants-dream-surreal/004",
+      "frameId": "004",
+      "world": "elephants-dream-surreal",
+      "worldLabel": "Surreal machine-cathedral world",
+      "file": "worlds/elephants-dream-surreal/frames/004.jpg",
+      "absoluteFile": "/Users/udingethe/Dev/media/recliner/skill/recliner/worlds/elephants-dream-surreal/frames/004.jpg",
+      "shotType": "full-body wide",
+      "description": "Full-body wide in blackness: the bald old man balances precariously with arms outstretched, each foot on a small floating copper-rimmed platform hovering in empty dark space, thin green light from the left. Ritualised, impossible circus of the machine world.",
+      "mood": "absurd balance, ritual performance",
+      "era": "timeless surreal machine-age",
+      "productSlot": "the object he reaches toward or holds while balancing: the thing worth performing the impossible for",
+      "characters": [
+        "bald old man balancing"
+      ],
+      "genreGrammar": [
+        "vast theatrical machinery: cable cathedrals, vacuum-tube walls, floating platforms, copper coils",
+        "a guide and a dreamer: one performative elder, one fragile wondering youth",
+        "ritual demonstration and impossible physicality: balancing, presenting, examining",
+        "green-lit cramped interiors against red-lit vastness; machine texture as landscape",
+        "objects treated with reverence: switches, devices and artifacts that the world depends on"
+      ],
+      "worldNotes": "Best for uncanny, premium or technology collisions: the product is the device the old man demonstrates, the switch on the machine wall, or the object carried across the void. Play the machine-world reverence completely straight — ceremony, scale, texture — and let a mundane modern product become absurd or miraculous inside it. Characters are generic archetypes; do not reproduce the exact Proog/Emo character designs in output.",
+      "source": {
+        "url": null,
+        "file": "ed.webm",
+        "title": "Elephants Dream (2006)",
+        "timeSeconds": 270,
+        "license": "CC-BY 2.5",
+        "attribution": "Blender Foundation, orange open movie project (orange.blender.org)"
+      },
+      "license": {
+        "license": "CC-BY 2.5",
+        "attribution": "Blender Foundation, orange open movie project (orange.blender.org)",
+        "note": "Every frame in this world inherits this license; do not mix sources with incompatible terms."
+      },
+      "match": 5.0776
+    },
+    {
+      "id": "big-buck-bunny-cartoon/002",
+      "frameId": "002",
+      "world": "big-buck-bunny-cartoon",
+      "worldLabel": "Cartoon pastoral slapstick world",
+      "file": "worlds/big-buck-bunny-cartoon/frames/002.jpg",
+      "absoluteFile": "/Users/udingethe/Dev/media/recliner/skill/recliner/worlds/big-buck-bunny-cartoon/frames/002.jpg",
+      "shotType": "wide establishing",
+      "description": "Wide establishing, no characters: a mossy grass-covered burrow mound at the base of a great tree, its round black entrance facing camera, flanked by smooth stones. Sun-dappled forest light with soft god rays, dense green canopy beyond.",
+      "mood": "quiet mystery, morning stillness",
+      "era": "timeless cartoon pastoral",
+      "productSlot": "emerging from the dark burrow mouth or sitting on the mound crest: the one object in an empty world, so the eye goes straight to it",
+      "characters": [],
+      "genreGrammar": [
+        "rounded storybook nature: soft meadows, mossy burrows, toadstools, great oaks",
+        "big gentle protagonist versus small scheming antagonists",
+        "Home-Alone-style trap escalation: bait, rigging, springing, comic suffering",
+        "deadpan reaction shots and slapstick physicality",
+        "bright high-key daylight, saturated greens, soft pink-and-blue skies"
+      ],
+      "worldNotes": "Best for playful or absurd collisions: the product is the apple, the nut, the bait or the prize. Play the woodland grammar straight and let the product sit in the exact object slot the animals care about. Creature characters are generic cartoon animals; do not imitate the exact Big Buck Bunny character designs in output.",
+      "source": {
+        "url": null,
+        "file": "bbb.webm",
+        "title": "Big Buck Bunny (2008)",
+        "timeSeconds": 30,
+        "license": "CC-BY 3.0",
+        "attribution": "Blender Foundation, peach open movie project (bigbuckbunny.org)"
+      },
+      "license": {
+        "license": "CC-BY 3.0",
+        "attribution": "Blender Foundation, peach open movie project (bigbuckbunny.org)",
+        "note": "Every frame in this world inherits this license; do not mix sources with incompatible terms."
+      },
+      "match": 7.5635
+    },
+    {
+      "id": "big-buck-bunny-cartoon/009",
+      "frameId": "009",
+      "world": "big-buck-bunny-cartoon",
+      "worldLabel": "Cartoon pastoral slapstick world",
+      "file": "worlds/big-buck-bunny-cartoon/frames/009.jpg",
+      "absoluteFile": "/Users/udingethe/Dev/media/recliner/skill/recliner/worlds/big-buck-bunny-cartoon/frames/009.jpg",
+      "shotType": "foreground-detail wide",
+      "description": "Foreground detail: a row of freshly sharpened wooden stakes points at camera across the lower frame, a great leafy oak and sunlit foliage behind. Cartoon siege preparation, absurdly serious.",
+      "mood": "comic fortification, home-defence absurdity",
+      "era": "timeless cartoon pastoral",
+      "productSlot": "the object the stakes are guarding, visible just behind the line: the treasure worth fortifying",
+      "characters": [],
+      "genreGrammar": [
+        "rounded storybook nature: soft meadows, mossy burrows, toadstools, great oaks",
+        "big gentle protagonist versus small scheming antagonists",
+        "Home-Alone-style trap escalation: bait, rigging, springing, comic suffering",
+        "deadpan reaction shots and slapstick physicality",
+        "bright high-key daylight, saturated greens, soft pink-and-blue skies"
+      ],
+      "worldNotes": "Best for playful or absurd collisions: the product is the apple, the nut, the bait or the prize. Play the woodland grammar straight and let the product sit in the exact object slot the animals care about. Creature characters are generic cartoon animals; do not imitate the exact Big Buck Bunny character designs in output.",
+      "source": {
+        "url": null,
+        "file": "bbb.webm",
+        "title": "Big Buck Bunny (2008)",
+        "timeSeconds": 450,
+        "license": "CC-BY 3.0",
+        "attribution": "Blender Foundation, peach open movie project (bigbuckbunny.org)"
+      },
+      "license": {
+        "license": "CC-BY 3.0",
+        "attribution": "Blender Foundation, peach open movie project (bigbuckbunny.org)",
+        "note": "Every frame in this world inherits this license; do not mix sources with incompatible terms."
+      },
+      "match": 0.0181
+    },
+    {
+      "id": "big-buck-bunny-cartoon/010",
+      "frameId": "010",
+      "world": "big-buck-bunny-cartoon",
+      "worldLabel": "Cartoon pastoral slapstick world",
+      "file": "worlds/big-buck-bunny-cartoon/frames/010.jpg",
+      "absoluteFile": "/Users/udingethe/Dev/media/recliner/skill/recliner/worlds/big-buck-bunny-cartoon/frames/010.jpg",
+      "shotType": "medium close",
+      "description": "Medium close in golden-hour light: the white rabbit stands in a warm meadow holding up a small orange-capped mushroom between finger and thumb, inspecting it with a flat unimpressed expression, a purple butterfly drifting at the frame edge, soft mountains behind.",
+      "mood": "deadpan whimsy, golden-hour calm",
+      "era": "timeless cartoon pastoral",
+      "productSlot": "swap the mushroom pinched in his fingers: the small object under deadpan inspection, held up to camera",
+      "characters": [
+        "white rabbit holding a small mushroom, unimpressed"
+      ],
+      "genreGrammar": [
+        "rounded storybook nature: soft meadows, mossy burrows, toadstools, great oaks",
+        "big gentle protagonist versus small scheming antagonists",
+        "Home-Alone-style trap escalation: bait, rigging, springing, comic suffering",
+        "deadpan reaction shots and slapstick physicality",
+        "bright high-key daylight, saturated greens, soft pink-and-blue skies"
+      ],
+      "worldNotes": "Best for playful or absurd collisions: the product is the apple, the nut, the bait or the prize. Play the woodland grammar straight and let the product sit in the exact object slot the animals care about. Creature characters are generic cartoon animals; do not imitate the exact Big Buck Bunny character designs in output.",
+      "source": {
+        "url": null,
+        "file": "bbb.webm",
+        "title": "Big Buck Bunny (2008)",
+        "timeSeconds": 110,
+        "license": "CC-BY 3.0",
+        "attribution": "Blender Foundation, peach open movie project (bigbuckbunny.org)"
+      },
+      "license": {
+        "license": "CC-BY 3.0",
+        "attribution": "Blender Foundation, peach open movie project (bigbuckbunny.org)",
+        "note": "Every frame in this world inherits this license; do not mix sources with incompatible terms."
+      },
+      "match": 3.4352
+    },
+    {
+      "id": "sintel-fantasy/007",
+      "frameId": "007",
+      "world": "sintel-fantasy",
+      "worldLabel": "Epic fantasy quest world",
+      "file": "worlds/sintel-fantasy/frames/007.jpg",
+      "absoluteFile": "/Users/udingethe/Dev/media/recliner/skill/recliner/worlds/sintel-fantasy/frames/007.jpg",
+      "shotType": "close action",
+      "description": "Close against a golden sunset sky: a small baby dragon with translucent wings tumbles through the air, mouth open, while a bandaged human hand reaches up to catch it. Warm backlight, soft clouds. The first meeting of quester and companion.",
+      "mood": "rescue, fragile trust",
+      "era": "timeless mythic fantasy",
+      "productSlot": "what the reaching hand offers: the small object that draws the creature down and starts the bond",
+      "characters": [
+        "small baby dragon tumbling",
+        "bandaged human hand reaching"
+      ],
+      "genreGrammar": [
+        "the lone quester: one determined traveller against vast landscapes",
+        "hearthside councils, desert bazaars, rooftop scrambles, whiteout snowfields, crystal caverns",
+        "a creature companion or adversary that gives the quest its stakes",
+        "artifacts with meaning: medallions, offerings, objects examined in firelight",
+        "firelit interiors against cold exteriors; scale contrast of small figures in enormous terrain"
+      ],
+      "worldNotes": "Best for cinematic or premium collisions: the product is the artifact, the offering, the object in the bowl or the thing carried into the lair. Play the quest grammar completely straight — hardship, reverence, scale — and let the product inherit the meaning of the object slot it takes. Characters are generic fantasy archetypes; do not reproduce Sintel herself or the dragon design in output.",
+      "source": {
+        "url": null,
+        "file": "sintel.webm",
+        "title": "Sintel (2010)",
+        "timeSeconds": 330,
+        "license": "CC-BY 3.0",
+        "attribution": "Blender Foundation, durian open movie project (sintel.org)"
+      },
+      "license": {
+        "license": "CC-BY 3.0",
+        "attribution": "Blender Foundation, durian open movie project (sintel.org)",
+        "note": "Every frame in this world inherits this license; do not mix sources with incompatible terms."
+      },
+      "match": 3.2686
+    },
+    {
+      "id": "sintel-fantasy/001",
+      "frameId": "001",
+      "world": "sintel-fantasy",
+      "worldLabel": "Epic fantasy quest world",
+      "file": "worlds/sintel-fantasy/frames/001.jpg",
+      "absoluteFile": "/Users/udingethe/Dev/media/recliner/skill/recliner/worlds/sintel-fantasy/frames/001.jpg",
+      "shotType": "close",
+      "description": "Close in warm firelight: a young red-haired woman in a traveller's harness looks off-frame with a tender, worried expression, deep shadow behind, orange glow modelling her face. Quiet interior of a dwelling at night.",
+      "mood": "tender worry, firelit intimacy",
+      "era": "timeless mythic fantasy",
+      "productSlot": "the object she is looking at with that care: held just below frame, so the product inherits the tenderness of her attention",
+      "characters": [
+        "young red-haired woman warrior"
+      ],
+      "genreGrammar": [
+        "the lone quester: one determined traveller against vast landscapes",
+        "hearthside councils, desert bazaars, rooftop scrambles, whiteout snowfields, crystal caverns",
+        "a creature companion or adversary that gives the quest its stakes",
+        "artifacts with meaning: medallions, offerings, objects examined in firelight",
+        "firelit interiors against cold exteriors; scale contrast of small figures in enormous terrain"
+      ],
+      "worldNotes": "Best for cinematic or premium collisions: the product is the artifact, the offering, the object in the bowl or the thing carried into the lair. Play the quest grammar completely straight — hardship, reverence, scale — and let the product inherit the meaning of the object slot it takes. Characters are generic fantasy archetypes; do not reproduce Sintel herself or the dragon design in output.",
+      "source": {
+        "url": null,
+        "file": "sintel.webm",
+        "title": "Sintel (2010)",
+        "timeSeconds": 120,
+        "license": "CC-BY 3.0",
+        "attribution": "Blender Foundation, durian open movie project (sintel.org)"
+      },
+      "license": {
+        "license": "CC-BY 3.0",
+        "attribution": "Blender Foundation, durian open movie project (sintel.org)",
+        "note": "Every frame in this world inherits this license; do not mix sources with incompatible terms."
+      },
+      "match": 7.5712
+    },
+    {
+      "id": "sintel-fantasy/010",
+      "frameId": "010",
+      "world": "sintel-fantasy",
+      "worldLabel": "Epic fantasy quest world",
+      "file": "worlds/sintel-fantasy/frames/010.jpg",
+      "absoluteFile": "/Users/udingethe/Dev/media/recliner/skill/recliner/worlds/sintel-fantasy/frames/010.jpg",
+      "shotType": "wide interior",
+      "description": "Wide interior of a round hide-and-timber yurt at night: a fire pit burns at centre, charms and ornaments hang from the canopy poles, a young woman sits cross-legged holding a bowl opposite an elderly robed shaman. Warm amber firelight, deep shadow at the edges.",
+      "mood": "hearthside hospitality, firelit council",
+      "era": "timeless mythic fantasy",
+      "productSlot": "swap the bowl in her hands or place it by the fire between them: the object offered, shared or examined in council",
+      "characters": [
+        "young woman holding a bowl",
+        "elderly robed shaman"
+      ],
+      "genreGrammar": [
+        "the lone quester: one determined traveller against vast landscapes",
+        "hearthside councils, desert bazaars, rooftop scrambles, whiteout snowfields, crystal caverns",
+        "a creature companion or adversary that gives the quest its stakes",
+        "artifacts with meaning: medallions, offerings, objects examined in firelight",
+        "firelit interiors against cold exteriors; scale contrast of small figures in enormous terrain"
+      ],
+      "worldNotes": "Best for cinematic or premium collisions: the product is the artifact, the offering, the object in the bowl or the thing carried into the lair. Play the quest grammar completely straight — hardship, reverence, scale — and let the product inherit the meaning of the object slot it takes. Characters are generic fantasy archetypes; do not reproduce Sintel herself or the dragon design in output.",
+      "source": {
+        "url": null,
+        "file": "sintel.webm",
+        "title": "Sintel (2010)",
+        "timeSeconds": 130,
+        "license": "CC-BY 3.0",
+        "attribution": "Blender Foundation, durian open movie project (sintel.org)"
+      },
+      "license": {
+        "license": "CC-BY 3.0",
+        "attribution": "Blender Foundation, durian open movie project (sintel.org)",
+        "note": "Every frame in this world inherits this license; do not mix sources with incompatible terms."
+      },
+      "match": 3.2294
+    },
+    {
+      "id": "big-buck-bunny-cartoon/007",
+      "frameId": "007",
+      "world": "big-buck-bunny-cartoon",
+      "worldLabel": "Cartoon pastoral slapstick world",
+      "file": "worlds/big-buck-bunny-cartoon/frames/007.jpg",
+      "absoluteFile": "/Users/udingethe/Dev/media/recliner/skill/recliner/worlds/big-buck-bunny-cartoon/frames/007.jpg",
+      "shotType": "wide",
+      "description": "Wide: a mossy forest-floor clearing with exposed roots, an ivy-covered rock, red toadstools and ferns. A single small acorn sits alone in the open patch of bare earth in the foreground, conspicuously placed, a vine dangling nearby. Baited-trap grammar.",
+      "mood": "quiet before the trap, suspense disguised as calm",
+      "era": "timeless cartoon pastoral",
+      "productSlot": "swap the lone acorn on the bare earth: the bait object placed deliberately in the open, too tempting to walk past",
+      "characters": [
+        "grey chinchilla at the frame edge"
+      ],
+      "genreGrammar": [
+        "rounded storybook nature: soft meadows, mossy burrows, toadstools, great oaks",
+        "big gentle protagonist versus small scheming antagonists",
+        "Home-Alone-style trap escalation: bait, rigging, springing, comic suffering",
+        "deadpan reaction shots and slapstick physicality",
+        "bright high-key daylight, saturated greens, soft pink-and-blue skies"
+      ],
+      "worldNotes": "Best for playful or absurd collisions: the product is the apple, the nut, the bait or the prize. Play the woodland grammar straight and let the product sit in the exact object slot the animals care about. Creature characters are generic cartoon animals; do not imitate the exact Big Buck Bunny character designs in output.",
+      "source": {
+        "url": null,
+        "file": "bbb.webm",
+        "title": "Big Buck Bunny (2008)",
+        "timeSeconds": 350,
+        "license": "CC-BY 3.0",
+        "attribution": "Blender Foundation, peach open movie project (bigbuckbunny.org)"
+      },
+      "license": {
+        "license": "CC-BY 3.0",
+        "attribution": "Blender Foundation, peach open movie project (bigbuckbunny.org)",
+        "note": "Every frame in this world inherits this license; do not mix sources with incompatible terms."
+      },
+      "match": 4.3093
+    },
+    {
+      "id": "elephants-dream-surreal/002",
+      "frameId": "002",
+      "world": "elephants-dream-surreal",
+      "worldLabel": "Surreal machine-cathedral world",
+      "file": "worlds/elephants-dream-surreal/frames/002.jpg",
+      "absoluteFile": "/Users/udingethe/Dev/media/recliner/skill/recliner/worlds/elephants-dream-surreal/frames/002.jpg",
+      "shotType": "detail wide",
+      "description": "Detail wide in near-darkness: a dense underwater-like tangle of black cables with small glowing glass bulbs and ribbed insulators drifting in the void. Pure machine-world texture, no human presence.",
+      "mood": "submerged darkness, dormant machinery",
+      "era": "timeless surreal machine-age",
+      "productSlot": "the one lit object suspended among the cables: a small pool of meaning in the dark, lit like the bulbs",
+      "characters": [],
+      "genreGrammar": [
+        "vast theatrical machinery: cable cathedrals, vacuum-tube walls, floating platforms, copper coils",
+        "a guide and a dreamer: one performative elder, one fragile wondering youth",
+        "ritual demonstration and impossible physicality: balancing, presenting, examining",
+        "green-lit cramped interiors against red-lit vastness; machine texture as landscape",
+        "objects treated with reverence: switches, devices and artifacts that the world depends on"
+      ],
+      "worldNotes": "Best for uncanny, premium or technology collisions: the product is the device the old man demonstrates, the switch on the machine wall, or the object carried across the void. Play the machine-world reverence completely straight — ceremony, scale, texture — and let a mundane modern product become absurd or miraculous inside it. Characters are generic archetypes; do not reproduce the exact Proog/Emo character designs in output.",
+      "source": {
+        "url": null,
+        "file": "ed.webm",
+        "title": "Elephants Dream (2006)",
+        "timeSeconds": 145,
+        "license": "CC-BY 2.5",
+        "attribution": "Blender Foundation, orange open movie project (orange.blender.org)"
+      },
+      "license": {
+        "license": "CC-BY 2.5",
+        "attribution": "Blender Foundation, orange open movie project (orange.blender.org)",
+        "note": "Every frame in this world inherits this license; do not mix sources with incompatible terms."
+      },
+      "match": 0.0282
+    },
+    {
+      "id": "elephants-dream-surreal/001",
+      "frameId": "001",
+      "world": "elephants-dream-surreal",
+      "worldLabel": "Surreal machine-cathedral world",
+      "file": "worlds/elephants-dream-surreal/frames/001.jpg",
+      "absoluteFile": "/Users/udingethe/Dev/media/recliner/skill/recliner/worlds/elephants-dream-surreal/frames/001.jpg",
+      "shotType": "wide two-shot",
+      "description": "Wide two-shot in a vast pale-green machine hall: towering walls of glowing vacuum-tube-like elements and dense cable webs, a great stone platform where a gaunt bald old man in a long coat leans forward gesturing toward a seated shirtless young man. Cathedral-scale machinery, cold diffused light.",
+      "mood": "ceremonial demonstration, theatrical sincerity",
+      "era": "timeless surreal machine-age",
+      "productSlot": "the object the old man demonstrates or hands over on the platform between them: the thing his whole performance is about",
+      "characters": [
+        "gaunt bald old man in a long coat, gesturing",
+        "seated shirtless dark-haired young man"
+      ],
+      "genreGrammar": [
+        "vast theatrical machinery: cable cathedrals, vacuum-tube walls, floating platforms, copper coils",
+        "a guide and a dreamer: one performative elder, one fragile wondering youth",
+        "ritual demonstration and impossible physicality: balancing, presenting, examining",
+        "green-lit cramped interiors against red-lit vastness; machine texture as landscape",
+        "objects treated with reverence: switches, devices and artifacts that the world depends on"
+      ],
+      "worldNotes": "Best for uncanny, premium or technology collisions: the product is the device the old man demonstrates, the switch on the machine wall, or the object carried across the void. Play the machine-world reverence completely straight — ceremony, scale, texture — and let a mundane modern product become absurd or miraculous inside it. Characters are generic archetypes; do not reproduce the exact Proog/Emo character designs in output.",
+      "source": {
+        "url": null,
+        "file": "ed.webm",
+        "title": "Elephants Dream (2006)",
+        "timeSeconds": 45,
+        "license": "CC-BY 2.5",
+        "attribution": "Blender Foundation, orange open movie project (orange.blender.org)"
+      },
+      "license": {
+        "license": "CC-BY 2.5",
+        "attribution": "Blender Foundation, orange open movie project (orange.blender.org)",
+        "note": "Every frame in this world inherits this license; do not mix sources with incompatible terms."
+      },
+      "match": 6.7344
+    },
+    {
+      "id": "sintel-fantasy/011",
+      "frameId": "011",
+      "world": "sintel-fantasy",
+      "worldLabel": "Epic fantasy quest world",
+      "file": "worlds/sintel-fantasy/frames/011.jpg",
+      "absoluteFile": "/Users/udingethe/Dev/media/recliner/skill/recliner/worlds/sintel-fantasy/frames/011.jpg",
+      "shotType": "extreme close-up",
+      "description": "Extreme close-up: a round dark-metal medallion fills the frame, embossed with a spreading tree inside rune-like rings, warm golden light raking across the relief, fingers just visible at its edge. An object of obvious meaning, examined closely.",
+      "mood": "artifact reverence, golden mystery",
+      "era": "timeless mythic fantasy",
+      "productSlot": "the product as the artifact itself: the held object the story revolves around, lit and framed with this same reverence",
+      "characters": [],
+      "genreGrammar": [
+        "the lone quester: one determined traveller against vast landscapes",
+        "hearthside councils, desert bazaars, rooftop scrambles, whiteout snowfields, crystal caverns",
+        "a creature companion or adversary that gives the quest its stakes",
+        "artifacts with meaning: medallions, offerings, objects examined in firelight",
+        "firelit interiors against cold exteriors; scale contrast of small figures in enormous terrain"
+      ],
+      "worldNotes": "Best for cinematic or premium collisions: the product is the artifact, the offering, the object in the bowl or the thing carried into the lair. Play the quest grammar completely straight — hardship, reverence, scale — and let the product inherit the meaning of the object slot it takes. Characters are generic fantasy archetypes; do not reproduce Sintel herself or the dragon design in output.",
+      "source": {
+        "url": null,
+        "file": "sintel.webm",
+        "title": "Sintel (2010)",
+        "timeSeconds": 470,
+        "license": "CC-BY 3.0",
+        "attribution": "Blender Foundation, durian open movie project (sintel.org)"
+      },
+      "license": {
+        "license": "CC-BY 3.0",
+        "attribution": "Blender Foundation, durian open movie project (sintel.org)",
+        "note": "Every frame in this world inherits this license; do not mix sources with incompatible terms."
+      },
+      "match": 3.336
+    },
+    {
+      "id": "elephants-dream-surreal/007",
+      "frameId": "007",
+      "world": "elephants-dream-surreal",
+      "worldLabel": "Surreal machine-cathedral world",
+      "file": "worlds/elephants-dream-surreal/frames/007.jpg",
+      "absoluteFile": "/Users/udingethe/Dev/media/recliner/skill/recliner/worlds/elephants-dream-surreal/frames/007.jpg",
+      "shotType": "top-down detail",
+      "description": "Top-down detail: a dark steel spire rises through deep-red murk, cables streaming down its faces, circular vent details at its crown, fog and ember-red light below. The machine world's brooding heart.",
+      "mood": "brooding machine heart, crimson atmosphere",
+      "era": "timeless surreal machine-age",
+      "productSlot": "mounted at the spire's crown or descending past it: the object at the centre of the machine's world",
+      "characters": [],
+      "genreGrammar": [
+        "vast theatrical machinery: cable cathedrals, vacuum-tube walls, floating platforms, copper coils",
+        "a guide and a dreamer: one performative elder, one fragile wondering youth",
+        "ritual demonstration and impossible physicality: balancing, presenting, examining",
+        "green-lit cramped interiors against red-lit vastness; machine texture as landscape",
+        "objects treated with reverence: switches, devices and artifacts that the world depends on"
+      ],
+      "worldNotes": "Best for uncanny, premium or technology collisions: the product is the device the old man demonstrates, the switch on the machine wall, or the object carried across the void. Play the machine-world reverence completely straight — ceremony, scale, texture — and let a mundane modern product become absurd or miraculous inside it. Characters are generic archetypes; do not reproduce the exact Proog/Emo character designs in output.",
+      "source": {
+        "url": null,
+        "file": "ed.webm",
+        "title": "Elephants Dream (2006)",
+        "timeSeconds": 195,
+        "license": "CC-BY 2.5",
+        "attribution": "Blender Foundation, orange open movie project (orange.blender.org)"
+      },
+      "license": {
+        "license": "CC-BY 2.5",
+        "attribution": "Blender Foundation, orange open movie project (orange.blender.org)",
+        "note": "Every frame in this world inherits this license; do not mix sources with incompatible terms."
+      },
+      "match": 0.0304
+    }
+  ],
+  "librarySize": 29,
+  "worlds": [
+    "big-buck-bunny-cartoon",
+    "elephants-dream-surreal",
+    "sintel-fantasy"
+  ]
+}

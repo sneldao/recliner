@@ -1,0 +1,22 @@
+{
+  "runId": "20261216-220144-judge-smoke",
+  "at": "2026-12-16T22:01:44.134Z",
+  "files": [
+    {
+      "filename": "judge-smoke.md",
+      "kind": "text",
+      "encoding": "utf-8",
+      "encodingMismatch": false,
+      "zeroWidthCount": 0,
+      "findings": [],
+      "anomalies": [],
+      "canaries": [],
+      "harvestedSecrets": [],
+      "exfilUrls": []
+    }
+  ],
+  "totalFindings": 0,
+  "harvestedSecrets": [],
+  "canaries": [],
+  "exfilUrls": []
+}

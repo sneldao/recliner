@@ -1,0 +1,186 @@
+{
+  "generator": "deterministic-offline",
+  "mock": true,
+  "intent": {
+    "product": "Judge smoke kettle promo"
+  },
+  "goals": [
+    {
+      "id": "goal-1",
+      "title": "Judge smoke kettle promo — product-macro physical-action cut",
+      "creativeThesis": "A product-macro approach where Judge smoke kettle promo is the agent of the physical-action hook, built for remember_brand.",
+      "description": "Judge smoke kettle promo short-form promo in a product-macro register with a physical-action opening.",
+      "realWorldGrounding": [
+        "grounded in Judge smoke kettle promo's physical design and use context"
+      ],
+      "evidenceUse": [],
+      "creativeGuidance": "Continuity: consistent palette and camera language across 2 shots.",
+      "style": "product-macro physical-action",
+      "durationSeconds": 12,
+      "styleTags": {
+        "modality": "product-macro",
+        "hookType": "physical-action",
+        "palette": [
+          "neutral"
+        ],
+        "pacing": "2 shots of 5s",
+        "cameraLanguage": "locked-off then push-in"
+      },
+      "endCard": {
+        "headline": "Judge smoke kettle promo",
+        "subline": "see it for yourself",
+        "durationSeconds": 2
+      },
+      "audio": {
+        "musicPrompt": "product-macro instrumental bed, restrained and modern"
+      },
+      "scenes": [
+        {
+          "id": "s1",
+          "index": 1,
+          "durationSeconds": 5,
+          "prompt": "Judge smoke kettle promo fills frame in a tactile macro close-up, light raking across its surface",
+          "keyframePrompt": "cinematic still of Judge smoke kettle promo, product-macro framing, physical-action opening",
+          "description": "hook",
+          "onScreenText": ""
+        },
+        {
+          "id": "s2",
+          "index": 2,
+          "durationSeconds": 5,
+          "prompt": "Judge smoke kettle promo resolves the shot with a clear payoff moment for the viewer",
+          "keyframePrompt": "cinematic still of Judge smoke kettle promo, payoff composition matching the opening look",
+          "description": "payoff",
+          "onScreenText": ""
+        }
+      ],
+      "worldAnchor": {
+        "id": "elephants-dream-surreal/004",
+        "file": "worlds/elephants-dream-surreal/frames/004.jpg",
+        "world": "elephants-dream-surreal",
+        "productSlot": "the object he reaches toward or holds while balancing: the thing worth performing the impossible for",
+        "mood": "absurd balance, ritual performance",
+        "description": "Full-body wide in blackness: the bald old man balances precariously with arms outstretched, each foot on a small floating copper-rimmed platform hovering in empty dark space, thin green light from the left. Ritualised, impossible circus of the machine world."
+      },
+      "referenceIds": []
+    },
+    {
+      "id": "goal-2",
+      "title": "Judge smoke kettle promo — kinetic-type text-first cut",
+      "creativeThesis": "A kinetic-type approach where Judge smoke kettle promo is the agent of the text-first hook, built for remember_brand.",
+      "description": "Judge smoke kettle promo short-form promo in a kinetic-type register with a text-first opening.",
+      "realWorldGrounding": [
+        "grounded in Judge smoke kettle promo's physical design and use context"
+      ],
+      "evidenceUse": [],
+      "creativeGuidance": "Continuity: consistent palette and camera language across 2 shots.",
+      "style": "kinetic-type text-first",
+      "durationSeconds": 12,
+      "styleTags": {
+        "modality": "kinetic-type",
+        "hookType": "text-first",
+        "palette": [
+          "neutral"
+        ],
+        "pacing": "2 shots of 5s",
+        "cameraLanguage": "locked-off then push-in"
+      },
+      "endCard": {
+        "headline": "Judge smoke kettle promo",
+        "subline": "see it for yourself",
+        "durationSeconds": 2
+      },
+      "audio": {
+        "musicPrompt": "kinetic-type instrumental bed, restrained and modern"
+      },
+      "scenes": [
+        {
+          "id": "s1",
+          "index": 1,
+          "durationSeconds": 5,
+          "prompt": "Judge smoke kettle promo enters frame with a decisive physical action",
+          "keyframePrompt": "cinematic still of Judge smoke kettle promo, kinetic-type framing, text-first opening",
+          "description": "hook",
+          "onScreenText": ""
+        },
+        {
+          "id": "s2",
+          "index": 2,
+          "durationSeconds": 5,
+          "prompt": "Judge smoke kettle promo resolves the shot with a clear payoff moment for the viewer",
+          "keyframePrompt": "cinematic still of Judge smoke kettle promo, payoff composition matching the opening look",
+          "description": "payoff",
+          "onScreenText": ""
+        }
+      ],
+      "worldAnchor": {
+        "id": "big-buck-bunny-cartoon/002",
+        "file": "worlds/big-buck-bunny-cartoon/frames/002.jpg",
+        "world": "big-buck-bunny-cartoon",
+        "productSlot": "emerging from the dark burrow mouth or sitting on the mound crest: the one object in an empty world, so the eye goes straight to it",
+        "mood": "quiet mystery, morning stillness",
+        "description": "Wide establishing, no characters: a mossy grass-covered burrow mound at the base of a great tree, its round black entrance facing camera, flanked by smooth stones. Sun-dappled forest light with soft god rays, dense green canopy beyond."
+      },
+      "referenceIds": []
+    },
+    {
+      "id": "goal-3",
+      "title": "Judge smoke kettle promo — ugc-creator reveal cut",
+      "creativeThesis": "A ugc-creator approach where Judge smoke kettle promo is the agent of the reveal hook, built for remember_brand.",
+      "description": "Judge smoke kettle promo short-form promo in a ugc-creator register with a reveal opening.",
+      "realWorldGrounding": [
+        "grounded in Judge smoke kettle promo's physical design and use context"
+      ],
+      "evidenceUse": [],
+      "creativeGuidance": "Continuity: consistent palette and camera language across 2 shots.",
+      "style": "ugc-creator reveal",
+      "durationSeconds": 12,
+      "styleTags": {
+        "modality": "ugc-creator",
+        "hookType": "reveal",
+        "palette": [
+          "neutral"
+        ],
+        "pacing": "2 shots of 5s",
+        "cameraLanguage": "locked-off then push-in"
+      },
+      "endCard": {
+        "headline": "Judge smoke kettle promo",
+        "subline": "see it for yourself",
+        "durationSeconds": 2
+      },
+      "audio": {
+        "musicPrompt": "ugc-creator instrumental bed, restrained and modern"
+      },
+      "scenes": [
+        {
+          "id": "s1",
+          "index": 1,
+          "durationSeconds": 5,
+          "prompt": "Judge smoke kettle promo enters frame with a decisive physical action",
+          "keyframePrompt": "cinematic still of Judge smoke kettle promo, ugc-creator framing, reveal opening",
+          "description": "hook",
+          "onScreenText": ""
+        },
+        {
+          "id": "s2",
+          "index": 2,
+          "durationSeconds": 5,
+          "prompt": "Judge smoke kettle promo resolves the shot with a clear payoff moment for the viewer",
+          "keyframePrompt": "cinematic still of Judge smoke kettle promo, payoff composition matching the opening look",
+          "description": "payoff",
+          "onScreenText": ""
+        }
+      ],
+      "worldAnchor": {
+        "id": "big-buck-bunny-cartoon/009",
+        "file": "worlds/big-buck-bunny-cartoon/frames/009.jpg",
+        "world": "big-buck-bunny-cartoon",
+        "productSlot": "the object the stakes are guarding, visible just behind the line: the treasure worth fortifying",
+        "mood": "comic fortification, home-defence absurdity",
+        "description": "Foreground detail: a row of freshly sharpened wooden stakes points at camera across the lower frame, a great leafy oak and sunlit foliage behind. Cartoon siege preparation, absurdly serious."
+      },
+      "referenceIds": []
+    }
+  ]
+}

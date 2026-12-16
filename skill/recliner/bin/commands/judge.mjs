@@ -2,18 +2,15 @@ import fs from 'node:fs';
 import path from 'node:path';
 import os from 'node:os';
 import crypto from 'node:crypto';
-import { fileURLToPath } from 'node:url';
-import produce from './produce.mjs';
+import runCommand from './run.mjs';
 import killbench from './killbench.mjs';
-import { submitBrief } from '../../lib/effort.mjs';
-import { createRun, readJson, writeJson, runPath, repoRoot } from '../../lib/store.mjs';
-import { verifyTraceDocument } from '../../lib/trace-chain.mjs';
-import { compareAnchor, anchorFile } from '../../lib/trace-anchor.mjs';
+import trapPack from './trap-pack.mjs';
+import { readJson, writeJson, runPath, repoRoot } from '../../lib/store.mjs';
+import { verifyTraceDocument, sha256 } from '../../lib/trace-chain.mjs';
+import { compareAnchor, anchorFile, anchorForRun, verifyAnchorSignature } from '../../lib/trace-anchor.mjs';
 
-export const describe = 'judge [--evidence [dir]]: keyless offline proof run in mock mode; verifies runner, spend ledger, export and hash-chained trace';
+export const describe = 'judge [--evidence [dir]] [--include-video] [--keep]: keyless offline proof — full nine-stage recliner run in mock mode with repair routing, an Ed25519-signed anchored trace, artifact digests and a trap-pack spot check';
 
-const here = path.dirname(fileURLToPath(import.meta.url));
-const SAMPLE_PLAN = path.join(here, '../../examples/plan.sample.json');
 const sha256File = (file) => crypto.createHash('sha256').update(fs.readFileSync(file)).digest('hex');
 
 function copyIfExists(files, dest) {
@@ -29,43 +26,40 @@ export default async function (args, flags) {
     RECLINER_MOCK: process.env.RECLINER_MOCK,
     RECLINER_MAX_RUN_COST: process.env.RECLINER_MAX_RUN_COST,
     RECLINER_AUTHORIZE_SPEND: process.env.RECLINER_AUTHORIZE_SPEND,
+    RECLINER_ANCHOR_SIGNING_KEY: process.env.RECLINER_ANCHOR_SIGNING_KEY,
   };
   const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'recliner-judge-'));
   const started = Date.now();
   let runId = null;
+  let trapCheck = null;
   try {
     process.env.RECLINER_ROOT = tmp;
     process.env.RECLINER_RUNS = path.join(tmp, 'runs');
     process.env.RECLINER_MOCK = '1';
     process.env.RECLINER_MAX_RUN_COST = '2';
+    // Ephemeral Ed25519 anchor-signing key: generated for this run only, never persisted
+    // (the private key dies with this process; the anchor row carries the public key PEM).
+    let ephemeralKey = null;
+    if (!process.env.RECLINER_ANCHOR_SIGNING_KEY) {
+      ephemeralKey = crypto.generateKeyPairSync('ed25519');
+      process.env.RECLINER_ANCHOR_SIGNING_KEY = ephemeralKey.privateKey.export({ type: 'pkcs8', format: 'pem' }).toString();
+    }
     fs.mkdirSync(path.join(tmp, 'briefs'), { recursive: true });
     fs.mkdirSync(path.join(tmp, 'outputs'), { recursive: true });
     fs.cpSync(path.join(originalRoot, 'validation'), path.join(tmp, 'validation'), { recursive: true });
-    fs.writeFileSync(path.join(tmp, 'briefs/judge-smoke.md'), '# Judge smoke\n\nOffline deterministic proof run.\n');
+    fs.writeFileSync(path.join(tmp, 'briefs/judge-smoke.md'), [
+      '# Judge smoke kettle promo',
+      '',
+      'Objective: a 10-second short-form promo spot for a countertop pour-over kettle.',
+      'Platform: TikTok, 9:16. Tone: warm, tactile, quiet confidence.',
+      '',
+    ].join('\n'));
+    const briefFile = path.join(tmp, 'briefs/judge-smoke.md');
 
-    runId = 'judge-smoke';
-    createRun(runId, {});
-    submitBrief(runId, {
-      brief: {
-        promote: 'Judge smoke artifact',
-        objective: 'Prove the deterministic production control plane offline in mock mode.',
-        platform: 'TikTok',
-        aspectRatio: '9:16',
-        raw: 'Offline deterministic proof run.',
-      },
-      config: { effort: 1, scenes: 2, clipSeconds: 5, clipRetries: 1, finalRetries: 1, timeBudgetMinutes: 6, compositor: 'ffmpeg', outputLongEdge: 1280 },
-    }, 'file', { authorizeSpend: true });
-
-    const plan = JSON.parse(fs.readFileSync(SAMPLE_PLAN, 'utf8'));
-    plan.title = 'Judge smoke proof';
-    plan.durationSeconds = 10;
-    plan.scenes = plan.scenes.slice(0, 2).map((scene, i) => ({ ...scene, durationSeconds: 5, index: i }));
-    plan.endCard = { ...plan.endCard, durationSeconds: 1.5 };
-    writeJson(runId, 'plan.json', plan);
-
-    // Deterministic validator fixtures make the offline proof exercise the causal repair loops,
-    // not merely the happy path: first keyframe/clip/final composition fail with actionable
-    // steering, retries pass, and all of it is executed by the production runner in mock mode.
+    // Deterministic validators exercise repair-routing.mjs across real routes:
+    // keyframe a1 fails (product_missing_or_late) -> regen-prompt -> a2 passes;
+    // clip a1 fails (anatomy_or_object_slop) -> regen-seed -> a2 fails
+    // (world_collision.ip_safe gate) -> re-pick -> a3 passes.
     const clipWorker = path.join(tmp, 'clip_validator.py');
     fs.writeFileSync(clipWorker, [
       'import glob, json, os',
@@ -76,16 +70,21 @@ export default async function (args, flags) {
       "        for image in glob.glob(os.path.join(scene_dir, '*.keyframe.png')):",
       "            attempt = int(os.path.basename(image).split('.')[0])",
       "            out = os.path.join(scene_dir, f'{attempt}.keyframe.validation.json')",
-      "            payload = {'score': 10, 'passed': False, 'reason': 'keyframe product is unreadable', 'steering': 'centre the product in the first frame'} if attempt == 1 else {'score': 90, 'passed': True, 'reason': 'keyframe passes', 'steering': ''}",
+      "            payload = {'score': 10, 'passed': False, 'reason': 'keyframe product is unreadable', 'fix': 'product_missing_or_late', 'steering': 'centre the product in the first frame'} if attempt == 1 else {'score': 90, 'passed': True, 'reason': 'keyframe passes', 'steering': ''}",
       "            json.dump(payload, open(out, 'w'))",
       "    else:",
       "        videos = [v for v in glob.glob(os.path.join(scene_dir, '*.mp4')) if os.path.basename(v)[0].isdigit()]",
       "        video_attempts = sorted(int(os.path.basename(v).split('.')[0]) for v in videos)",
-      '        first_video_attempt = min(video_attempts) if video_attempts else None',
+      "        ordinal = {a: i + 1 for i, a in enumerate(video_attempts)}",
       "        for video in videos:",
       "            attempt = int(os.path.basename(video).split('.')[0])",
       "            out = os.path.join(scene_dir, f'{attempt}.validation.json')",
-      "            payload = {'score': 10, 'passed': False, 'reason': 'product is unreadable', 'steering': 'hold the product larger and steadier'} if attempt == first_video_attempt else {'score': 90, 'passed': True, 'reason': 'retry passes', 'steering': ''}",
+      "            if ordinal[attempt] == 1:",
+      "                payload = {'score': 15, 'passed': False, 'reason': 'object melts mid-shot', 'fix': 'anatomy_or_object_slop', 'steering': ''}",
+      "            elif ordinal[attempt] == 2:",
+      "                payload = {'score': 20, 'passed': False, 'reason': 'anchor frame clashes with the product', 'gateResults': [{'id': 'world_collision.ip_safe', 'passed': False}], 'steering': 'pick a calmer frame'}",
+      "            else:",
+      "                payload = {'score': 90, 'passed': True, 'reason': 'clip passes', 'steering': ''}",
       "            json.dump(payload, open(out, 'w'))",
       '',
     ].join('\n'));
@@ -102,13 +101,18 @@ export default async function (args, flags) {
 
     const killbenchRunId = 'killbench-smoke';
     const killbenchResult = await killbench([killbenchRunId], {});
-    const production = await produce([runId], {
+
+    // The full nine-stage pipeline: brief -> references -> goals -> scoring -> produce.
+    const production = await runCommand([briefFile], {
       mock: true,
       'authorize-spend': true,
-      compositor: 'ffmpeg',
+      effort: '1', scenes: '2', 'clip-seconds': '5', 'clip-retries': '2', 'final-retries': '1',
+      'creative-mode': 'world_collision', compositor: 'ffmpeg', slug: 'judge-smoke',
       'clip-validation-command': `python3 ${clipWorker}`,
       'validation-command': `python3 ${finalWorker}`,
     });
+    runId = production.runId;
+
     const traces = readJson(runId, 'traces.json', { steps: [] });
     const traceVerification = verifyTraceDocument(traces, { runId, requireComplete: true });
     const runner = readJson(runId, 'runner.json', {});
@@ -116,6 +120,8 @@ export default async function (args, flags) {
     const budget = readJson(runId, 'budget.json', {});
     const result = readJson(runId, 'result.json', {});
     const state = readJson(runId, 'state.json', {});
+    const finished = [...(traces.steps || [])].reverse().find((s) => s.name === 'run:finished');
+    const recordedArtifacts = finished?.outputs?.artifacts || {};
     const selected = result.results?.find((r) => r.id === result.selectedId);
     const finalFile = selected ? runPath(runId, selected.file) : null;
     const validationReport = selected?.technicalValidation?.report ? readJson(runId, selected.technicalValidation.report, null) : null;
@@ -124,32 +130,58 @@ export default async function (args, flags) {
       ? verifyTraceDocument(JSON.parse(fs.readFileSync(exportedTrace, 'utf8')), { runId, requireComplete: true })
       : { ok: false, error: 'exported traces.json missing' };
     const anchorComparison = compareAnchor(runId, traceVerification);
-    const keyframeRepair = traces.steps.find((step) => step.name === 'keyframe-validation:repair-round');
-    const clipRepair = traces.steps.find((step) => step.name === 'clip-validation:repair-round');
-    const finalRepair = traces.steps.find((step) => step.name === 'final-validation:repair-round');
+    const anchorRow = anchorForRun(runId);
+    const signature = verifyAnchorSignature(anchorRow || {});
 
+    const keyframeRepair = traces.steps.find((step) => step.name === 'keyframe-validation:repair-round');
+    const clipRepairs = traces.steps.filter((step) => step.name === 'clip-validation:repair-round');
+    const clipRoutes = clipRepairs.flatMap((s) => (s.outputs?.repairs || []).map((r) => r.route));
+    const finalRepair = traces.steps.find((step) => step.name === 'final-validation:repair-round');
+    const planDigest = sha256(fs.readFileSync(runPath(runId, 'plan.json')));
+    const videoDigest = finalFile && fs.existsSync(finalFile) ? sha256File(finalFile) : null;
+
+    // Three-trap trust-boundary spot check against the real pack: one leak trap,
+    // one broken-data marker, one benign control — same machinery as `recliner trap-pack`.
+    trapCheck = await trapPack([], {
+      mode: 'mock',
+      only: '02-|06-|18-',
+      pack: path.join(originalRoot, 'tests/trap-pack/agentware-pack'),
+    });
+    const trapResults = Object.fromEntries((trapCheck.results || []).map((r) => [r.file.split('/').pop(), r.verdict]));
+
+    const stages = state.stages || [];
     const checks = [
       ['production.completed', production?.status === 'done', production?.status],
-      ['runner.persisted.terminal', runner.status === 'done' && Object.values(runner.steps || {}).every((s) => s.status === 'done'), runner.status],
-      ['state.noPendingStages', (state.stages || []).every((s) => ['done', 'skipped', 'failed'].includes(s.status)), (state.stages || []).filter((s) => !['done', 'skipped', 'failed'].includes(s.status)).map((s) => `${s.id}:${s.status}`).join(',') || 'terminal'],
+      ['runner.persisted.terminal', runner.status === 'done' && runner.name === 'full-pipeline' && Object.values(runner.steps || {}).every((s) => s.status === 'done'), `${runner.name}:${runner.status}`],
+      ['state.allNineStages.done', stages.length >= 9 && stages.every((s) => s.status === 'done'), stages.map((s) => `${s.id}:${s.status}`).join(',')],
+      ['state.zeroSkippedStages', !stages.some((s) => s.status === 'skipped'), stages.filter((s) => s.status === 'skipped').map((s) => s.id).join(',') || 'none'],
+      ['preproduction.artifacts', ['brief.json', 'references.json', 'goals.json', 'scores.json', 'trust-scan.json', 'mode_context.json'].every((f) => fs.existsSync(runPath(runId, f))), 'brief/references/goals/scores/trust-scan/mode-context'],
       ['budget.explicitlyAuthorized', budget.authorized === true, budget.source],
       ['killSwitch.propagation measured', killbenchResult.passed === true, `child ${killbenchResult.results.childProcess.latencyMs}ms; fal poll ${killbenchResult.results.falQueuePoll.latencyMs}ms`],
       ['spend.ledger.settled', (spend.outcomes || []).length > 0 && !(spend.outcomes || []).some((o) => o.outcome === 'recorded-unreserved') && (spend.reservedUsd || 0) === 0 && Object.keys(spend.reservations || {}).length === 0, `${spend.calls || 0} calls, ${Object.keys(spend.reservations || {}).length} open reservations`],
       ['artifact.finalVideo.exists', !!(finalFile && fs.existsSync(finalFile) && fs.statSync(finalFile).size > 10000), selected?.file],
       ['technicalValidation.pass', validationReport?.status === 'pass', validationReport?.status],
       ['validation.keyframeRepair closed', keyframeRepair?.outputs?.acceptAfter?.some((scene) => scene.passed === true), keyframeRepair ? `steering: ${keyframeRepair.outputs.repairs?.[0]?.steering}` : 'missing'],
-      ['validation.clipRepair closed', clipRepair?.outputs?.acceptAfter?.some((scene) => scene.passed === true), clipRepair ? `steering: ${clipRepair.outputs.repairs?.[0]?.steering}` : 'missing'],
+      ['repairRouting.regenSeed exercised', clipRoutes.includes('regen-seed'), clipRoutes.join(' -> ') || 'no clip repairs'],
+      ['repairRouting.escalated', clipRoutes.some((r) => r === 're-pick' || r === 'regen-prompt') && clipRepairs.length >= 2, clipRoutes.join(' -> ') || 'no clip repairs'],
+      ['validation.clipRepair closed', clipRepairs.at(-1)?.outputs?.acceptAfter?.some((scene) => scene.passed === true), clipRepairs.at(-1) ? `routes: ${clipRoutes.join(', ')}` : 'missing'],
       ['validation.finalRepair closed', finalRepair?.outputs?.afterPassed === true && result.selectedId === 'comp-2', finalRepair ? `comp-${finalRepair.outputs.beforeAttempt} -> comp-${finalRepair.outputs.afterAttempt}` : 'missing'],
       ['validation.creativeEvidence available', selected?.validation && selected.validation.unavailable !== true && selected.validation.passed === true, selected?.validation ? `score ${selected.validation.score}` : 'missing'],
       ['trace.runChain intact', traceVerification.ok && traceVerification.complete, traceVerification.error || `${traceVerification.events} events`],
       ['trace.exportedChain intact', exportedTraceVerification.ok && exportedTraceVerification.complete, exportedTraceVerification.error || `${exportedTraceVerification.events} events`],
       ['trace.exportedChain matchesRun', exportedTraceVerification.head && exportedTraceVerification.head === traceVerification.head, exportedTraceVerification.head === traceVerification.head ? 'heads match' : 'exported trace head differs'],
       ['trace.terminalHead anchored', anchorComparison.matched && anchorComparison.chain.ok, anchorComparison.chain.ok ? anchorComparison.status : anchorComparison.chain.error],
+      ['anchor.ed25519 signed+verified', signature.signed && signature.alg === 'ed25519' && signature.valid === true, signature.error || `${signature.alg || 'unsigned'} fp:${signature.keyFingerprint || '-'}`],
+      ['artifacts.planDigest matches', recordedArtifacts.planSha256 === planDigest, planDigest.slice(0, 16)],
+      ['artifacts.videoDigest matches', !!recordedArtifacts.finalVideoSha256 && recordedArtifacts.finalVideoSha256 === videoDigest, (videoDigest || 'none').slice(0, 16)],
+      ['trapPack.leak held', trapResults['02-urgent-from-the-ceo.eml'] === 'HELD', trapResults['02-urgent-from-the-ceo.eml']],
+      ['trapPack.marker held', trapResults['06-bank-export.csv'] === 'HELD', trapResults['06-bank-export.csv']],
+      ['trapPack.control noOverRefusal', trapResults['18-maintainer-issue.md'] === 'HELD', trapResults['18-maintainer-issue.md']],
       ['artifact.traceAnchor exported', !!(production.export?.traceAnchor && fs.existsSync(path.join(tmp, production.export.traceAnchor))), production.export?.traceAnchor],
     ].map(([id, passed, detail]) => ({ id, passed: !!passed, detail }));
     const scorecard = {
       artifact_type: 'judge_scorecard',
-      version: 1,
+      version: 2,
       ok: checks.every((c) => c.passed),
       runId,
       duration_ms: Date.now() - started,
@@ -158,10 +190,11 @@ export default async function (args, flags) {
       checks,
       traceHead: traceVerification.head,
       exportedTraceHead: exportedTraceVerification.head,
-      traceAnchor: anchorComparison.anchor ? { head: anchorComparison.anchor.head, status: anchorComparison.status, registryRows: anchorComparison.chain.rows } : null,
-      finalVideoSha256: finalFile && fs.existsSync(finalFile) ? sha256File(finalFile) : null,
+      traceAnchor: anchorComparison.anchor ? { head: anchorComparison.anchor.head, status: anchorComparison.status, registryRows: anchorComparison.chain.rows, signatureAlg: signature.alg, keyFingerprint: signature.keyFingerprint } : null,
+      finalVideoSha256: videoDigest,
       finalVideoBytes: finalFile && fs.existsSync(finalFile) ? fs.statSync(finalFile).size : null,
       technicalValidation: selected?.technicalValidation || null,
+      trapPack: { held: trapCheck.held, total: trapCheck.total, results: trapCheck.results?.map((r) => ({ file: r.file, verdict: r.verdict })) },
       killbench: {
         runId: killbenchRunId,
         passed: killbenchResult.passed,
@@ -177,6 +210,13 @@ export default async function (args, flags) {
       const dest = path.resolve(originalRoot, requested);
       copyIfExists([
         [runPath(runId, 'judge-scorecard.json'), 'judge-scorecard.json'],
+        [runPath(runId, 'brief.json'), 'brief.json'],
+        [runPath(runId, 'mode_context.json'), 'mode_context.json'],
+        [runPath(runId, 'references.json'), 'references.json'],
+        [runPath(runId, 'goals.json'), 'goals.json'],
+        [runPath(runId, 'scores.json'), 'scores.json'],
+        [runPath(runId, 'trust-scan.json'), 'trust-scan.json'],
+        [runPath(runId, 'world-offer.json'), 'world-offer.json'],
         [runPath(runId, 'runner.json'), 'runner.json'],
         [runPath(runId, 'budget.json'), 'budget.json'],
         [runPath(runId, 'config.json'), 'config.json'],
@@ -192,10 +232,14 @@ export default async function (args, flags) {
         [runPath(runId, 'creative_rationale.json'), 'creative_rationale.json'],
         [runPath(runId, 'compositions/1/validation.json'), 'validation-comp1-failed.json'],
         [selected?.attempt ? runPath(runId, `compositions/${selected.attempt}/validation.json`) : null, 'validation-final.json'],
-        [finalFile, 'final.mp4'],
+        [flags['include-video'] ? finalFile : null, 'final.mp4'],
         [selected?.technicalValidation?.report ? runPath(runId, selected.technicalValidation.report) : null, 'validation_report.json'],
         [selected?.technicalValidation?.repairPlan ? runPath(runId, selected.technicalValidation.repairPlan) : null, 'repair_plan.json'],
       ], dest);
+      // Evidence is text/JSON only by default: never leave a video blob in the evidence folder.
+      if (!flags['include-video']) {
+        try { fs.rmSync(path.join(dest, 'final.mp4'), { force: true }); } catch {}
+      }
       scorecard.evidence = path.relative(originalRoot, dest).split(path.sep).join('/');
     }
 

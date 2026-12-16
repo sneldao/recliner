@@ -1,0 +1,5 @@
+{
+  "source": "offline-deterministic",
+  "mock": true,
+  "references": []
+}

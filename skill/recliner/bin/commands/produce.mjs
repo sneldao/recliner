@@ -13,7 +13,9 @@ import { Runner } from '../../lib/runner.mjs';
 import { assertProductionPlan, checkClipArtifacts, POLICY_VERSION } from '../../lib/policy.mjs';
 import { writeBudgetAuthorization, spendAuthorized } from '../../lib/spend.mjs';
 import { isStopped, assertRunning } from '../../lib/stop.mjs';
-import { anchorTerminalTrace } from '../../lib/trace-anchor.mjs';
+import { anchorTerminalTrace, publishAnchorExternal } from '../../lib/trace-anchor.mjs';
+import { repairRouteFor } from '../../lib/repair-routing.mjs';
+import { sha256 } from '../../lib/trace-chain.mjs';
 import { sh } from '../../lib/compositors/ffmpeg.mjs';
 
 export const describe = 'produce <runId> [--authorize-spend] [--clip-validation-command cmd] [--validation-command cmd] [--recompose]: deterministic production runner from plan.json through export';
@@ -145,6 +147,41 @@ async function validateClipArtifacts(runId, flags, phase) {
   return { command: !!command, error, coverage };
 }
 
+// Routed repair: repairRouteFor maps the failed validation to regen-seed / regen-prompt / re-pick.
+// re-pick only fires when the offer still has an unused frame; otherwise it falls back cleanly to
+// a steered regen-prompt and records why.
+async function dispatchRepair(runId, scene, { isKeyframe, steering }) {
+  const attempt = isKeyframe ? scene.acceptedKeyframe : scene.acceptedAttempt;
+  let routed;
+  try {
+    routed = repairRouteFor(runId, scene.sceneId, attempt);
+  } catch (err) {
+    routed = { route: 'regen-prompt', reason: `routing unavailable (${err.message}); defaulting to steered regeneration`, escalate: false, worldFrame: null };
+  }
+  const record = {
+    sceneId: scene.sceneId,
+    fromAttempt: attempt,
+    route: routed.route,
+    routeReason: routed.reason,
+    escalate: !!routed.escalate,
+    worldFrame: routed.worldFrame || null,
+    steering: null,
+    fallbackFrom: null,
+  };
+  const base = { scene: scene.sceneId, ...(isKeyframe ? { 'keyframes-only': true } : {}) };
+  if (routed.route === 'regen-seed') {
+    await generateClips([runId], { ...base, 'repair-route': 'regen-seed' });
+  } else if (routed.route === 're-pick' && routed.worldFrame?.file) {
+    await generateClips([runId], { ...base, 'repair-route': 're-pick', 'world-frame': routed.worldFrame.file, ...(steering ? { steering } : {}) });
+    record.steering = steering;
+  } else {
+    if (routed.route === 're-pick') record.fallbackFrom = 're-pick';
+    await generateClips([runId], { ...base, 'repair-route': 'regen-prompt', steering });
+    record.steering = steering;
+  }
+  return record;
+}
+
 function safeSteering(value, fallback) {
   const cleaned = String(value || fallback || '').replace(/[\x00-\x08\x0b\x0c\x0e-\x1f\x7f]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 500);
   return cleaned || 'improve scene fit and craft';
@@ -228,7 +265,10 @@ export default async function ([runId], flags) {
   const started = Date.now();
   if (truthy(flags['authorize-spend'])) writeBudgetAuthorization(runId, { source: 'produce-authorize-spend', authorized: true });
   const auth = spendAuthorized(runId);
-  const runner = new Runner(runId, 'production');
+  // When driven by `recliner run` the same journal already owns the upstream stages; keep its
+  // name and completed steps so all nine stages live in one runner.json.
+  const runnerName = readJson(runId, 'runner.json', null)?.name === 'full-pipeline' ? 'full-pipeline' : 'production';
+  const runner = new Runner(runId, runnerName);
 
   // This command is the deterministic post-plan production spine. Stages owned by upstream research/creative
   // workers must never remain visually "pending" after output completes; mark them explicitly skipped unless
@@ -278,8 +318,8 @@ export default async function ([runId], flags) {
           for (const scene of failing) {
             const judged = keyframeValidation(runId, scene.sceneId, scene.acceptedKeyframe);
             const steering = safeSteering(judged?.steering || judged?.reason, 'improve keyframe fit and craft');
-            await generateClips([runId], { 'keyframes-only': true, scene: scene.sceneId, steering });
-            repairs.push({ round, phase: 'keyframe', sceneId: scene.sceneId, fromAttempt: scene.acceptedKeyframe, steering, beforeScore: scene.keyframeScore });
+            const repair = await dispatchRepair(runId, scene, { isKeyframe: true, steering });
+            repairs.push({ round, phase: 'keyframe', beforeScore: scene.keyframeScore, ...repair });
           }
           validation = await validateClipArtifacts(runId, flags, 'keyframe');
           accept = await acceptClipsCmd([runId], {});
@@ -328,8 +368,8 @@ export default async function ([runId], flags) {
           for (const scene of failing) {
             const judged = clipValidation(runId, scene.sceneId, scene.acceptedAttempt);
             const steering = safeSteering(judged?.steering || judged?.reason, 'improve scene fit and craft');
-            await generateClips([runId], { scene: scene.sceneId, steering });
-            repairs.push({ round, sceneId: scene.sceneId, fromAttempt: scene.acceptedAttempt, steering, beforeScore: scene.score });
+            const repair = await dispatchRepair(runId, scene, { isKeyframe: false, steering });
+            repairs.push({ round, beforeScore: scene.score, ...repair });
           }
           validation = await validateClipArtifacts(runId, flags, 'clip');
           accept = await acceptClipsCmd([runId], {});
@@ -470,10 +510,22 @@ export default async function ([runId], flags) {
     }, { note: 'copy final artifacts to outputs/' });
 
     runner.finish('done', `exported ${exported?.video || 'video'}`);
+    // Bind the exported artifact digests into the terminal step so the trace anchor pins
+    // final.mp4 and plan.json, not just the event sequence.
+    const artifacts = {};
+    try {
+      const finalFile = exported?.video ? path.join(repoRoot(), exported.video) : null;
+      if (finalFile && fs.existsSync(finalFile)) {
+        const buf = fs.readFileSync(finalFile);
+        artifacts.finalVideoSha256 = sha256(buf);
+        artifacts.finalVideoBytes = buf.length;
+      }
+    } catch {}
+    try { artifacts.planSha256 = sha256(fs.readFileSync(runPath(runId, 'plan.json'))); } catch {}
     appendTraceLocked(runId, {
       name: 'run:finished', stage: 'output',
-      inputs: { runner: 'production' },
-      outputs: { status: 'done', export: exported, duration_ms: Date.now() - started },
+      inputs: { runner: runnerName },
+      outputs: { status: 'done', export: exported, artifacts: Object.keys(artifacts).length ? artifacts : undefined, duration_ms: Date.now() - started },
     });
     // export necessarily copies traces before the runner can close its own journal. Refresh the exported
     // copy after the terminal production step so the delivered artifact is the complete canonical trace.
@@ -481,10 +533,14 @@ export default async function ([runId], flags) {
       fs.copyFileSync(runPath(runId, 'traces.json'), path.join(repoRoot(), exported.traces));
     }
     const anchor = anchorTerminalTrace(runId);
+    // Optional external anchoring: POST the signed anchor to an operator webhook so the head is
+    // also pinned outside this filesystem. The receipt is recorded with the anchor artifact.
+    const webhookUrl = flags['anchor-webhook'] || process.env.RECLINER_ANCHOR_WEBHOOK || null;
+    const external = webhookUrl ? await publishAnchorExternal(anchor, webhookUrl) : null;
     let anchorFileOut = null;
     if (exported?.traces) {
       anchorFileOut = path.join(path.dirname(path.join(repoRoot(), exported.traces)), 'trace-anchor.json');
-      fs.writeFileSync(anchorFileOut, JSON.stringify({ artifact_type: 'trace_anchor', ...anchor }, null, 2));
+      fs.writeFileSync(anchorFileOut, `${JSON.stringify({ artifact_type: 'trace_anchor', ...anchor, ...(external ? { external } : {}) }, null, 2)}\n`);
     }
     return { runId, status: 'done', export: { ...exported, traceAnchor: anchorFileOut ? path.relative(repoRoot(), anchorFileOut).split(path.sep).join('/') : null }, traceAnchor: { head: anchor.head, file: 'runs/trace-anchors.jsonl' }, duration_ms: Date.now() - started };
   } catch (err) {

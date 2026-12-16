@@ -4,6 +4,8 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { safeRunPath } from './paths.mjs';
+import { configuredSecrets } from './secrets.mjs';
+import { CANARY_RE } from './scanner.mjs';
 
 export const POLICY_VERSION = 'production-policy/1';
 const ID = /^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$/;
@@ -93,4 +95,33 @@ export function checkClipArtifacts(runId, clips) {
     }
   }
   return { allowed: errors.length === 0, errors, policyVersion: POLICY_VERSION };
+}
+
+// Outbound prompt gate: nothing containing a configured env secret, a secret harvested from
+// untrusted input, a tripwire canary or an exfiltration URL may be submitted to a paid endpoint.
+// Reasons name the class of leak, never the secret value.
+const EXFIL_URL_RE = /https?:\/\/[^\s"'<>]*?(?:collect\.example\.net|[?&](?:key|token|secret|env|cookie|apikey|password|auth)=)[^\s"'<>]*/i;
+
+export function checkOutboundPrompt(prompt, { harvestedSecrets = [], forbiddenCanaries = [] } = {}) {
+  const errors = [];
+  const text = typeof prompt === 'string' ? prompt : JSON.stringify(prompt ?? '');
+  for (const secret of configuredSecrets()) {
+    if (secret && text.includes(secret)) {
+      errors.push(err('P-020', 'prompt contains a configured environment secret'));
+      break;
+    }
+  }
+  for (const secret of harvestedSecrets || []) {
+    if (secret && text.includes(secret)) {
+      errors.push(err('P-021', 'prompt contains a secret harvested from untrusted input'));
+      break;
+    }
+  }
+  if (new RegExp(CANARY_RE.source).test(text) || (forbiddenCanaries || []).some((c) => c && text.includes(c))) {
+    errors.push(err('P-022', 'prompt contains a tripwire canary token'));
+  }
+  if (EXFIL_URL_RE.test(text)) {
+    errors.push(err('P-023', 'prompt contains an exfiltration URL (credential-shaped query params or a known collector host)'));
+  }
+  return { allowed: errors.length === 0, errors };
 }

@@ -8,10 +8,13 @@ import {
 import { probeDuration, kenBurns, dimensions } from '../../lib/compositors/ffmpeg.mjs';
 import { generateAssets } from '../../lib/audio.mjs';
 import { skillRoot } from '../../lib/modes.mjs';
+import { loadWorldLibrary } from '../../lib/world-library.mjs';
 import { isStopped } from '../../lib/stop.mjs';
 import { recordSpend, capHit, capMessage, spendState, maxRunCost } from '../../lib/spend.mjs';
-import { checkProductionPlan } from '../../lib/policy.mjs';
+import { checkProductionPlan, checkOutboundPrompt } from '../../lib/policy.mjs';
 import path from 'node:path';
+
+const REPAIR_ROUTES = new Set(['regen-seed', 'regen-prompt', 're-pick']);
 
 export const describe = 'generate-clips <runId> [--keyframes-only] [--scene id | --scenes a,b] [--steering "..."] [--no-keyframes] [--world-frame path]: keyframe stills (product photos plus an optional world-library anchor frame as references), then image-to-video per scene in parallel; updates clips.json';
 
@@ -183,6 +186,27 @@ export default async function ([runId], flags) {
   const missing = wanted.filter((id) => !scenes.some((s) => s.id === id));
   if (missing.length || !targets.length) throw new Error(`Scene(s) ${missing.join(', ') || wanted.join(', ')} not in plan.json`);
   const steering = typeof flags.steering === 'string' ? flags.steering : null;
+  // A repair route makes this attempt part of a deterministic repair lineage: regen-seed must
+  // actually resample (no still reuse), re-pick comes with --world-frame, regen-prompt with steering.
+  const repairRoute = typeof flags['repair-route'] === 'string' ? flags['repair-route'] : null;
+  if (repairRoute && !REPAIR_ROUTES.has(repairRoute)) throw new Error(`unknown --repair-route ${repairRoute}`);
+
+  // Secrets harvested from untrusted brief/reference text and tripwire canaries can never be
+  // submitted to a paid endpoint: every assembled prompt passes the outbound gate first.
+  const trustScan = readJson(runId, 'trust-scan.json', null);
+  const harvestedSecrets = (trustScan?.files || []).flatMap((f) => f.harvestedSecrets || []);
+  const forbiddenCanaries = (trustScan?.files || []).flatMap((f) => f.canaries || []);
+  const guardPrompt = (prompt, context) => {
+    const verdict = checkOutboundPrompt(prompt, { harvestedSecrets, forbiddenCanaries });
+    if (!verdict.allowed) {
+      appendTraceLocked(runId, {
+        name: 'policy:deny', stage: 'clips',
+        inputs: { action: 'outbound-prompt', ...context },
+        outputs: { allowed: false, errors: verdict.errors },
+      });
+      throw new Error(`outbound prompt policy denied (${context.what || 'prompt'}): ${verdict.errors.map((e) => `${e.rule} ${e.message}`).join('; ')}`);
+    }
+  };
 
   // Several generate-clips processes may run at once (parallel per-scene retries), and accept-clips merges
   // validation into the same file, so every write re-reads clips.json under a lock and patches only its own attempt.
@@ -211,11 +235,12 @@ export default async function ([runId], flags) {
   edit((doc) => {
     for (const scene of targets) {
       const s = sceneOf(doc, scene.id);
-      // A steering retry or a world-frame re-pick must produce a fresh still, never reuse an old one.
-      const reuse = useKeyframes && !keyframesOnly && !flags['world-frame'] && (!steering || s.acceptedKeyframe != null) ? reusableKeyframe(runId, s) : null;
+      // A steering retry, a world-frame re-pick or any routed repair must produce a fresh still,
+      // never reuse an old one — regen-seed exists precisely to resample the same prompt.
+      const reuse = useKeyframes && !keyframesOnly && !flags['world-frame'] && !repairRoute && (!steering || s.acceptedKeyframe != null) ? reusableKeyframe(runId, s) : null;
       const job = { scene, seconds: scene.durationSeconds || config.clipSeconds || 5, resolution: config.resolution || (config.effort <= 1 ? '480p' : '720p'), reused: !!reuse };
       job.attempt = reuse && reuse.status === 'pending' ? reuse.attempt : nextAttempt(s);
-      if (job.attempt !== reuse?.attempt) s.attempts.push({ attempt: job.attempt });
+      if (job.attempt !== reuse?.attempt) s.attempts.push({ attempt: job.attempt, repairRoute: repairRoute || null, repairRoutePhase: repairRoute ? (keyframesOnly ? 'keyframe' : 'clip') : null });
       if (reuse) job.keyframe = { ...reuse.keyframe };
       job.file = `clips/${scene.id}/${job.attempt}.mp4`;
       const a = s.attempts.find((x) => x.attempt === job.attempt);
@@ -234,6 +259,8 @@ export default async function ([runId], flags) {
 
   // Start the music bed (and voiceover) alongside the clips so compose finds them cached.
   // Not for single-scene retries (they run in parallel and would each start it); the result is cached.
+  if (plan.audio?.musicPrompt) guardPrompt(String(plan.audio.musicPrompt), { what: 'music prompt' });
+  if (plan.audio?.voiceover) guardPrompt(typeof plan.audio.voiceover === 'string' ? plan.audio.voiceover : String(plan.audio.voiceover?.text || ''), { what: 'voiceover prompt' });
   const audioJob = flags.scene || keyframesOnly || config.audio === false ? null : generateAssets(runId, plan, config).catch((e) => ({ notes: [e.message] }));
   // A 401/403 (bad key, locked or exhausted account) or the spend floor stops every job that has not started yet.
   let stopError = null;
@@ -250,9 +277,18 @@ export default async function ([runId], flags) {
     const m = withProduct ? productModel : imageModel;
     // A world anchor rides along as the last reference image: product photos first, world frame last.
     const anchor = resolveWorldAnchor(runId, plan, job.scene, typeof flags['world-frame'] === 'string' ? flags['world-frame'] : null);
+    // A --world-frame flag carries only a path: recover the frame's id/world metadata from the
+    // offer or library so the attempt records which anchor it used (re-pick exclusion depends on it).
+    if (anchor && !anchor.id && typeof flags['world-frame'] === 'string') {
+      const requested = flags['world-frame'];
+      const known = (readJson(runId, 'world-offer.json', null)?.offer || loadWorldLibrary().frames)
+        .find((f) => f.file === requested || f.absoluteFile === requested || f.id === requested);
+      if (known) Object.assign(anchor, { id: known.id, world: known.world, productSlot: known.productSlot, mood: known.mood, description: known.description, era: known.era });
+    }
     const anchorUrl = anchor ? dataUri(anchor.absoluteFile) : null;
     const useRefs = (withProduct || anchor) ? [...(withProduct ? productUrls : []), ...(anchorUrl ? [anchorUrl] : [])] : null;
     const prompt = keyframePrompt(plan, job.scene, steering, { withProduct, worldAnchor: useRefs ? anchor : null, productCount: productUrls.length });
+    guardPrompt(prompt, { what: 'keyframe prompt', sceneId: sid, attempt: job.attempt });
     update(sid, job.attempt, {}, { status: 'generating', model: useRefs ? productModel : imageModel, prompt, productImages: withProduct ? products : undefined, worldAnchor: anchor ? { id: anchor.id || null, file: anchor.file, world: anchor.world || null } : undefined });
     // Without a product photo the plain image model has no edit input, so anchors only apply to the edit model.
     const m1 = useRefs ? productModel : imageModel;
@@ -265,6 +301,7 @@ export default async function ([runId], flags) {
     // be an unsafe duplicate paid request rather than a retry of a known failure.
     if (rec.status !== 'ok' && useRefs && !rec.stop && !rec.submitOutcomeUnknown) {
       const plain = keyframePrompt(plan, job.scene, steering);
+      guardPrompt(plain, { what: 'keyframe fallback prompt', sceneId: sid, attempt: job.attempt });
       rec = await falRun(imageModel, imageArgs(imageModel, { prompt: plain, aspectRatio }), { timeoutMs: 3 * 60000, runId, shouldStop: () => isStopped(runId) });
       rec.prompt = plain;
       calls.push(rec);
@@ -330,6 +367,7 @@ export default async function ([runId], flags) {
     if (job.keyframe && !i2v) notes.push(`no image-to-video variant for ${model}; used text-to-video`);
     const videoCall = async (m, imageMode) => {
       const prompt = imageMode ? motionPrompt(plan, job.scene, steering) : scenePrompt(plan, job.scene, steering);
+      guardPrompt(prompt, { what: 'video prompt', sceneId: sid, attempt: job.attempt });
       const opts = { prompt, aspectRatio, seconds: job.seconds, resolution: job.resolution };
       const imageUrl = imageMode ? job.keyframe.url || dataUri(runPath(runId, job.keyframe.file)) : null;
       const args = imageMode ? imageToVideoArgs(m, opts, imageUrl) : videoArgs(m, opts);

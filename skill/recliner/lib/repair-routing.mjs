@@ -62,10 +62,14 @@ export function failureIdsOf(validation = {}) {
 }
 
 // Which routes have already been tried for this scene, from clips.json attempt history.
-export function routesTried(sceneEntry) {
+// `phase` scopes the history to the artifact being judged: a keyframe repair route recorded
+// on an attempt must not count as a clip retry (they share attempt numbering).
+export function routesTried(sceneEntry, { phase = 'clip' } = {}) {
   const tried = [];
   for (const a of (sceneEntry?.attempts || [])) {
-    if (a.repairRoute) tried.push({ route: a.repairRoute, attempt: a.attempt, validation: a.validation || null });
+    if (!a.repairRoute) continue;
+    if (a.repairRoutePhase && a.repairRoutePhase !== phase) continue;
+    tried.push({ route: a.repairRoute, attempt: a.attempt, validation: a.validation || null });
   }
   return tried;
 }
@@ -126,7 +130,7 @@ export function repairRouteFor(runId, sceneId, attempt) {
   const isKeyframe = !fs.existsSync(validationFile) && fs.existsSync(keyframeValidationFile);
   const clips = readJson(runId, 'clips.json', { scenes: [] });
   const sceneEntry = (clips.scenes || []).find((s) => s.sceneId === sceneId);
-  const history = routesTried(sceneEntry);
+  const history = routesTried(sceneEntry, { phase: isKeyframe ? 'keyframe' : 'clip' });
   const decision = routeRepair(validation, { history });
   const out = { sceneId, attempt, isKeyframe, score: validation.score ?? null, ...decision };
 

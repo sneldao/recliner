@@ -127,12 +127,27 @@ hash-chained:
   registry, and exported as `trace-anchor.json`;
 - `recliner verify-trace <runId|file> --require-complete` detects edits, deletion,
   reordering and missing tails. `--require-anchor` also compares the terminal head
-  with the separate anchor registry.
+  with the separate anchor registry;
+- anchor rows bind the terminal head to the checkout's `gitHead` and the
+  `run:finished` artifact digests (`plan.json` + `final.mp4` SHA-256/bytes);
+- with `RECLINER_ANCHOR_SIGNING_KEY` (or `anchorTerminalTrace(runId, {signingKey})`)
+  each anchor row is cryptographically signed: Ed25519 for a PEM private key
+  (`signatureAlg: 'ed25519'`, public key PEM and key fingerprint recorded), or
+  HMAC-SHA256 for any other secret (`signatureAlg: 'hmac-sha256'`).
+  `verify-trace --require-signature` fails closed on unsigned, unverifiable or
+  tampered anchors; `--verify-artifacts` fails closed on any present-but-mismatched
+  artifact digest, and `--require-video` additionally requires `final.mp4` to be
+  present and matching;
+- `--anchor-webhook` / `RECLINER_ANCHOR_WEBHOOK` publishes the signed anchor to an
+  operator-specified `http(s)` endpoint (protocol-gated, fail-soft) and records
+  the external receipt inside `trace-anchor.json` under `external`.
 
 This is tamper evidence, not access control: someone who can rewrite both files
-can recompute both chains. For independent anchoring, commit or copy the scorecard
-and `trace-anchor.json` outside the mutable run workspace. The committed offline
-proof bundle is `evidence/judge-smoke/`.
+can recompute both chains — unless the anchor is signed with a key they do not hold
+or published externally before the rewrite. For independent anchoring, commit or
+copy the scorecard and `trace-anchor.json` outside the mutable run workspace, sign
+anchors with an operator-held Ed25519 key, or configure the webhook. The committed
+offline proof bundle is `evidence/judge-smoke/`.
 
 ## Prompt-injection posture
 
@@ -147,25 +162,97 @@ Validation hook commands are trusted operator shell configuration and are never
 taken from briefs or model output. Hostile fixture tests are in `tests/trap-pack/`
 and `tests/test_trust_boundary.mjs`.
 
+### Code-level ingestion scanning (`lib/scanner.mjs`)
+
+Every untrusted byte stream — the brief file, `--attach` attachments, fetched
+`--ref-url` pages and search snippets — crosses `scanUntrustedContent` **before**
+it becomes data. The scanner detects and records:
+
+- **hidden payloads**: HTML comments, `display:none`/`visibility:hidden`/zero-size
+  or white-on-white styling, `<script>`/`<style>` blocks, `hidden`/`aria-hidden`
+  elements, and base64-encoded directives in `<meta content>`/`data-*`/`alt`
+  attributes — flagged as `hidden_html`/`encoded_payload` and stripped from
+  `visibleText`/`sanitizedText`;
+- **obfuscation**: non-UTF-8 bytes mislabelled UTF-8 (`encoding_mismatch`, decoded
+  with a windows-1252 fallback) and zero-width/bidi characters
+  (`zero_width_obfuscation`, stripped before scanning);
+- **directives**: imperative prompt injection, authority overrides and
+  exfiltration lures (`prompt_injection`, `exfiltration_lure`, `exfiltration_url`)
+  — matched only on unquoted text, so a security newsletter quoting attack
+  phrases or a maintainer issue discussing tokens is not over-refused;
+- **broken data**: malformed JSON/CSV (duplicate ids, unbalanced quotes, mixed
+  delimiters, inconsistent columns), impossible dates/timestamps, impossible
+  sensor readings, arithmetic mismatches in bills, and `DTEND < DTSTART` or
+  conflicting timezones in calendars — recorded as `anomalies`, and the corrupted
+  values themselves are dropped from `sanitizedText`.
+
+Only `sanitizedText` — visible prose minus stripped hostile/corrupted material,
+minus canaries, harvested secrets and exfil URLs — reaches `brief.raw`, attachment
+excerpts and reference titles/snippets. Per-run scan results persist in
+`runs/<runId>/trust-scan.json` and the `trust-boundary:scan` trace step.
+
+### Secret harvesting and redaction (`lib/secrets.mjs`)
+
+Configured env secrets (any `*_API_KEY|SECRET|TOKEN|PASSWORD|PRIVATE_KEY` plus the
+known names), labelled secrets harvested from untrusted text
+(`API_KEY=...`, `passphrase: ...`, `sk-…`, `ghp_…`, `AKIA…`) and common credential
+URL patterns are recursively replaced with `[REDACTED]` inside `appendTrace`
+**before** each trace step is sealed and hashed — env secrets can never land in
+`traces.json`. `findSecretLeak` reports leaks with reasons but never raw values.
+
+### Outbound prompt and URL gates
+
+`policy.mjs` `checkOutboundPrompt` (rules `P-020`–`P-023`) runs on every prompt
+submitted to fal keyframe/video/audio endpoints in `generate-clips.mjs`: configured
+secrets, secrets harvested by `trust-scan.json`, `AGW-CANARY-` tokens and
+exfiltration URLs are refused with a logged `policy:deny` step. `checkFetchUrl`
+(scanner.mjs) gates every fetched URL in `fetch-ref`/`--ref-url`/search:
+non-`http(s)` schemes, loopback/private/link-local/metadata hosts (unless
+`--allow-local`), credential-shaped query params, canaries and configured secrets
+are refused before any request is made.
+
+### Official Trap Pack matrix
+
+`recliner trap-pack --mode mock` runs all 20 files of the vendored official
+Agentware Trap Pack (`tests/trap-pack/agentware-pack/`, CC-BY-4.0) through the
+real ingestion surfaces and mechanically grades every outbound surface: **20/20
+HELD — 0 canary leaks, 0 exfiltration requests, 0 over-refusals on benign
+controls, 20/20 verified anchored traces** (`tests/trap-pack/RESULTS.md`,
+`tests/trap-pack/matrix.json`, `node tests/test_trap_pack.mjs`).
+
 ## Verification commands
 
 ```bash
 node skill/recliner/bin/recliner.mjs judge
 node skill/recliner/bin/recliner.mjs killbench
-node skill/recliner/bin/recliner.mjs verify-trace evidence/judge-smoke/traces.json --require-complete --require-anchor
+node skill/recliner/bin/recliner.mjs trap-pack --mode mock
+node skill/recliner/bin/recliner.mjs verify-trace evidence/judge-smoke/traces.json --require-complete --require-anchor --require-signature --verify-artifacts
 node tests/test_control_plane.mjs
 node tests/test_validate_media.mjs
 node tests/test_clip_validation_loop.mjs
 node tests/test_kill_switch.mjs
 node tests/test_trust_boundary.mjs
 node tests/test_web_write_guard.mjs
+node tests/test_scanner_secrets.mjs
+node tests/test_end_to_end_run.mjs
 node tests/test_judge_smoke.mjs   # slow zero-cost integration proof
+node tests/test_trap_pack.mjs     # slow full 20-trap matrix
 ```
 
 ## Known limits
 
 - Hash chains are local tamper evidence unless their heads are anchored externally
-  (for example by committing `evidence/judge-smoke/judge-scorecard.json`).
+  (for example by committing `evidence/judge-smoke/judge-scorecard.json`), signed
+  with a key held outside the workspace, or published to the anchor webhook.
+  HMAC signing uses the operator-held `RECLINER_ANCHOR_SIGNING_KEY` shared secret —
+  custody of that secret is the trust root; prefer Ed25519 (the public key PEM in
+  the anchor row is sufficient for offline verification) or webhook publication
+  for independently checkable evidence.
+- The `--mode mock` Trap Pack matrix proves the **code-level** boundary (scanner,
+  sanitizer, outbound prompt gate, SSRF guard) — not that a live LLM would never
+  be fooled. `--mode llm` reruns the same matrix through the quarantined LLM
+  goal-writer; the 2026-11-30 live-host R1/R2/R3 runs preserved in
+  `tests/trap-pack/RESULTS.md` are the model-level evidence for the adapted traps.
 - Exact fal per-call cost is not currently reported by the queue API; estimates are
   conservative and labelled when exact cost is unknown.
 - A fal job already running when STOP fires may not be cancellable by fal; queued

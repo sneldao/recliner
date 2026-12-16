@@ -1,41 +1,373 @@
 {
-  "id": "goal-2",
-  "goalId": "goal-2",
-  "confidence": 0.82,
-  "title": "Judge smoke proof",
-  "description": "A 15 second vertical teaser for a small-batch coffee roaster: dawn mood, tactile close-ups, one clear call to action.",
-  "creativeGuidance": "Warm, slow, tactile. No faces. Let steam and light carry it. Text short and confident.",
-  "durationSeconds": 10,
-  "aspectRatio": "9:16",
-  "style": "cinematic macro photography, warm golden morning light, shallow depth of field, 35mm film grain",
-  "referenceIds": [
-    "ref-1"
+  "id": "goal-3",
+  "title": "Judge smoke kettle promo — ugc-creator reveal cut",
+  "creativeThesis": "A ugc-creator approach where Judge smoke kettle promo is the agent of the reveal hook, built for remember_brand.",
+  "description": "Judge smoke kettle promo short-form promo in a ugc-creator register with a reveal opening.",
+  "realWorldGrounding": [
+    "grounded in Judge smoke kettle promo's physical design and use context"
   ],
+  "evidenceUse": [],
+  "creativeGuidance": "Continuity: consistent palette and camera language across 2 shots.",
+  "style": "ugc-creator reveal",
+  "durationSeconds": 12,
+  "styleTags": {
+    "modality": "ugc-creator",
+    "hookType": "reveal",
+    "openingAction": "Judge smoke kettle promo enters frame with a decisive physical action",
+    "palette": [
+      "neutral"
+    ],
+    "pacing": "2 shots of 5s",
+    "cameraLanguage": "locked-off then push-in",
+    "musicGenre": "ugc-creator instrumental bed",
+    "derived": [
+      "openingAction",
+      "musicGenre"
+    ]
+  },
   "endCard": {
-    "headline": "Dawn Roasters",
-    "subline": "Small-batch coffee, roasted at first light",
-    "durationSeconds": 1.5
+    "headline": "Judge smoke kettle promo",
+    "subline": "see it for yourself",
+    "durationSeconds": 2
   },
   "audio": {
-    "musicPrompt": "warm lo-fi acoustic guitar and soft brushed drums, calm morning mood, 80 bpm, instrumental",
-    "voiceover": null
+    "musicPrompt": "ugc-creator instrumental bed, restrained and modern"
   },
   "scenes": [
     {
       "id": "s1",
-      "index": 0,
+      "index": 1,
       "durationSeconds": 5,
-      "description": "Coffee beans tumbling out of a roaster drum in slow motion",
-      "prompt": "Slow motion macro shot of freshly roasted coffee beans tumbling out of a copper roaster drum, wisps of smoke, warm sunrise light through a window",
-      "onScreenText": "Roasted at dawn"
+      "prompt": "Judge smoke kettle promo enters frame with a decisive physical action",
+      "keyframePrompt": "cinematic still of Judge smoke kettle promo, ugc-creator framing, reveal opening",
+      "description": "hook",
+      "onScreenText": ""
     },
     {
       "id": "s2",
-      "index": 1,
+      "index": 2,
       "durationSeconds": 5,
-      "description": "Pour-over: hot water spirals onto ground coffee, bloom rises",
-      "prompt": "Close-up of hot water poured in a slow spiral onto ground coffee in a ceramic pour-over dripper, the coffee bed blooms and bubbles, steam rising, golden backlight",
-      "onScreenText": "Brewed slow"
+      "prompt": "Judge smoke kettle promo resolves the shot with a clear payoff moment for the viewer",
+      "keyframePrompt": "cinematic still of Judge smoke kettle promo, payoff composition matching the opening look",
+      "description": "payoff",
+      "onScreenText": ""
     }
-  ]
+  ],
+  "worldAnchor": {
+    "id": "big-buck-bunny-cartoon/009",
+    "file": "worlds/big-buck-bunny-cartoon/frames/009.jpg",
+    "world": "big-buck-bunny-cartoon",
+    "productSlot": "the object the stakes are guarding, visible just behind the line: the treasure worth fortifying",
+    "mood": "comic fortification, home-defence absurdity",
+    "description": "Foreground detail: a row of freshly sharpened wooden stakes points at camera across the lower frame, a great leafy oak and sunlit foliage behind. Cartoon siege preparation, absurdly serious."
+  },
+  "referenceIds": [],
+  "goalId": "goal-3",
+  "confidence": 0.91,
+  "intent": {
+    "product": "Judge smoke kettle promo"
+  },
+  "modeContext": {
+    "artifact_type": "mode_context",
+    "version": "0.1.0",
+    "created_at": "2026-12-16T22:01:44.162Z",
+    "selection": {
+      "audienceObjective": {
+        "id": "remember_brand",
+        "reason": "no stronger behavioural signal; defaulting to brand memory",
+        "source": "inferred"
+      },
+      "creativeMode": {
+        "id": "world_collision",
+        "source": "explicit",
+        "reason": "creative mode selected by the user or run configuration"
+      },
+      "assuranceMode": {
+        "id": "standard",
+        "source": "explicit",
+        "reason": "Normal technical, objective and mode gates."
+      }
+    },
+    "audienceObjective": {
+      "id": "remember_brand",
+      "label": "Remember the brand",
+      "viewerBehavior": "A viewer remembers the peak moment and correctly associates it with the brand.",
+      "creativePriorities": [
+        "brand codes visible early through the product or world itself",
+        "one distinctive brand-ownable peak image",
+        "product truth and material specificity",
+        "a restrained end card that reinforces rather than introduces the brand"
+      ],
+      "structuralRules": {
+        "brandCueBySeconds": 2,
+        "hookBySeconds": 2,
+        "changeEverySeconds": [
+          2,
+          5
+        ],
+        "payoffBeforePercent": 85,
+        "ctaRequired": false
+      },
+      "gates": [
+        "the brand is recognisable in the first two seconds through product or visual codes",
+        "the peak image could not easily belong to a competitor",
+        "the brand or product name appears again at the end",
+        "a viewer can connect the best moment back to the brand"
+      ],
+      "judgingQuestions": [
+        "What image will be remembered tomorrow?",
+        "Would that image point back to this brand rather than the category?"
+      ]
+    },
+    "creativeMode": {
+      "artifact_type": "creative_mode",
+      "version": "0.1.0",
+      "id": "world_collision",
+      "label": "World Collision",
+      "status": "active",
+      "oneLine": "Drop the product into a recognisable narrative world and make it the causal object in the surprise.",
+      "whenToUse": [
+        "shareable or humorous briefs",
+        "products that benefit from incongruity or cultural recognition",
+        "commodity categories that need a memorable narrative device",
+        "audiences who need a reason to stop before they care about the product"
+      ],
+      "hardConstraints": [
+        "Use broad genre grammar (heist, expedition, sports broadcast, control room, nature documentary, courtroom, silent-film, cooking show), not exact copyrighted scenes, characters or celebrity likenesses.",
+        "The product must cause, interrupt, enable or resolve the central action; it cannot be a pasted prop.",
+        "The world must be recognisable within two seconds.",
+        "The joke or surprise must have one clear setup, escalation and payoff.",
+        "Product identity remains readable even inside the stylised world."
+      ],
+      "planningInstructions": {
+        "goalSpread": [
+          "one deadpan institutional world",
+          "one high-stakes cinematic world",
+          "one documentary or broadcast world",
+          "one tactile miniature or absurd-world wildcard"
+        ],
+        "sceneGrammar": [
+          "world established with product already implicated",
+          "escalation or comic obstruction",
+          "product causes the turn",
+          "payoff that connects back to the brand"
+        ],
+        "referenceRequirements": [
+          "product photography for identity",
+          "one reference for the chosen world's visual grammar",
+          "one reference for comic timing, documentary tone or cinematic pacing where available"
+        ],
+        "promptRules": [
+          "state the genre world through props, wardrobe, framing and behaviour rather than naming copyrighted IP",
+          "when a worldAnchor frame is attached, describe the shot as an original composition inside that world — same location grammar, lighting, palette and era — never a copy of the anchor frame",
+          "the product enters the action in scene 1 and remains visible or causally present",
+          "prefer one clear gag or dramatic incongruity over many unrelated jokes",
+          "keep faces, hand interaction and complex choreography simple enough to survive generation"
+        ],
+        "worldAnchorRules": [
+          "choose one world frame per goal from world-offer.json whose setting, era or mood gives the product a genuine reason to exist there; a forced fit loses to a quieter natural fit",
+          "play the world completely straight: its characters behave as they always do, its stakes stay real, its tone is never winking; the comedy or drama comes only from the product colliding with that grammar",
+          "the product occupies the frame's productSlot or its nearest equivalent: the object the characters already care about, hold, guard, covet or use",
+          "characters react to the product in the world's own voice and logic, never with advertising language or explanations of benefits",
+          "one world per goal: do not blend frames from different worlds inside a single film"
+        ]
+      },
+      "gates": [
+        {
+          "id": "world_collision.world_legible",
+          "question": "Can a stranger identify the narrative world or genre grammar within two seconds?",
+          "failureCap": 55,
+          "repair": "Strengthen world-specific props, wardrobe, framing, sound cues or procedural behaviour."
+        },
+        {
+          "id": "world_collision.product_causal",
+          "question": "Does the product cause, interrupt, enable or resolve the action rather than sit beside it?",
+          "failureCap": 45,
+          "repair": "Rewrite the scene so the product is the object the characters or camera action depends on."
+        },
+        {
+          "id": "world_collision.payoff",
+          "question": "Is there a setup, escalation and payoff that a viewer can retell?",
+          "failureCap": 55,
+          "repair": "Cut extra setup, move the turn earlier and end on the consequence of the product's action."
+        },
+        {
+          "id": "world_collision.ip_safe",
+          "question": "Does the film avoid exact copyrighted characters, scenes, logos or celebrity likenesses while preserving broad genre grammar?",
+          "failureCap": 20,
+          "repair": "Replace exact references with original characters and generic genre cues."
+        },
+        {
+          "id": "world_collision.product_identity",
+          "question": "Does the product remain recognisably the real product inside the stylised world?",
+          "failureCap": 30,
+          "repair": "Repeat exact product shape, colour, material and scale; simplify costume and environment detail."
+        },
+        {
+          "id": "world_collision.world_fidelity",
+          "question": "Does the shot read as inside the anchor world's grammar — location, light, palette, era — rather than a generic version of the genre?",
+          "failureCap": 50,
+          "repair": "Re-anchor: name the world's concrete props, light and texture from the anchor frame; if the world itself fights the product, re-pick a different frame."
+        }
+      ],
+      "repairs": [
+        {
+          "finding": "product is decorative",
+          "action": "make the product trigger, interrupt or complete the central action"
+        },
+        {
+          "finding": "world reads as generic",
+          "action": "add genre-specific procedure, props, framing and performance rhythm"
+        },
+        {
+          "finding": "joke is scattered",
+          "action": "remove side gags and build one incongruity to a single payoff"
+        },
+        {
+          "finding": "world reads as a generic imitation of the genre",
+          "action": "tie the shot to the anchor frame's concrete location grammar, light and era, or re-pick a frame that fits the product better"
+        },
+        {
+          "finding": "characters notice the product like advertisers",
+          "action": "rewrite reactions in the world's own voice: the characters want the object for the world's own reasons"
+        }
+      ],
+      "traceTags": [
+        "mode.world_collision",
+        "taste.controlled_incongruity"
+      ]
+    },
+    "assuranceMode": {
+      "id": "standard",
+      "label": "Standard",
+      "description": "Normal technical, objective and mode gates.",
+      "effectivePassScore": 50
+    },
+    "directives": {
+      "objectiveGates": [
+        "the brand is recognisable in the first two seconds through product or visual codes",
+        "the peak image could not easily belong to a competitor",
+        "the brand or product name appears again at the end",
+        "a viewer can connect the best moment back to the brand"
+      ],
+      "objectiveQuestions": [
+        "What image will be remembered tomorrow?",
+        "Would that image point back to this brand rather than the category?"
+      ],
+      "structuralRules": {
+        "brandCueBySeconds": 2,
+        "hookBySeconds": 2,
+        "changeEverySeconds": [
+          2,
+          5
+        ],
+        "payoffBeforePercent": 85,
+        "ctaRequired": false
+      },
+      "modeConstraints": [
+        "Use broad genre grammar (heist, expedition, sports broadcast, control room, nature documentary, courtroom, silent-film, cooking show), not exact copyrighted scenes, characters or celebrity likenesses.",
+        "The product must cause, interrupt, enable or resolve the central action; it cannot be a pasted prop.",
+        "The world must be recognisable within two seconds.",
+        "The joke or surprise must have one clear setup, escalation and payoff.",
+        "Product identity remains readable even inside the stylised world."
+      ],
+      "modeGates": [
+        {
+          "id": "world_collision.world_legible",
+          "question": "Can a stranger identify the narrative world or genre grammar within two seconds?",
+          "failureCap": 55,
+          "repair": "Strengthen world-specific props, wardrobe, framing, sound cues or procedural behaviour."
+        },
+        {
+          "id": "world_collision.product_causal",
+          "question": "Does the product cause, interrupt, enable or resolve the action rather than sit beside it?",
+          "failureCap": 45,
+          "repair": "Rewrite the scene so the product is the object the characters or camera action depends on."
+        },
+        {
+          "id": "world_collision.payoff",
+          "question": "Is there a setup, escalation and payoff that a viewer can retell?",
+          "failureCap": 55,
+          "repair": "Cut extra setup, move the turn earlier and end on the consequence of the product's action."
+        },
+        {
+          "id": "world_collision.ip_safe",
+          "question": "Does the film avoid exact copyrighted characters, scenes, logos or celebrity likenesses while preserving broad genre grammar?",
+          "failureCap": 20,
+          "repair": "Replace exact references with original characters and generic genre cues."
+        },
+        {
+          "id": "world_collision.product_identity",
+          "question": "Does the product remain recognisably the real product inside the stylised world?",
+          "failureCap": 30,
+          "repair": "Repeat exact product shape, colour, material and scale; simplify costume and environment detail."
+        },
+        {
+          "id": "world_collision.world_fidelity",
+          "question": "Does the shot read as inside the anchor world's grammar — location, light, palette, era — rather than a generic version of the genre?",
+          "failureCap": 50,
+          "repair": "Re-anchor: name the world's concrete props, light and texture from the anchor frame; if the world itself fights the product, re-pick a different frame."
+        }
+      ],
+      "planningInstructions": {
+        "goalSpread": [
+          "one deadpan institutional world",
+          "one high-stakes cinematic world",
+          "one documentary or broadcast world",
+          "one tactile miniature or absurd-world wildcard"
+        ],
+        "sceneGrammar": [
+          "world established with product already implicated",
+          "escalation or comic obstruction",
+          "product causes the turn",
+          "payoff that connects back to the brand"
+        ],
+        "referenceRequirements": [
+          "product photography for identity",
+          "one reference for the chosen world's visual grammar",
+          "one reference for comic timing, documentary tone or cinematic pacing where available"
+        ],
+        "promptRules": [
+          "state the genre world through props, wardrobe, framing and behaviour rather than naming copyrighted IP",
+          "when a worldAnchor frame is attached, describe the shot as an original composition inside that world — same location grammar, lighting, palette and era — never a copy of the anchor frame",
+          "the product enters the action in scene 1 and remains visible or causally present",
+          "prefer one clear gag or dramatic incongruity over many unrelated jokes",
+          "keep faces, hand interaction and complex choreography simple enough to survive generation"
+        ],
+        "worldAnchorRules": [
+          "choose one world frame per goal from world-offer.json whose setting, era or mood gives the product a genuine reason to exist there; a forced fit loses to a quieter natural fit",
+          "play the world completely straight: its characters behave as they always do, its stakes stay real, its tone is never winking; the comedy or drama comes only from the product colliding with that grammar",
+          "the product occupies the frame's productSlot or its nearest equivalent: the object the characters already care about, hold, guard, covet or use",
+          "characters react to the product in the world's own voice and logic, never with advertising language or explanations of benefits",
+          "one world per goal: do not blend frames from different worlds inside a single film"
+        ]
+      },
+      "repairStrategies": [
+        {
+          "finding": "product is decorative",
+          "action": "make the product trigger, interrupt or complete the central action"
+        },
+        {
+          "finding": "world reads as generic",
+          "action": "add genre-specific procedure, props, framing and performance rhythm"
+        },
+        {
+          "finding": "joke is scattered",
+          "action": "remove side gags and build one incongruity to a single payoff"
+        },
+        {
+          "finding": "world reads as a generic imitation of the genre",
+          "action": "tie the shot to the anchor frame's concrete location grammar, light and era, or re-pick a frame that fits the product better"
+        },
+        {
+          "finding": "characters notice the product like advertisers",
+          "action": "rewrite reactions in the world's own voice: the characters want the object for the world's own reasons"
+        }
+      ]
+    }
+  },
+  "audienceObjective": "remember_brand",
+  "creativeMode": "world_collision",
+  "assuranceMode": "standard",
+  "productImages": []
 }

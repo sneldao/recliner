@@ -1,0 +1,22 @@
+{
+  "scorer": "deterministic-offline",
+  "question": "Does this goal match the intended brief?",
+  "scores": [
+    {
+      "goalId": "goal-1",
+      "confidence": 0.89,
+      "reason": "deterministic-offline rubric: brief fit, mode gate, producibility, grounding"
+    },
+    {
+      "goalId": "goal-2",
+      "confidence": 0.9,
+      "reason": "deterministic-offline rubric: brief fit, mode gate, producibility, grounding"
+    },
+    {
+      "goalId": "goal-3",
+      "confidence": 0.91,
+      "reason": "deterministic-offline rubric: brief fit, mode gate, producibility, grounding"
+    }
+  ],
+  "selectedGoalId": "goal-3"
+}

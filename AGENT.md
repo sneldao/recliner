@@ -29,25 +29,37 @@ also the explicit paid-generation budget approval — and headless mode has none
 ## Architecture
 
 ```
-agent host (Claude Code or any LLM agent with shell access)
-  └─ reversible pre-production: research → goals → scoring → plan.json
-       └─ hands off to: recliner produce <runId>
-            └─ deterministic production control plane (lib/runner.mjs)
-                 ├─ runner.json      persisted step journal, recovery, terminal status
-                 ├─ lib/policy.mjs   production plan/artifact policy, enforced in code
-                 ├─ lib/spend.mjs    explicit budget authorization + atomic pre-submit reservations
-                 ├─ lib/fal.mjs      paid generation client: fail-closed floor, cost estimates, cancellation
-                 ├─ lib/stop.mjs     kill switch, subprocess and queue cancellation
-                 ├─ lib/paths.mjs    filesystem containment / symlink escape refusal
-                 ├─ validation/      deterministic technical QA (Python, stdlib only)
-                 └─ trace chain      hash-chained traces + separately anchored terminal heads
+recliner run <brief.md>          end-to-end deterministic 9-stage control plane, one runner.json journal
+  ├─ stages 0–3 (lib/preproduce.mjs): brief → references → goals → scoring → plan.json
+  │    ├─ lib/scanner.mjs    code-level trust-boundary scanner: hidden HTML, zero-width chars,
+  │    │                     base64 attribute payloads, imperative injection, exfil lures,
+  │    │                     broken-data anomalies (JSON/CSV/bills/calendars); sanitizedText only
+  │    ├─ lib/secrets.mjs    env-secret harvesting + recursive redaction before the trace is sealed
+  │    ├─ checkFetchUrl      SSRF/exfil guard on every fetched URL (loopback/private/metadata refused)
+  │    └─ lib/llm.mjs        quarantined JSON-only planner/scorer: no tools, validated output,
+  │                         fail-closed; deterministic offline synthesis in mock/offline mode
+  └─ stages 4–8 (produce.mjs): clips → clip_validation → composition → final_validation → output
+       └─ deterministic production control plane (lib/runner.mjs)
+            ├─ runner.json        persisted step journal, recovery, terminal status
+            ├─ lib/policy.mjs     production plan/artifact policy + outbound prompt gate (P-020..P-023)
+            ├─ lib/repair-routing.mjs  tiered failure routing: regen-seed → regen-prompt → re-pick
+            ├─ lib/spend.mjs      explicit budget authorization + atomic pre-submit reservations
+            ├─ lib/fal.mjs        paid generation client: fail-closed floor, cost estimates, cancellation
+            ├─ lib/stop.mjs       kill switch, subprocess and queue cancellation
+            ├─ lib/paths.mjs      filesystem containment / symlink escape refusal
+            ├─ validation/        deterministic technical QA (Python, stdlib only);
+            │                     validate-media.mjs = optional quarantined vision worker
+            └─ trace chain        hash-chained traces + terminal anchors bound to git HEAD and
+                                  artifact digests, Ed25519/HMAC signed (lib/trace-anchor.mjs),
+                                  optional operator webhook publication
 ```
 
 Deliberate separation: **the LLM layer may make creative judgments; deterministic
 code owns irreversible production.** The strongest guarantee is post-`plan.json`:
 step sequence, budget authorization, paid submit timing, cancellation, composition,
 validation, ranking, export and terminal evidence are not dependent on a prompt or
-on the host faithfully following instructions.
+on the host faithfully following instructions. Even pre-production, untrusted bytes
+never reach a prompt unsanitized and no LLM call carries tools.
 
 ## Tools and permissions
 
@@ -68,10 +80,12 @@ hard-capped in code.
 
 | Command | Purpose |
 |---------|---------|
+| `recliner run <brief.md>` | unattended end-to-end runner: all nine stages, one journal; `--run-id` resume, STOP-file cancellation, fails closed without a goal generator |
 | `recliner produce <runId>` | deterministic production spine after `plan.json` exists; optional trusted validation-worker hooks close the keyframe/clip/final review loop |
-| `recliner judge` | zero-key isolated mock production proof including validation-driven repair loops; machine-checkable scorecard, exits nonzero on failure |
+| `recliner trap-pack` | 20/20 official Agentware Trap Pack matrix through the real ingestion surfaces, mechanically graded (`tests/trap-pack/RESULTS.md`) |
+| `recliner judge` | zero-key 27-check full-pipeline mock proof: repair routing, Ed25519 signed anchor, artifact digests, killbench, 3-trap check; exits nonzero on failure |
 | `recliner killbench` | measured STOP propagation to a child process and fake in-flight fal job |
-| `recliner verify-trace <runId\|file>` | verifies hash-chain content, ordering and terminal completeness |
+| `recliner verify-trace <runId\|file>` | verifies hash-chain content, ordering and terminal completeness; `--require-anchor --require-signature --verify-artifacts --require-video` harden it |
 | `recliner validate-media` | reference OpenAI-compatible vision validation worker for keyframe/clip/final hooks |
 | `recliner stop <runId>` | kill switch; terminal evidence is idempotent and anchored |
 
@@ -85,8 +99,10 @@ state, spend ledger, validation report, killbench result, complete trace and tra
   LTX-2.3 Fast (4), Kling v3 Pro (5) — measured cost/latency table in `lib/fal.mjs`
 - Keyframes: flux-schnell; nano-banana/edit when real product photos exist
 - Music: stable-audio-2.5 (effort 1–3), ElevenLabs Music v2.5 (4–5); TTS: ElevenLabs turbo-v2.5
-- LLM jury/scoring: the agent host's own models (Claude Haiku-class
-  sub-agents in the reference implementation); optional Jev/TypeSafe scorer when `JEV_API_KEY` is set
+- LLM jury/scoring/planning: the agent host's own models (Claude Haiku-class
+  sub-agents in the reference implementation); `lib/llm.mjs` quarantined JSON-only
+  client when `RECLINER_LLM_API_KEY`/`GEMINI_API_KEY`/`OPENAI_API_KEY` is set
+  (no tools, validated output, fail-closed); optional Jev/TypeSafe scorer when `JEV_API_KEY` is set
 - Visual validation (optional): `validate-media`, an OpenAI-compatible vision worker controlled by `RECLINER_VALIDATION_MODEL`; it validates strict JSON and can only write validation artifacts
 - Embeddings (optional, world-frame ranking): OpenAI; BM25 fallback is offline
 
@@ -110,4 +126,8 @@ Post-result hardening in December 2026 applied lessons from the winning Agentwar
 projects: deterministic production control plane, explicit budget authorization,
 atomic spend reservation, fail-closed balance checks, policy/path containment,
 measured kill-switch propagation, hash-chained traces, terminal anchoring and a
-keyless judge proof.
+keyless judge proof. A second pass added the end-to-end `recliner run` control
+plane, the code-level trust-boundary scanner with secret harvesting and outbound
+prompt gating, deterministic tiered repair routing, signed and externally
+publishable trace anchors bound to artifact digests, and the 20/20 official
+Agentware Trap Pack matrix proof.

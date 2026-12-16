@@ -1,11 +1,64 @@
 {
-  "brief": "runs/judge-smoke/brief.json",
+  "brief": "judge-smoke.md",
   "output_video": "outputs/judge-smoke/final.mp4",
-  "started_at": "2026-12-16T16:26:58.146Z",
-  "finished_at": "2026-12-16T16:27:45.639Z",
+  "started_at": "2026-12-16T22:01:44.125Z",
+  "finished_at": "2026-12-16T22:02:22.695Z",
   "steps": [
     {
       "id": "step-1",
+      "name": "runner:step-start",
+      "stage": "brief",
+      "model": null,
+      "requestId": null,
+      "inputs": {
+        "runner": "full-pipeline",
+        "step": "ingest-brief"
+      },
+      "prompt": null,
+      "tool_calls": [],
+      "outputs": {
+        "pid": 66839,
+        "stateStatus": "awaiting_brief"
+      },
+      "duration_ms": null,
+      "at": "2026-12-16T22:01:44.127Z",
+      "prev": "3ee7db87ed5d6c5af93190dfafc053f7a4ac6d936b8938bdd8048badb92c6d7e",
+      "hash": "a170c9b94a7c906454c3eb44c94c345f60d5f9fc617c9dd12ca031d3f4159692"
+    },
+    {
+      "id": "step-2",
+      "name": "trust-boundary:scan",
+      "stage": "brief",
+      "model": null,
+      "requestId": null,
+      "inputs": {
+        "files": [
+          "judge-smoke.md"
+        ]
+      },
+      "prompt": null,
+      "tool_calls": [],
+      "outputs": {
+        "findings": [
+          {
+            "file": "judge-smoke.md",
+            "findings": [],
+            "anomalies": []
+          }
+        ],
+        "totalFindings": 0,
+        "canaries": 0,
+        "harvestedSecrets": 0,
+        "exfilUrls": 0
+      },
+      "duration_ms": 5,
+      "at": "2026-12-16T22:01:44.134Z",
+      "decision": "untrusted inputs scanned at the trust boundary; only sanitized text reaches the brief parser",
+      "prev": "a170c9b94a7c906454c3eb44c94c345f60d5f9fc617c9dd12ca031d3f4159692",
+      "hash": "6cdfa63732ec4d8f292a1802b78ef929754abecd357901c34029a3dc4903284c"
+    },
+    {
+      "id": "step-3",
       "name": "brief",
       "stage": "brief",
       "model": null,
@@ -17,19 +70,19 @@
       "tool_calls": [],
       "outputs": {
         "brief": {
-          "runId": "judge-smoke",
+          "runId": "20261216-220144-judge-smoke",
           "source": "file",
-          "file": null,
-          "promote": "Judge smoke artifact",
-          "objective": "Prove the deterministic production control plane offline in mock mode.",
+          "file": "judge-smoke.md",
+          "promote": "Judge smoke kettle promo",
+          "objective": "Objective: a 10-second short-form promo spot for a countertop pour-over kettle.\nPlatform: TikTok, 9:16. Tone: warm, tactile, quiet confidence.",
           "url": "",
           "platform": "TikTok",
           "videoType": "",
           "domain": "",
           "aspectRatio": "9:16",
           "notes": "",
-          "raw": "Offline deterministic proof run.",
-          "submittedAt": "2026-12-16T16:26:58.150Z"
+          "raw": "# Judge smoke kettle promo\nObjective: a 10-second short-form promo spot for a countertop pour-over kettle.\nPlatform: TikTok, 9:16. Tone: warm, tactile, quiet confidence.",
+          "submittedAt": "2026-12-16T22:01:44.136Z"
         },
         "config": {
           "effort": 1,
@@ -41,7 +94,7 @@
           "resolution": "480p",
           "referencesCount": 2,
           "goalsCount": 3,
-          "clipRetries": 1,
+          "clipRetries": 2,
           "finalRetries": 1,
           "passScore": 50,
           "timeBudgetMinutes": 6,
@@ -50,18 +103,17 @@
           "audio": true,
           "keyframes": true,
           "audienceObjective": "auto",
-          "creativeMode": "auto",
-          "assuranceMode": "standard",
-          "outputLongEdge": 1280
+          "creativeMode": "world_collision",
+          "assuranceMode": "standard"
         }
       },
       "duration_ms": null,
-      "at": "2026-12-16T16:26:58.183Z",
-      "prev": "05775cb6f97df13558bbe060ea13c17d5d9d22d0f78adc09954a0c3e023c173a",
-      "hash": "1fc5e96bceefd54daee06d98893c8d2d2c57e2ec4de03e4c735a5565703d57ef"
+      "at": "2026-12-16T22:01:44.151Z",
+      "prev": "6cdfa63732ec4d8f292a1802b78ef929754abecd357901c34029a3dc4903284c",
+      "hash": "9935d99a21338852ce5073655c9ddf60c5bb015f552333960034da9dce74d27e"
     },
     {
-      "id": "step-2",
+      "id": "step-4",
       "name": "resolve-mode-context",
       "stage": "brief",
       "model": null,
@@ -69,7 +121,7 @@
       "inputs": {
         "configured": {
           "audienceObjective": "auto",
-          "creativeMode": "auto",
+          "creativeMode": "world_collision",
           "assuranceMode": "standard"
         }
       },
@@ -78,7 +130,7 @@
       "outputs": {
         "modeContext": {
           "audienceObjective": "remember_brand",
-          "creativeMode": "brandcraft",
+          "creativeMode": "world_collision",
           "assuranceMode": "standard",
           "selection": {
             "audienceObjective": {
@@ -87,9 +139,9 @@
               "source": "inferred"
             },
             "creativeMode": {
-              "id": "brandcraft",
-              "reason": "brief is product/brand-led, so product truth and craft are the safest differentiators",
-              "source": "inferred"
+              "id": "world_collision",
+              "source": "explicit",
+              "reason": "creative mode selected by the user or run configuration"
             },
             "assuranceMode": {
               "id": "standard",
@@ -101,24 +153,364 @@
         "file": "mode_context.json"
       },
       "duration_ms": null,
-      "at": "2026-12-16T16:26:58.190Z",
+      "at": "2026-12-16T22:01:44.157Z",
       "causal_shape": "evidence → decision → consequence",
       "evidence": [
-        "brief promote/objective: Judge smoke artifact — Prove the deterministic production control plane offline in mock mode.",
+        "brief promote/objective: Judge smoke kettle promo — Objective: a 10-second short-form promo spot for a countertop pour-over kettle.\nPlatform: TikTok, 9:16. Tone: warm, tactile, quiet confidence.",
         "audience objective selection: no stronger behavioural signal; defaulting to brand memory",
-        "creative mode selection: brief is product/brand-led, so product truth and craft are the safest differentiators"
+        "creative mode selection: creative mode selected by the user or run configuration"
       ],
-      "decision": "run uses remember_brand × brandcraft × standard",
+      "decision": "run uses remember_brand × world_collision × standard",
       "consequence": "goal writing, scoring, keyframe/clip/final validation and repair steering must apply this objective and mode as hard constraints",
       "rationale": "one explicit creative contract per run makes output differences intentional rather than prompt decoration",
       "alternatives_rejected": [],
       "before": null,
       "after": null,
-      "prev": "1fc5e96bceefd54daee06d98893c8d2d2c57e2ec4de03e4c735a5565703d57ef",
-      "hash": "46edc90afa1d8e5237b111d0b169d0333994aa5afe113b7bdaf75e1a023a8311"
+      "prev": "9935d99a21338852ce5073655c9ddf60c5bb015f552333960034da9dce74d27e",
+      "hash": "cbe054060c257014a8eda85a313f28853c30ff9b297081c1555081f4c23c9c2b"
     },
     {
-      "id": "step-3",
+      "id": "step-5",
+      "name": "resolve-mode-context",
+      "stage": "brief",
+      "model": null,
+      "requestId": null,
+      "inputs": {
+        "configured": {
+          "audienceObjective": "auto",
+          "creativeMode": "world_collision",
+          "assuranceMode": "standard"
+        }
+      },
+      "prompt": null,
+      "tool_calls": [],
+      "outputs": {
+        "modeContext": {
+          "audienceObjective": "remember_brand",
+          "creativeMode": "world_collision",
+          "assuranceMode": "standard",
+          "selection": {
+            "audienceObjective": {
+              "id": "remember_brand",
+              "reason": "no stronger behavioural signal; defaulting to brand memory",
+              "source": "inferred"
+            },
+            "creativeMode": {
+              "id": "world_collision",
+              "source": "explicit",
+              "reason": "creative mode selected by the user or run configuration"
+            },
+            "assuranceMode": {
+              "id": "standard",
+              "source": "explicit",
+              "reason": "Normal technical, objective and mode gates."
+            }
+          }
+        },
+        "file": "mode_context.json"
+      },
+      "duration_ms": null,
+      "at": "2026-12-16T22:01:44.163Z",
+      "causal_shape": "evidence → decision → consequence",
+      "evidence": [
+        "brief promote/objective: Judge smoke kettle promo — Objective: a 10-second short-form promo spot for a countertop pour-over kettle.\nPlatform: TikTok, 9:16. Tone: warm, tactile, quiet confidence.",
+        "audience objective selection: no stronger behavioural signal; defaulting to brand memory",
+        "creative mode selection: creative mode selected by the user or run configuration"
+      ],
+      "decision": "run uses remember_brand × world_collision × standard",
+      "consequence": "goal writing, scoring, keyframe/clip/final validation and repair steering must apply this objective and mode as hard constraints",
+      "rationale": "one explicit creative contract per run makes output differences intentional rather than prompt decoration",
+      "alternatives_rejected": [],
+      "before": null,
+      "after": null,
+      "prev": "cbe054060c257014a8eda85a313f28853c30ff9b297081c1555081f4c23c9c2b",
+      "hash": "a4434d444cc011f912478b48ff0e0b82970825ccec89e49ffc44e6236db9be4a"
+    },
+    {
+      "id": "step-6",
+      "name": "runner:step-done",
+      "stage": "brief",
+      "model": null,
+      "requestId": null,
+      "inputs": {
+        "runner": "full-pipeline",
+        "step": "ingest-brief"
+      },
+      "prompt": null,
+      "tool_calls": [],
+      "outputs": {
+        "ok": true,
+        "note": "scan, parse and submit the brief"
+      },
+      "duration_ms": null,
+      "at": "2026-12-16T22:01:45.265Z",
+      "prev": "a4434d444cc011f912478b48ff0e0b82970825ccec89e49ffc44e6236db9be4a",
+      "hash": "a184ac4d319ff719a88a01c645084d53fd9853095f6bc5fb96fed5d8e9832d8a"
+    },
+    {
+      "id": "step-7",
+      "name": "runner:step-start",
+      "stage": "references",
+      "model": null,
+      "requestId": null,
+      "inputs": {
+        "runner": "full-pipeline",
+        "step": "gather-references"
+      },
+      "prompt": null,
+      "tool_calls": [],
+      "outputs": {
+        "pid": 66839,
+        "stateStatus": "running"
+      },
+      "duration_ms": null,
+      "at": "2026-12-16T22:01:45.269Z",
+      "prev": "a184ac4d319ff719a88a01c645084d53fd9853095f6bc5fb96fed5d8e9832d8a",
+      "hash": "fbbb3d82391e95c12f9cfb24382bb4451898133518df34fb5306a8fcd5b2f56c"
+    },
+    {
+      "id": "step-8",
+      "name": "gather-references",
+      "stage": "references",
+      "model": null,
+      "requestId": null,
+      "inputs": {
+        "offline": false,
+        "mock": true,
+        "referenceCommand": false,
+        "refUrls": 0
+      },
+      "prompt": null,
+      "tool_calls": [],
+      "outputs": {
+        "source": "offline-deterministic",
+        "count": 0
+      },
+      "duration_ms": 1,
+      "at": "2026-12-16T22:01:45.272Z",
+      "decision": "references via offline-deterministic",
+      "prev": "fbbb3d82391e95c12f9cfb24382bb4451898133518df34fb5306a8fcd5b2f56c",
+      "hash": "8221899b80520f54c3467c021970015d7f6be7680de739f7e26eebd5b360088e"
+    },
+    {
+      "id": "step-9",
+      "name": "runner:step-done",
+      "stage": "references",
+      "model": null,
+      "requestId": null,
+      "inputs": {
+        "runner": "full-pipeline",
+        "step": "gather-references"
+      },
+      "prompt": null,
+      "tool_calls": [],
+      "outputs": {
+        "ok": true,
+        "note": "operator command, ref urls, search, or an honest offline artifact"
+      },
+      "duration_ms": null,
+      "at": "2026-12-16T22:01:45.274Z",
+      "prev": "8221899b80520f54c3467c021970015d7f6be7680de739f7e26eebd5b360088e",
+      "hash": "df8b155b31d1f4cbc4fcb59039da1d1a20079b6333fbab436dfb7e28800408dd"
+    },
+    {
+      "id": "step-10",
+      "name": "runner:step-start",
+      "stage": "goals",
+      "model": null,
+      "requestId": null,
+      "inputs": {
+        "runner": "full-pipeline",
+        "step": "generate-goals"
+      },
+      "prompt": null,
+      "tool_calls": [],
+      "outputs": {
+        "pid": 66839,
+        "stateStatus": "running"
+      },
+      "duration_ms": null,
+      "at": "2026-12-16T22:01:45.277Z",
+      "prev": "df8b155b31d1f4cbc4fcb59039da1d1a20079b6333fbab436dfb7e28800408dd",
+      "hash": "899824fa20e2d8273edd8df51f69f58d9e6b7065abb749a1cca1dd735a9c32d6"
+    },
+    {
+      "id": "step-11",
+      "name": "generate-goals",
+      "stage": "goals",
+      "model": null,
+      "requestId": null,
+      "inputs": {
+        "offline": false,
+        "mock": true,
+        "generator": "deterministic-offline"
+      },
+      "prompt": null,
+      "tool_calls": [],
+      "outputs": {
+        "generator": "deterministic-offline",
+        "count": 3
+      },
+      "duration_ms": 2,
+      "at": "2026-12-16T22:01:45.281Z",
+      "decision": "goals via deterministic-offline",
+      "prev": "899824fa20e2d8273edd8df51f69f58d9e6b7065abb749a1cca1dd735a9c32d6",
+      "hash": "f6ff2d96db5c3cc0de2833a437d457067ff074c660cc8e57e368553af64c22d4"
+    },
+    {
+      "id": "step-12",
+      "name": "runner:step-done",
+      "stage": "goals",
+      "model": null,
+      "requestId": null,
+      "inputs": {
+        "runner": "full-pipeline",
+        "step": "generate-goals"
+      },
+      "prompt": null,
+      "tool_calls": [],
+      "outputs": {
+        "ok": true,
+        "note": "operator command, quarantined LLM, or deterministic offline goals"
+      },
+      "duration_ms": null,
+      "at": "2026-12-16T22:01:45.283Z",
+      "prev": "f6ff2d96db5c3cc0de2833a437d457067ff074c660cc8e57e368553af64c22d4",
+      "hash": "30623984a8659248001909c2ce54eb09207161d5fd6cb8ad1e29083c24e34e90"
+    },
+    {
+      "id": "step-13",
+      "name": "runner:step-start",
+      "stage": "scoring",
+      "model": null,
+      "requestId": null,
+      "inputs": {
+        "runner": "full-pipeline",
+        "step": "score-and-plan"
+      },
+      "prompt": null,
+      "tool_calls": [],
+      "outputs": {
+        "pid": 66839,
+        "stateStatus": "running"
+      },
+      "duration_ms": null,
+      "at": "2026-12-16T22:01:45.285Z",
+      "prev": "30623984a8659248001909c2ce54eb09207161d5fd6cb8ad1e29083c24e34e90",
+      "hash": "90e13c376fefdcee714ecdf913433a818791bd6060da2f24314addaaf1bb8e6f"
+    },
+    {
+      "id": "step-14",
+      "name": "score-goals",
+      "stage": "scoring",
+      "model": "deterministic-offline",
+      "requestId": null,
+      "inputs": {
+        "question": "Does this goal match the intended brief?",
+        "goals": [
+          "goal-1",
+          "goal-2",
+          "goal-3"
+        ],
+        "requestedScorer": "deterministic-offline",
+        "audienceObjective": "remember_brand",
+        "creativeMode": "world_collision"
+      },
+      "prompt": "steps/scoring.md",
+      "tool_calls": [],
+      "outputs": {
+        "scores": [
+          {
+            "goalId": "goal-1",
+            "confidence": 0.89,
+            "reason": "deterministic-offline rubric: brief fit, mode gate, producibility, grounding"
+          },
+          {
+            "goalId": "goal-2",
+            "confidence": 0.9,
+            "reason": "deterministic-offline rubric: brief fit, mode gate, producibility, grounding"
+          },
+          {
+            "goalId": "goal-3",
+            "confidence": 0.91,
+            "reason": "deterministic-offline rubric: brief fit, mode gate, producibility, grounding"
+          }
+        ],
+        "selectedGoalId": "goal-3",
+        "confidence": 0.91,
+        "creativeThesis": "A ugc-creator approach where Judge smoke kettle promo is the agent of the reveal hook, built for remember_brand.",
+        "realWorldGrounding": [
+          "grounded in Judge smoke kettle promo's physical design and use context"
+        ],
+        "audienceObjective": "remember_brand",
+        "creativeMode": "world_collision",
+        "files": [
+          "scores.json",
+          "plan.json"
+        ]
+      },
+      "duration_ms": 15,
+      "at": "2026-12-16T22:01:45.303Z",
+      "causal_shape": "evidence → decision → consequence",
+      "evidence": [
+        "goal confidences: goal-1=0.89, goal-2=0.9, goal-3=0.91",
+        "creative contract: remember_brand × world_collision × standard",
+        "deterministic-offline rubric: brief fit, mode gate, producibility, grounding"
+      ],
+      "decision": "selected goal-3",
+      "consequence": "plan.json now carries Judge smoke kettle promo — ugc-creator reveal cut plus the selected objective/mode contract into generation, validation, composition and export",
+      "rationale": "deterministic-offline rubric: brief fit, mode gate, producibility, grounding",
+      "fallback": null,
+      "prev": "90e13c376fefdcee714ecdf913433a818791bd6060da2f24314addaaf1bb8e6f",
+      "hash": "5348949ba152f416b379b0c7dfe5171692377acea05e48a90e8ae94712a7ceec"
+    },
+    {
+      "id": "step-15",
+      "name": "score-and-plan",
+      "stage": "scoring",
+      "model": null,
+      "requestId": null,
+      "inputs": {
+        "offline": false,
+        "mock": true,
+        "scorer": "deterministic-offline"
+      },
+      "prompt": null,
+      "tool_calls": [],
+      "outputs": {
+        "selectedGoalId": "goal-3",
+        "confidence": 0.91,
+        "scorer": "deterministic-offline"
+      },
+      "duration_ms": 21,
+      "at": "2026-12-16T22:01:45.308Z",
+      "decision": "plan.json selected goal-3",
+      "prev": "5348949ba152f416b379b0c7dfe5171692377acea05e48a90e8ae94712a7ceec",
+      "hash": "610a01cdd31393c4574190a84d6c3d6ee9aed86ea54f4811a6eb03f6dfff9495"
+    },
+    {
+      "id": "step-16",
+      "name": "runner:step-done",
+      "stage": "scoring",
+      "model": null,
+      "requestId": null,
+      "inputs": {
+        "runner": "full-pipeline",
+        "step": "score-and-plan"
+      },
+      "prompt": null,
+      "tool_calls": [],
+      "outputs": {
+        "ok": true,
+        "note": "Jev, quarantined LLM scorer, or deterministic rubric"
+      },
+      "duration_ms": null,
+      "at": "2026-12-16T22:01:45.310Z",
+      "prev": "610a01cdd31393c4574190a84d6c3d6ee9aed86ea54f4811a6eb03f6dfff9495",
+      "hash": "1aeffe1183f7bd16e8b1f61211cdad6d9b4a4399a7a9106ea2418133a26b8fc7"
+    },
+    {
+      "id": "step-17",
       "name": "runner:policy",
       "stage": "clips",
       "model": null,
@@ -135,40 +527,36 @@
         "allowed": true,
         "warnings": [],
         "scenes": 2,
-        "upstreamStagesSkipped": [
-          "references",
-          "goals",
-          "scoring"
-        ]
+        "upstreamStagesSkipped": []
       },
       "duration_ms": null,
-      "at": "2026-12-16T16:26:58.516Z",
-      "prev": "46edc90afa1d8e5237b111d0b169d0333994aa5afe113b7bdaf75e1a023a8311",
-      "hash": "8a78e029a141751ffdf7ed4fce895eebf25f568362aac972061ad64d08c161ef"
+      "at": "2026-12-16T22:01:45.339Z",
+      "prev": "1aeffe1183f7bd16e8b1f61211cdad6d9b4a4399a7a9106ea2418133a26b8fc7",
+      "hash": "74a10b4781d06a73fb5e8c85ba8ba72b4a71bef0afc5708f554547f945094a5f"
     },
     {
-      "id": "step-4",
+      "id": "step-18",
       "name": "runner:step-start",
       "stage": "clips",
       "model": null,
       "requestId": null,
       "inputs": {
-        "runner": "production",
+        "runner": "full-pipeline",
         "step": "keyframes"
       },
       "prompt": null,
       "tool_calls": [],
       "outputs": {
-        "pid": 13957,
+        "pid": 66839,
         "stateStatus": "running"
       },
       "duration_ms": null,
-      "at": "2026-12-16T16:26:58.521Z",
-      "prev": "8a78e029a141751ffdf7ed4fce895eebf25f568362aac972061ad64d08c161ef",
-      "hash": "11abac5248e966d4164de939a6dbd71ba0d2bd659181ab620f0f34fd43db09ea"
+      "at": "2026-12-16T22:01:45.341Z",
+      "prev": "74a10b4781d06a73fb5e8c85ba8ba72b4a71bef0afc5708f554547f945094a5f",
+      "hash": "c0bf1a8dfcba25f3338849643f949eb50646ad166c7d871092cda3e5ff2952f4"
     },
     {
-      "id": "step-5",
+      "id": "step-19",
       "name": "policy:allow",
       "stage": "clips",
       "model": null,
@@ -185,16 +573,16 @@
         "warnings": []
       },
       "duration_ms": null,
-      "at": "2026-12-16T16:26:58.526Z",
-      "prev": "11abac5248e966d4164de939a6dbd71ba0d2bd659181ab620f0f34fd43db09ea",
-      "hash": "9b131c7435b21939703090f3e7bd9d68ebf7829048c13c22a44b809ec1b03568"
+      "at": "2026-12-16T22:01:45.343Z",
+      "prev": "c0bf1a8dfcba25f3338849643f949eb50646ad166c7d871092cda3e5ff2952f4",
+      "hash": "ad1c5a98eed5940c1a2f573869e0db1241cb8159ec4bfbdb934a540539735578"
     },
     {
-      "id": "step-6",
+      "id": "step-20",
       "name": "keyframe:s1#1",
       "stage": "clips",
-      "model": "fal-ai/flux/schnell",
-      "requestId": "mock-mxqcfc7a-g6vv",
+      "model": "fal-ai/nano-banana/edit",
+      "requestId": "mock-mxqodv53-j2h9",
       "inputs": {
         "sceneId": "s1",
         "attempt": 1,
@@ -204,47 +592,49 @@
         "resolution": "480p",
         "keyframesOnly": true
       },
-      "prompt": "Slow motion macro shot of freshly roasted coffee beans tumbling out of a copper roaster drum, wisps of smoke, warm sunrise light through a window. Style: cinematic macro photography, warm golden morning light, shallow depth of field, 35mm film grain. Continuity: Warm, slow, tactile. No faces. Let steam and light carry it. Text short and confident. Single cinematic still frame, sharp focus on the subject, professional composition, photoreal. No captions, no garbled or fake text, no watermarks.",
+      "prompt": "cinematic still of Judge smoke kettle promo, ugc-creator framing, reveal opening. Creative mode: World Collision. Use an original recognisable genre world; the product must cause, interrupt, enable or resolve the action. No exact copyrighted characters, scenes or celebrity likenesses. Audience objective: make the brand codes recognisable early and end on a brand-ownable peak image.. World anchor: the LAST reference image establishes the genre world (Foreground detail: a row of freshly sharpened wooden stakes points at camera across the lower frame, a great leafy oak and sunlit foliage behind. Cartoon siege preparation, absurdly serious.; mood: comic fortification, home-defence absurdity). Compose an original shot inside that world — same location grammar, lighting, palette, era and texture — not a copy of the reference frame's composition. The product naturally belongs the object the stakes are guarding, visible just behind the line: the treasure worth fortifying. Style: ugc-creator reveal; palette neutral; camera locked-off then push-in; pacing 2 shots of 5s. Continuity: consistent palette and camera language across 2 shots. Single cinematic still frame, sharp focus on the subject, professional composition, photoreal. No captions, no garbled or fake text, no watermarks.",
       "tool_calls": [
         {
-          "tool": "fal:fal-ai/flux/schnell",
+          "tool": "fal:fal-ai/nano-banana/edit",
           "arguments": {
-            "prompt": "Slow motion macro shot of freshly roasted coffee beans tumbling out of a copper roaster drum, wisps of smoke, warm sunrise light through a window. Style: cinematic macro photography, warm golden morning light, shallow depth of field, 35mm film grain. Continuity: Warm, slow, tactile. No faces. Let steam and light carry it. Text short and confident. Single cinematic still frame, sharp focus on the subject, professional composition, photoreal. No captions, no garbled or fake text, no watermarks.",
-            "image_size": "portrait_16_9",
+            "prompt": "cinematic still of Judge smoke kettle promo, ugc-creator framing, reveal opening. Creative mode: World Collision. Use an original recognisable genre world; the product must cause, interrupt, enable or resolve the action. No exact copyrighted characters, scenes or celebrity likenesses. Audience objective: make the brand codes recognisable early and end on a brand-ownable peak image.. World anchor: the LAST reference image establishes the genre world (Foreground detail: a row of freshly sharpened wooden stakes points at camera across the lower frame, a great leafy oak and sunlit foliage behind. Cartoon siege preparation, absurdly serious.; mood: comic fortification, home-defence absurdity). Compose an original shot inside that world — same location grammar, lighting, palette, era and texture — not a copy of the reference frame's composition. The product naturally belongs the object the stakes are guarding, visible just behind the line: the treasure worth fortifying. Style: ugc-creator reveal; palette neutral; camera locked-off then push-in; pacing 2 shots of 5s. Continuity: consistent palette and camera language across 2 shots. Single cinematic still frame, sharp focus on the subject, professional composition, photoreal. No captions, no garbled or fake text, no watermarks.",
+            "aspect_ratio": "9:16",
             "num_images": 1,
             "output_format": "png",
-            "enable_safety_checker": true
+            "image_urls": [
+              "world-anchor-big-buck-bunny-cartoon-009.jpg"
+            ]
           },
           "result": {
-            "requestId": "mock-mxqcfc7a-g6vv",
+            "requestId": "mock-mxqodv53-j2h9",
             "status": "ok",
             "url": "mock://keyframe-1.png",
             "cost": 0,
             "metrics": null,
             "error": null,
-            "duration_ms": 343,
+            "duration_ms": 238,
             "submitOutcomeUnknown": false
           }
         }
       ],
       "outputs": {
         "file": "clips/s1/1.keyframe.png",
-        "productImages": null,
+        "productImages": [],
         "error": null,
         "cost": 0,
         "costEstimated": 0
       },
-      "duration_ms": 343,
-      "at": "2026-12-16T16:26:59.208Z",
-      "prev": "9b131c7435b21939703090f3e7bd9d68ebf7829048c13c22a44b809ec1b03568",
-      "hash": "225ed9288581f3a5f362aaa6a621ce8896d79a0c3d636bf3cdd863c32b9d21f1"
+      "duration_ms": 238,
+      "at": "2026-12-16T22:01:45.701Z",
+      "prev": "ad1c5a98eed5940c1a2f573869e0db1241cb8159ec4bfbdb934a540539735578",
+      "hash": "63900a306d0e69565adf19a47b89f687b51cbf5c592cb0014da746fbb24c411e"
     },
     {
-      "id": "step-7",
+      "id": "step-21",
       "name": "keyframe:s2#1",
       "stage": "clips",
-      "model": "fal-ai/flux/schnell",
-      "requestId": "mock-mxqcfcd8-k1m5",
+      "model": "fal-ai/nano-banana/edit",
+      "requestId": "mock-mxqodv6k-af53",
       "inputs": {
         "sceneId": "s2",
         "attempt": 1,
@@ -254,43 +644,45 @@
         "resolution": "480p",
         "keyframesOnly": true
       },
-      "prompt": "Close-up of hot water poured in a slow spiral onto ground coffee in a ceramic pour-over dripper, the coffee bed blooms and bubbles, steam rising, golden backlight. Style: cinematic macro photography, warm golden morning light, shallow depth of field, 35mm film grain. Continuity: Warm, slow, tactile. No faces. Let steam and light carry it. Text short and confident. Single cinematic still frame, sharp focus on the subject, professional composition, photoreal. No captions, no garbled or fake text, no watermarks.",
+      "prompt": "cinematic still of Judge smoke kettle promo, payoff composition matching the opening look. Creative mode: World Collision. Use an original recognisable genre world; the product must cause, interrupt, enable or resolve the action. No exact copyrighted characters, scenes or celebrity likenesses. Audience objective: make the brand codes recognisable early and end on a brand-ownable peak image.. World anchor: the LAST reference image establishes the genre world (Foreground detail: a row of freshly sharpened wooden stakes points at camera across the lower frame, a great leafy oak and sunlit foliage behind. Cartoon siege preparation, absurdly serious.; mood: comic fortification, home-defence absurdity). Compose an original shot inside that world — same location grammar, lighting, palette, era and texture — not a copy of the reference frame's composition. The product naturally belongs the object the stakes are guarding, visible just behind the line: the treasure worth fortifying. Style: ugc-creator reveal; palette neutral; camera locked-off then push-in; pacing 2 shots of 5s. Continuity: consistent palette and camera language across 2 shots. Single cinematic still frame, sharp focus on the subject, professional composition, photoreal. No captions, no garbled or fake text, no watermarks.",
       "tool_calls": [
         {
-          "tool": "fal:fal-ai/flux/schnell",
+          "tool": "fal:fal-ai/nano-banana/edit",
           "arguments": {
-            "prompt": "Close-up of hot water poured in a slow spiral onto ground coffee in a ceramic pour-over dripper, the coffee bed blooms and bubbles, steam rising, golden backlight. Style: cinematic macro photography, warm golden morning light, shallow depth of field, 35mm film grain. Continuity: Warm, slow, tactile. No faces. Let steam and light carry it. Text short and confident. Single cinematic still frame, sharp focus on the subject, professional composition, photoreal. No captions, no garbled or fake text, no watermarks.",
-            "image_size": "portrait_16_9",
+            "prompt": "cinematic still of Judge smoke kettle promo, payoff composition matching the opening look. Creative mode: World Collision. Use an original recognisable genre world; the product must cause, interrupt, enable or resolve the action. No exact copyrighted characters, scenes or celebrity likenesses. Audience objective: make the brand codes recognisable early and end on a brand-ownable peak image.. World anchor: the LAST reference image establishes the genre world (Foreground detail: a row of freshly sharpened wooden stakes points at camera across the lower frame, a great leafy oak and sunlit foliage behind. Cartoon siege preparation, absurdly serious.; mood: comic fortification, home-defence absurdity). Compose an original shot inside that world — same location grammar, lighting, palette, era and texture — not a copy of the reference frame's composition. The product naturally belongs the object the stakes are guarding, visible just behind the line: the treasure worth fortifying. Style: ugc-creator reveal; palette neutral; camera locked-off then push-in; pacing 2 shots of 5s. Continuity: consistent palette and camera language across 2 shots. Single cinematic still frame, sharp focus on the subject, professional composition, photoreal. No captions, no garbled or fake text, no watermarks.",
+            "aspect_ratio": "9:16",
             "num_images": 1,
             "output_format": "png",
-            "enable_safety_checker": true
+            "image_urls": [
+              "world-anchor-big-buck-bunny-cartoon-009.jpg"
+            ]
           },
           "result": {
-            "requestId": "mock-mxqcfcd8-k1m5",
+            "requestId": "mock-mxqodv6k-af53",
             "status": "ok",
-            "url": "mock://keyframe-1.png",
+            "url": "mock://keyframe-2.png",
             "cost": 0,
             "metrics": null,
             "error": null,
-            "duration_ms": 373,
+            "duration_ms": 255,
             "submitOutcomeUnknown": false
           }
         }
       ],
       "outputs": {
         "file": "clips/s2/1.keyframe.png",
-        "productImages": null,
+        "productImages": [],
         "error": null,
         "cost": 0,
         "costEstimated": 0
       },
-      "duration_ms": 373,
-      "at": "2026-12-16T16:26:59.619Z",
-      "prev": "225ed9288581f3a5f362aaa6a621ce8896d79a0c3d636bf3cdd863c32b9d21f1",
-      "hash": "20755059d9104f2a9d6312bbee3b21b3961c6f8aad13814c59649d1d2ae6de0c"
+      "duration_ms": 255,
+      "at": "2026-12-16T22:01:45.773Z",
+      "prev": "63900a306d0e69565adf19a47b89f687b51cbf5c592cb0014da746fbb24c411e",
+      "hash": "844bca5493e507a1ebefb57b1d29290e75569e71b88f9dc347174ca8fd3080fb"
     },
     {
-      "id": "step-8",
+      "id": "step-22",
       "name": "generate-keyframes:summary",
       "stage": "clips",
       "model": "fal-ai/vidu/q3/text-to-video/turbo",
@@ -317,18 +709,18 @@
         "balanceAfter": null,
         "floor": 90,
         "spent": null,
-        "seconds": 1,
+        "seconds": 0,
         "estimatedSpendUsd": 0,
         "runCostCapUsd": 2,
         "note": "spent is the account balance delta: it lags by a few seconds and includes any concurrent fal use on the account; estimatedSpendUsd is the per-call estimate used for the run cost cap"
       },
-      "duration_ms": 1511,
-      "at": "2026-12-16T16:27:00.053Z",
-      "prev": "20755059d9104f2a9d6312bbee3b21b3961c6f8aad13814c59649d1d2ae6de0c",
-      "hash": "609e688b9fe4e3768ed86d57d1d80831723ac715531c5f27753d7fe333745b84"
+      "duration_ms": 495,
+      "at": "2026-12-16T22:01:45.838Z",
+      "prev": "844bca5493e507a1ebefb57b1d29290e75569e71b88f9dc347174ca8fd3080fb",
+      "hash": "379bfa47bff3e134d0673b17f62f9aab6d70ebf86247d63361bfc4c472698aef"
     },
     {
-      "id": "step-9",
+      "id": "step-23",
       "name": "clip-validation:keyframe",
       "stage": "clip_validation",
       "model": null,
@@ -349,12 +741,12 @@
         "unavailable": false
       },
       "duration_ms": null,
-      "at": "2026-12-16T16:27:00.655Z",
-      "prev": "609e688b9fe4e3768ed86d57d1d80831723ac715531c5f27753d7fe333745b84",
-      "hash": "e211da4f7910d14d851da4ba87ddb31c2f76fcaf8e6e94349882a191a45d78cb"
+      "at": "2026-12-16T22:01:46.245Z",
+      "prev": "379bfa47bff3e134d0673b17f62f9aab6d70ebf86247d63361bfc4c472698aef",
+      "hash": "62574e944807eb1c0d2dbda9a7adb817ff3649a224d448be23a31eacb27b0079"
     },
     {
-      "id": "step-10",
+      "id": "step-24",
       "name": "accept-clips",
       "stage": "clip_validation",
       "model": null,
@@ -387,13 +779,13 @@
         ]
       },
       "duration_ms": null,
-      "at": "2026-12-16T16:27:00.666Z",
+      "at": "2026-12-16T22:01:46.249Z",
       "decision": "best-scoring attempt per scene",
-      "prev": "e211da4f7910d14d851da4ba87ddb31c2f76fcaf8e6e94349882a191a45d78cb",
-      "hash": "b78b31d65206018aa98577abed2abe7fd1a327c2c423ae9daed9ed271b4acbc6"
+      "prev": "62574e944807eb1c0d2dbda9a7adb817ff3649a224d448be23a31eacb27b0079",
+      "hash": "c3d2f6a2452e7b79ec0a2e486605d71d2da9bfcd6e6717a5c8bd91dcff141e2f"
     },
     {
-      "id": "step-11",
+      "id": "step-25",
       "name": "policy:allow",
       "stage": "clips",
       "model": null,
@@ -410,16 +802,16 @@
         "warnings": []
       },
       "duration_ms": null,
-      "at": "2026-12-16T16:27:00.675Z",
-      "prev": "b78b31d65206018aa98577abed2abe7fd1a327c2c423ae9daed9ed271b4acbc6",
-      "hash": "06817308152b37eeb6c6683f05f10ee8f949abe26e71b6ba87504338952f5e63"
+      "at": "2026-12-16T22:01:46.252Z",
+      "prev": "c3d2f6a2452e7b79ec0a2e486605d71d2da9bfcd6e6717a5c8bd91dcff141e2f",
+      "hash": "57f05430246b7ee57a4224c75d9e9b703f6aaace5a52cdbe3dbc3c3609152654"
     },
     {
-      "id": "step-12",
+      "id": "step-26",
       "name": "keyframe:s1#2",
       "stage": "clips",
-      "model": "fal-ai/flux/schnell",
-      "requestId": "mock-mxqcfdw1-awm6",
+      "model": "fal-ai/nano-banana/edit",
+      "requestId": "mock-mxqodvu0-dknr",
       "inputs": {
         "sceneId": "s1",
         "attempt": 2,
@@ -429,43 +821,45 @@
         "resolution": "480p",
         "keyframesOnly": true
       },
-      "prompt": "centre the product in the first frame. This is the required change from the previous attempt. Slow motion macro shot of freshly roasted coffee beans tumbling out of a copper roaster drum, wisps of smoke, warm sunrise light through a window. Style: cinematic macro photography, warm golden morning light, shallow depth of field, 35mm film grain. Continuity: Warm, slow, tactile. No faces. Let steam and light carry it. Text short and confident. Single cinematic still frame, sharp focus on the subject, professional composition, photoreal. No captions, no garbled or fake text, no watermarks.",
+      "prompt": "centre the product in the first frame. This is the required change from the previous attempt. cinematic still of Judge smoke kettle promo, ugc-creator framing, reveal opening. Creative mode: World Collision. Use an original recognisable genre world; the product must cause, interrupt, enable or resolve the action. No exact copyrighted characters, scenes or celebrity likenesses. Audience objective: make the brand codes recognisable early and end on a brand-ownable peak image.. World anchor: the LAST reference image establishes the genre world (Foreground detail: a row of freshly sharpened wooden stakes points at camera across the lower frame, a great leafy oak and sunlit foliage behind. Cartoon siege preparation, absurdly serious.; mood: comic fortification, home-defence absurdity). Compose an original shot inside that world — same location grammar, lighting, palette, era and texture — not a copy of the reference frame's composition. The product naturally belongs the object the stakes are guarding, visible just behind the line: the treasure worth fortifying. Style: ugc-creator reveal; palette neutral; camera locked-off then push-in; pacing 2 shots of 5s. Continuity: consistent palette and camera language across 2 shots. Single cinematic still frame, sharp focus on the subject, professional composition, photoreal. No captions, no garbled or fake text, no watermarks.",
       "tool_calls": [
         {
-          "tool": "fal:fal-ai/flux/schnell",
+          "tool": "fal:fal-ai/nano-banana/edit",
           "arguments": {
-            "prompt": "centre the product in the first frame. This is the required change from the previous attempt. Slow motion macro shot of freshly roasted coffee beans tumbling out of a copper roaster drum, wisps of smoke, warm sunrise light through a window. Style: cinematic macro photography, warm golden morning light, shallow depth of field, 35mm film grain. Continuity: Warm, slow, tactile. No faces. Let steam and light carry it. Text short and confident. Single cinematic still frame, sharp focus on the subject, professional composition, photoreal. No captions, no garbled or fake text, no watermarks.",
-            "image_size": "portrait_16_9",
+            "prompt": "centre the product in the first frame. This is the required change from the previous attempt. cinematic still of Judge smoke kettle promo, ugc-creator framing, reveal opening. Creative mode: World Collision. Use an original recognisable genre world; the product must cause, interrupt, enable or resolve the action. No exact copyrighted characters, scenes or celebrity likenesses. Audience objective: make the brand codes recognisable early and end on a brand-ownable peak image.. World anchor: the LAST reference image establishes the genre world (Foreground detail: a row of freshly sharpened wooden stakes points at camera across the lower frame, a great leafy oak and sunlit foliage behind. Cartoon siege preparation, absurdly serious.; mood: comic fortification, home-defence absurdity). Compose an original shot inside that world — same location grammar, lighting, palette, era and texture — not a copy of the reference frame's composition. The product naturally belongs the object the stakes are guarding, visible just behind the line: the treasure worth fortifying. Style: ugc-creator reveal; palette neutral; camera locked-off then push-in; pacing 2 shots of 5s. Continuity: consistent palette and camera language across 2 shots. Single cinematic still frame, sharp focus on the subject, professional composition, photoreal. No captions, no garbled or fake text, no watermarks.",
+            "aspect_ratio": "9:16",
             "num_images": 1,
             "output_format": "png",
-            "enable_safety_checker": true
+            "image_urls": [
+              "world-anchor-big-buck-bunny-cartoon-009.jpg"
+            ]
           },
           "result": {
-            "requestId": "mock-mxqcfdw1-awm6",
+            "requestId": "mock-mxqodvu0-dknr",
             "status": "ok",
-            "url": "mock://keyframe-1.png",
+            "url": "mock://keyframe-3.png",
             "cost": 0,
             "metrics": null,
             "error": null,
-            "duration_ms": 360,
+            "duration_ms": 334,
             "submitOutcomeUnknown": false
           }
         }
       ],
       "outputs": {
         "file": "clips/s1/2.keyframe.png",
-        "productImages": null,
+        "productImages": [],
         "error": null,
         "cost": 0,
         "costEstimated": 0
       },
-      "duration_ms": 360,
-      "at": "2026-12-16T16:27:01.431Z",
-      "prev": "06817308152b37eeb6c6683f05f10ee8f949abe26e71b6ba87504338952f5e63",
-      "hash": "9147661144479b774a764f41a7b3dd638b1b2d434f73772f534e3b050e3d699b"
+      "duration_ms": 334,
+      "at": "2026-12-16T22:01:46.704Z",
+      "prev": "57f05430246b7ee57a4224c75d9e9b703f6aaace5a52cdbe3dbc3c3609152654",
+      "hash": "c23839dddb5d5af997b24d44ce61faf2c4cca3527effaa94d83488dca7989ca2"
     },
     {
-      "id": "step-13",
+      "id": "step-27",
       "name": "generate-keyframes:summary",
       "stage": "clips",
       "model": "fal-ai/vidu/q3/text-to-video/turbo",
@@ -492,18 +886,18 @@
         "balanceAfter": null,
         "floor": 90,
         "spent": null,
-        "seconds": 1,
+        "seconds": 0,
         "estimatedSpendUsd": 0,
         "runCostCapUsd": 2,
         "note": "spent is the account balance delta: it lags by a few seconds and includes any concurrent fal use on the account; estimatedSpendUsd is the per-call estimate used for the run cost cap"
       },
-      "duration_ms": 892,
-      "at": "2026-12-16T16:27:01.566Z",
-      "prev": "9147661144479b774a764f41a7b3dd638b1b2d434f73772f534e3b050e3d699b",
-      "hash": "4c51a341477aff1476eaedda01cc3ccf702abb3d3e8566978875b9423eb427ea"
+      "duration_ms": 492,
+      "at": "2026-12-16T22:01:46.743Z",
+      "prev": "c23839dddb5d5af997b24d44ce61faf2c4cca3527effaa94d83488dca7989ca2",
+      "hash": "197b4eaf419b91baa50c8a25c0c86a96086332fb16cb55c029e6604c26ae840a"
     },
     {
-      "id": "step-14",
+      "id": "step-28",
       "name": "policy:allow",
       "stage": "clips",
       "model": null,
@@ -520,16 +914,16 @@
         "warnings": []
       },
       "duration_ms": null,
-      "at": "2026-12-16T16:27:01.591Z",
-      "prev": "4c51a341477aff1476eaedda01cc3ccf702abb3d3e8566978875b9423eb427ea",
-      "hash": "7577f0dd2b154ab55f38089d15b0af9e27f3ef49d0496aa5b4abc3e7a7f72fa5"
+      "at": "2026-12-16T22:01:46.746Z",
+      "prev": "197b4eaf419b91baa50c8a25c0c86a96086332fb16cb55c029e6604c26ae840a",
+      "hash": "399163a8535f1381db3b598dfe81a37f43c9a904dc4a784e0290ea52989cd368"
     },
     {
-      "id": "step-15",
+      "id": "step-29",
       "name": "keyframe:s2#2",
       "stage": "clips",
-      "model": "fal-ai/flux/schnell",
-      "requestId": "mock-mxqcfehr-hyh6",
+      "model": "fal-ai/nano-banana/edit",
+      "requestId": "mock-mxqodw7b-18es",
       "inputs": {
         "sceneId": "s2",
         "attempt": 2,
@@ -539,43 +933,45 @@
         "resolution": "480p",
         "keyframesOnly": true
       },
-      "prompt": "centre the product in the first frame. This is the required change from the previous attempt. Close-up of hot water poured in a slow spiral onto ground coffee in a ceramic pour-over dripper, the coffee bed blooms and bubbles, steam rising, golden backlight. Style: cinematic macro photography, warm golden morning light, shallow depth of field, 35mm film grain. Continuity: Warm, slow, tactile. No faces. Let steam and light carry it. Text short and confident. Single cinematic still frame, sharp focus on the subject, professional composition, photoreal. No captions, no garbled or fake text, no watermarks.",
+      "prompt": "centre the product in the first frame. This is the required change from the previous attempt. cinematic still of Judge smoke kettle promo, payoff composition matching the opening look. Creative mode: World Collision. Use an original recognisable genre world; the product must cause, interrupt, enable or resolve the action. No exact copyrighted characters, scenes or celebrity likenesses. Audience objective: make the brand codes recognisable early and end on a brand-ownable peak image.. World anchor: the LAST reference image establishes the genre world (Foreground detail: a row of freshly sharpened wooden stakes points at camera across the lower frame, a great leafy oak and sunlit foliage behind. Cartoon siege preparation, absurdly serious.; mood: comic fortification, home-defence absurdity). Compose an original shot inside that world — same location grammar, lighting, palette, era and texture — not a copy of the reference frame's composition. The product naturally belongs the object the stakes are guarding, visible just behind the line: the treasure worth fortifying. Style: ugc-creator reveal; palette neutral; camera locked-off then push-in; pacing 2 shots of 5s. Continuity: consistent palette and camera language across 2 shots. Single cinematic still frame, sharp focus on the subject, professional composition, photoreal. No captions, no garbled or fake text, no watermarks.",
       "tool_calls": [
         {
-          "tool": "fal:fal-ai/flux/schnell",
+          "tool": "fal:fal-ai/nano-banana/edit",
           "arguments": {
-            "prompt": "centre the product in the first frame. This is the required change from the previous attempt. Close-up of hot water poured in a slow spiral onto ground coffee in a ceramic pour-over dripper, the coffee bed blooms and bubbles, steam rising, golden backlight. Style: cinematic macro photography, warm golden morning light, shallow depth of field, 35mm film grain. Continuity: Warm, slow, tactile. No faces. Let steam and light carry it. Text short and confident. Single cinematic still frame, sharp focus on the subject, professional composition, photoreal. No captions, no garbled or fake text, no watermarks.",
-            "image_size": "portrait_16_9",
+            "prompt": "centre the product in the first frame. This is the required change from the previous attempt. cinematic still of Judge smoke kettle promo, payoff composition matching the opening look. Creative mode: World Collision. Use an original recognisable genre world; the product must cause, interrupt, enable or resolve the action. No exact copyrighted characters, scenes or celebrity likenesses. Audience objective: make the brand codes recognisable early and end on a brand-ownable peak image.. World anchor: the LAST reference image establishes the genre world (Foreground detail: a row of freshly sharpened wooden stakes points at camera across the lower frame, a great leafy oak and sunlit foliage behind. Cartoon siege preparation, absurdly serious.; mood: comic fortification, home-defence absurdity). Compose an original shot inside that world — same location grammar, lighting, palette, era and texture — not a copy of the reference frame's composition. The product naturally belongs the object the stakes are guarding, visible just behind the line: the treasure worth fortifying. Style: ugc-creator reveal; palette neutral; camera locked-off then push-in; pacing 2 shots of 5s. Continuity: consistent palette and camera language across 2 shots. Single cinematic still frame, sharp focus on the subject, professional composition, photoreal. No captions, no garbled or fake text, no watermarks.",
+            "aspect_ratio": "9:16",
             "num_images": 1,
             "output_format": "png",
-            "enable_safety_checker": true
+            "image_urls": [
+              "world-anchor-big-buck-bunny-cartoon-009.jpg"
+            ]
           },
           "result": {
-            "requestId": "mock-mxqcfehr-hyh6",
+            "requestId": "mock-mxqodw7b-18es",
             "status": "ok",
-            "url": "mock://keyframe-1.png",
+            "url": "mock://keyframe-3.png",
             "cost": 0,
             "metrics": null,
             "error": null,
-            "duration_ms": 423,
+            "duration_ms": 184,
             "submitOutcomeUnknown": false
           }
         }
       ],
       "outputs": {
         "file": "clips/s2/2.keyframe.png",
-        "productImages": null,
+        "productImages": [],
         "error": null,
         "cost": 0,
         "costEstimated": 0
       },
-      "duration_ms": 423,
-      "at": "2026-12-16T16:27:02.245Z",
-      "prev": "7577f0dd2b154ab55f38089d15b0af9e27f3ef49d0496aa5b4abc3e7a7f72fa5",
-      "hash": "271791c840cf70a10037bb6d21006149fdbe9660f4f38314406d3f761c31b631"
+      "duration_ms": 184,
+      "at": "2026-12-16T22:01:47.024Z",
+      "prev": "399163a8535f1381db3b598dfe81a37f43c9a904dc4a784e0290ea52989cd368",
+      "hash": "a1bbbfb4690f5eaa1b3d1a1fd8d9edb297d61b59adc10508c3df7a51d797a5fb"
     },
     {
-      "id": "step-16",
+      "id": "step-30",
       "name": "generate-keyframes:summary",
       "stage": "clips",
       "model": "fal-ai/vidu/q3/text-to-video/turbo",
@@ -602,18 +998,18 @@
         "balanceAfter": null,
         "floor": 90,
         "spent": null,
-        "seconds": 1,
+        "seconds": 0,
         "estimatedSpendUsd": 0,
         "runCostCapUsd": 2,
         "note": "spent is the account balance delta: it lags by a few seconds and includes any concurrent fal use on the account; estimatedSpendUsd is the per-call estimate used for the run cost cap"
       },
-      "duration_ms": 757,
-      "at": "2026-12-16T16:27:02.345Z",
-      "prev": "271791c840cf70a10037bb6d21006149fdbe9660f4f38314406d3f761c31b631",
-      "hash": "fd6ce29bd386d945bc92d91835a53bfab0209b41a4374962e3c58e1d2ee0bb66"
+      "duration_ms": 322,
+      "at": "2026-12-16T22:01:47.069Z",
+      "prev": "a1bbbfb4690f5eaa1b3d1a1fd8d9edb297d61b59adc10508c3df7a51d797a5fb",
+      "hash": "1f8bcd97ad82ef543e7639e35db42cbc7d6262980f2338244d6a3bd3504f8056"
     },
     {
-      "id": "step-17",
+      "id": "step-31",
       "name": "clip-validation:keyframe",
       "stage": "clip_validation",
       "model": null,
@@ -636,12 +1032,12 @@
         "unavailable": false
       },
       "duration_ms": null,
-      "at": "2026-12-16T16:27:02.466Z",
-      "prev": "fd6ce29bd386d945bc92d91835a53bfab0209b41a4374962e3c58e1d2ee0bb66",
-      "hash": "a6fee498b243baa6d0f6ed027016273a08b4ca4a816a743452ff4bf09347193e"
+      "at": "2026-12-16T22:01:47.121Z",
+      "prev": "1f8bcd97ad82ef543e7639e35db42cbc7d6262980f2338244d6a3bd3504f8056",
+      "hash": "883c1283bb1698e1b8adaf3ddd94647c234f3703af82383c31a417f2a8927c9c"
     },
     {
-      "id": "step-18",
+      "id": "step-32",
       "name": "accept-clips",
       "stage": "clip_validation",
       "model": null,
@@ -674,24 +1070,24 @@
         ]
       },
       "duration_ms": null,
-      "at": "2026-12-16T16:27:02.472Z",
+      "at": "2026-12-16T22:01:47.125Z",
       "decision": "best-scoring attempt per scene",
-      "prev": "a6fee498b243baa6d0f6ed027016273a08b4ca4a816a743452ff4bf09347193e",
-      "hash": "3f6d6915d0276b7ad5fec21a076e4c46d5d93df9ab640e7086b74466772a72c1"
+      "prev": "883c1283bb1698e1b8adaf3ddd94647c234f3703af82383c31a417f2a8927c9c",
+      "hash": "78406605ddcfad52efcbe9732217d6eff9da272a00429c30a7c1f9cd3dca8409"
     },
     {
-      "id": "step-19",
+      "id": "step-33",
       "name": "keyframe-validation:repair-round",
       "stage": "clip_validation",
       "model": null,
       "requestId": null,
       "inputs": {
         "round": 1,
-        "maxRetries": 1,
+        "maxRetries": 2,
         "budget": {
           "budgetMinutes": 6,
-          "elapsedMinutes": 0.1,
-          "remainingMinutes": 5.9,
+          "elapsedMinutes": 0,
+          "remainingMinutes": 6,
           "stopRetrying": false
         }
       },
@@ -716,18 +1112,28 @@
           {
             "round": 1,
             "phase": "keyframe",
+            "beforeScore": 10,
             "sceneId": "s1",
             "fromAttempt": 1,
+            "route": "regen-prompt",
+            "routeReason": "product_missing_or_late is systematic: steer the prompt with the validator's concrete positive shot description",
+            "escalate": false,
+            "worldFrame": null,
             "steering": "centre the product in the first frame",
-            "beforeScore": 10
+            "fallbackFrom": null
           },
           {
             "round": 1,
             "phase": "keyframe",
+            "beforeScore": 10,
             "sceneId": "s2",
             "fromAttempt": 1,
+            "route": "regen-prompt",
+            "routeReason": "product_missing_or_late is systematic: steer the prompt with the validator's concrete positive shot description",
+            "escalate": false,
+            "worldFrame": null,
             "steering": "centre the product in the first frame",
-            "beforeScore": 10
+            "fallbackFrom": null
           }
         ],
         "acceptAfter": [
@@ -746,20 +1152,20 @@
         ]
       },
       "duration_ms": null,
-      "at": "2026-12-16T16:27:02.474Z",
+      "at": "2026-12-16T22:01:47.128Z",
       "decision": "validation-driven keyframe retry",
       "causal_shape": "keyframe validation failure → steering repair → regenerated still before video spend",
-      "prev": "3f6d6915d0276b7ad5fec21a076e4c46d5d93df9ab640e7086b74466772a72c1",
-      "hash": "418ebd32671708fda322c2ed663fad530cccb5f9c002491792ffc04f68c45381"
+      "prev": "78406605ddcfad52efcbe9732217d6eff9da272a00429c30a7c1f9cd3dca8409",
+      "hash": "5e410dcbc8a684210b329ecd619e2213ef71cf23f750325e2c2d0b4a689743f9"
     },
     {
-      "id": "step-20",
+      "id": "step-34",
       "name": "runner:step-done",
       "stage": "clips",
       "model": null,
       "requestId": null,
       "inputs": {
-        "runner": "production",
+        "runner": "full-pipeline",
         "step": "keyframes"
       },
       "prompt": null,
@@ -769,33 +1175,33 @@
         "note": "generate and validate one still per scene before paying for video"
       },
       "duration_ms": null,
-      "at": "2026-12-16T16:27:02.476Z",
-      "prev": "418ebd32671708fda322c2ed663fad530cccb5f9c002491792ffc04f68c45381",
-      "hash": "16803e8c1482248d11a76ad6b688a84fa52bbf2ba2f8e4014340a11b09fc5f24"
+      "at": "2026-12-16T22:01:47.131Z",
+      "prev": "5e410dcbc8a684210b329ecd619e2213ef71cf23f750325e2c2d0b4a689743f9",
+      "hash": "f7c4b7db4ceada771e5a4f85be3fd91aaf6b3ad57d06e6d5c2dc2a18474ed416"
     },
     {
-      "id": "step-21",
+      "id": "step-35",
       "name": "runner:step-start",
       "stage": "clips",
       "model": null,
       "requestId": null,
       "inputs": {
-        "runner": "production",
+        "runner": "full-pipeline",
         "step": "animate-clips"
       },
       "prompt": null,
       "tool_calls": [],
       "outputs": {
-        "pid": 13957,
+        "pid": 66839,
         "stateStatus": "running"
       },
       "duration_ms": null,
-      "at": "2026-12-16T16:27:02.479Z",
-      "prev": "16803e8c1482248d11a76ad6b688a84fa52bbf2ba2f8e4014340a11b09fc5f24",
-      "hash": "f3b0bf2e04234b366489b0de5987d264fd45fbc363fd4adabfa36e779940b905"
+      "at": "2026-12-16T22:01:47.134Z",
+      "prev": "f7c4b7db4ceada771e5a4f85be3fd91aaf6b3ad57d06e6d5c2dc2a18474ed416",
+      "hash": "77d802654206952cdc962a2d11c9b17a3a7729bd67d8062bc76ec64e2f731543"
     },
     {
-      "id": "step-22",
+      "id": "step-36",
       "name": "policy:allow",
       "stage": "clips",
       "model": null,
@@ -812,36 +1218,36 @@
         "warnings": []
       },
       "duration_ms": null,
-      "at": "2026-12-16T16:27:02.486Z",
-      "prev": "f3b0bf2e04234b366489b0de5987d264fd45fbc363fd4adabfa36e779940b905",
-      "hash": "4c2d51a8898444be8c0926e2868ebe768b05a0d92bb62157fa88e07546c97e51"
+      "at": "2026-12-16T22:01:47.136Z",
+      "prev": "77d802654206952cdc962a2d11c9b17a3a7729bd67d8062bc76ec64e2f731543",
+      "hash": "58e7d192f8f4c518184b0942d738ebf90ba45e91541711d2603c45245fd980e3"
     },
     {
-      "id": "step-23",
+      "id": "step-37",
       "name": "audio:music",
       "stage": "composition",
       "model": "fal-ai/stable-audio-25/text-to-audio",
       "requestId": null,
       "inputs": {
-        "prompt": "warm lo-fi acoustic guitar and soft brushed drums, calm morning mood, 80 bpm, instrumental",
-        "seconds_total": 12
+        "prompt": "ugc-creator instrumental bed, restrained and modern",
+        "seconds_total": 14
       },
-      "prompt": "warm lo-fi acoustic guitar and soft brushed drums, calm morning mood, 80 bpm, instrumental",
+      "prompt": "ugc-creator instrumental bed, restrained and modern",
       "tool_calls": [
         {
           "tool": "fal:fal-ai/stable-audio-25/text-to-audio",
           "arguments": {
-            "prompt": "warm lo-fi acoustic guitar and soft brushed drums, calm morning mood, 80 bpm, instrumental",
-            "seconds_total": 12
+            "prompt": "ugc-creator instrumental bed, restrained and modern",
+            "seconds_total": 14
           },
           "result": {
-            "requestId": "mock-mxqcff71-cocj",
+            "requestId": "mock-mxqodwi5-jtth",
             "status": "ok",
             "url": "mock://music.mp3",
             "cost": 0,
             "metrics": null,
             "error": null,
-            "duration_ms": 450,
+            "duration_ms": 447,
             "submitOutcomeUnknown": false
           }
         }
@@ -851,71 +1257,17 @@
         "url": "mock://music.mp3",
         "error": null
       },
-      "duration_ms": 450,
-      "at": "2026-12-16T16:27:03.242Z",
-      "prev": "4c2d51a8898444be8c0926e2868ebe768b05a0d92bb62157fa88e07546c97e51",
-      "hash": "9904b51ef2582047e757f5aa02b5c5a2c0b2a1751e919cb67623173ee1e0a194"
+      "duration_ms": 447,
+      "at": "2026-12-16T22:01:47.679Z",
+      "prev": "58e7d192f8f4c518184b0942d738ebf90ba45e91541711d2603c45245fd980e3",
+      "hash": "ce3637cd7377648674612a548e03bcd1e3a82fb69a12806c510bca7c63ccc18b"
     },
     {
-      "id": "step-24",
-      "name": "generate-clip:s2#2",
-      "stage": "clips",
-      "model": "fal-ai/vidu/q3/image-to-video/turbo",
-      "requestId": "mock-mxqcffbo-4l5x",
-      "inputs": {
-        "sceneId": "s2",
-        "attempt": 2,
-        "steering": null,
-        "aspectRatio": "9:16",
-        "seconds": 5,
-        "resolution": "480p",
-        "keyframesOnly": false
-      },
-      "prompt": "Close-up of hot water poured in a slow spiral onto ground coffee in a ceramic pour-over dripper, the coffee bed blooms and bubbles, steam rising, golden backlight. Style: cinematic macro photography, warm golden morning light, shallow depth of field, 35mm film grain. Continuity: Warm, slow, tactile. No faces. Let steam and light carry it. Text short and confident. Keep the subject, framing and look of the start frame; smooth, natural motion. Single continuous take, no cuts. No captions, no garbled or fake text, no watermarks.",
-      "tool_calls": [
-        {
-          "tool": "fal:fal-ai/vidu/q3/image-to-video/turbo",
-          "arguments": {
-            "prompt": "Close-up of hot water poured in a slow spiral onto ground coffee in a ceramic pour-over dripper, the coffee bed blooms and bubbles, steam rising, golden backlight. Style: cinematic macro photography, warm golden morning light, shallow depth of field, 35mm film grain. Continuity: Warm, slow, tactile. No faces. Let steam and light carry it. Text short and confident. Keep the subject, framing and look of the start frame; smooth, natural motion. Single continuous take, no cuts. No captions, no garbled or fake text, no watermarks.",
-            "duration": 5,
-            "resolution": "540p",
-            "audio": false,
-            "image_url": "mock://keyframe-1.png"
-          },
-          "result": {
-            "requestId": "mock-mxqcffbo-4l5x",
-            "status": "ok",
-            "url": "mock://clip-1.mp4",
-            "cost": 0,
-            "metrics": null,
-            "error": null,
-            "duration_ms": 185,
-            "submitOutcomeUnknown": false
-          }
-        }
-      ],
-      "outputs": {
-        "file": "clips/s2/2.mp4",
-        "status": "generated",
-        "mode": "image-to-video",
-        "keyframe": "clips/s2/2.keyframe.png",
-        "keyframeReused": true,
-        "error": null,
-        "durationSeconds": 5,
-        "cost": 0,
-        "notes": []
-      },
-      "duration_ms": 185,
-      "at": "2026-12-16T16:27:04.385Z",
-      "prev": "9904b51ef2582047e757f5aa02b5c5a2c0b2a1751e919cb67623173ee1e0a194",
-      "hash": "86c95c5b1a300a7147217516643ee3ecd960ea65297d93f13552c00f826ca872"
-    },
-    {
-      "id": "step-25",
+      "id": "step-38",
       "name": "generate-clip:s1#2",
       "stage": "clips",
       "model": "fal-ai/vidu/q3/image-to-video/turbo",
-      "requestId": "mock-mxqcff9b-h1yy",
+      "requestId": "mock-mxqodwjf-gk4b",
       "inputs": {
         "sceneId": "s1",
         "attempt": 2,
@@ -925,25 +1277,25 @@
         "resolution": "480p",
         "keyframesOnly": false
       },
-      "prompt": "Slow motion macro shot of freshly roasted coffee beans tumbling out of a copper roaster drum, wisps of smoke, warm sunrise light through a window. Style: cinematic macro photography, warm golden morning light, shallow depth of field, 35mm film grain. Continuity: Warm, slow, tactile. No faces. Let steam and light carry it. Text short and confident. Keep the subject, framing and look of the start frame; smooth, natural motion. Single continuous take, no cuts. No captions, no garbled or fake text, no watermarks.",
+      "prompt": "Judge smoke kettle promo enters frame with a decisive physical action. Creative mode: World Collision. Use an original recognisable genre world; the product must cause, interrupt, enable or resolve the action. No exact copyrighted characters, scenes or celebrity likenesses. Audience objective: make the brand codes recognisable early and end on a brand-ownable peak image.. Style: ugc-creator reveal; palette neutral; camera locked-off then push-in; pacing 2 shots of 5s. Continuity: consistent palette and camera language across 2 shots. Keep the subject, framing and look of the start frame; smooth, natural motion. Single continuous take, no cuts. No captions, no garbled or fake text, no watermarks.",
       "tool_calls": [
         {
           "tool": "fal:fal-ai/vidu/q3/image-to-video/turbo",
           "arguments": {
-            "prompt": "Slow motion macro shot of freshly roasted coffee beans tumbling out of a copper roaster drum, wisps of smoke, warm sunrise light through a window. Style: cinematic macro photography, warm golden morning light, shallow depth of field, 35mm film grain. Continuity: Warm, slow, tactile. No faces. Let steam and light carry it. Text short and confident. Keep the subject, framing and look of the start frame; smooth, natural motion. Single continuous take, no cuts. No captions, no garbled or fake text, no watermarks.",
+            "prompt": "Judge smoke kettle promo enters frame with a decisive physical action. Creative mode: World Collision. Use an original recognisable genre world; the product must cause, interrupt, enable or resolve the action. No exact copyrighted characters, scenes or celebrity likenesses. Audience objective: make the brand codes recognisable early and end on a brand-ownable peak image.. Style: ugc-creator reveal; palette neutral; camera locked-off then push-in; pacing 2 shots of 5s. Continuity: consistent palette and camera language across 2 shots. Keep the subject, framing and look of the start frame; smooth, natural motion. Single continuous take, no cuts. No captions, no garbled or fake text, no watermarks.",
             "duration": 5,
             "resolution": "540p",
             "audio": false,
-            "image_url": "mock://keyframe-1.png"
+            "image_url": "mock://keyframe-3.png"
           },
           "result": {
-            "requestId": "mock-mxqcff9b-h1yy",
+            "requestId": "mock-mxqodwjf-gk4b",
             "status": "ok",
-            "url": "mock://clip-2.mp4",
+            "url": "mock://clip-3.mp4",
             "cost": 0,
             "metrics": null,
             "error": null,
-            "duration_ms": 324,
+            "duration_ms": 422,
             "submitOutcomeUnknown": false
           }
         }
@@ -959,13 +1311,67 @@
         "cost": 0,
         "notes": []
       },
-      "duration_ms": 324,
-      "at": "2026-12-16T16:27:04.390Z",
-      "prev": "86c95c5b1a300a7147217516643ee3ecd960ea65297d93f13552c00f826ca872",
-      "hash": "b4ef68ab0cbf079641ba3df84012752a55b85818459b79ae930bcd7e683b915a"
+      "duration_ms": 422,
+      "at": "2026-12-16T22:01:49.078Z",
+      "prev": "ce3637cd7377648674612a548e03bcd1e3a82fb69a12806c510bca7c63ccc18b",
+      "hash": "ad22b45e13f9152ea6e43914ef0cf1d429d907c758b48fca5c00ef233626cfb1"
     },
     {
-      "id": "step-26",
+      "id": "step-39",
+      "name": "generate-clip:s2#2",
+      "stage": "clips",
+      "model": "fal-ai/vidu/q3/image-to-video/turbo",
+      "requestId": "mock-mxqodwkr-a2nh",
+      "inputs": {
+        "sceneId": "s2",
+        "attempt": 2,
+        "steering": null,
+        "aspectRatio": "9:16",
+        "seconds": 5,
+        "resolution": "480p",
+        "keyframesOnly": false
+      },
+      "prompt": "Judge smoke kettle promo resolves the shot with a clear payoff moment for the viewer. Creative mode: World Collision. Use an original recognisable genre world; the product must cause, interrupt, enable or resolve the action. No exact copyrighted characters, scenes or celebrity likenesses. Audience objective: make the brand codes recognisable early and end on a brand-ownable peak image.. Style: ugc-creator reveal; palette neutral; camera locked-off then push-in; pacing 2 shots of 5s. Continuity: consistent palette and camera language across 2 shots. Keep the subject, framing and look of the start frame; smooth, natural motion. Single continuous take, no cuts. No captions, no garbled or fake text, no watermarks.",
+      "tool_calls": [
+        {
+          "tool": "fal:fal-ai/vidu/q3/image-to-video/turbo",
+          "arguments": {
+            "prompt": "Judge smoke kettle promo resolves the shot with a clear payoff moment for the viewer. Creative mode: World Collision. Use an original recognisable genre world; the product must cause, interrupt, enable or resolve the action. No exact copyrighted characters, scenes or celebrity likenesses. Audience objective: make the brand codes recognisable early and end on a brand-ownable peak image.. Style: ugc-creator reveal; palette neutral; camera locked-off then push-in; pacing 2 shots of 5s. Continuity: consistent palette and camera language across 2 shots. Keep the subject, framing and look of the start frame; smooth, natural motion. Single continuous take, no cuts. No captions, no garbled or fake text, no watermarks.",
+            "duration": 5,
+            "resolution": "540p",
+            "audio": false,
+            "image_url": "mock://keyframe-3.png"
+          },
+          "result": {
+            "requestId": "mock-mxqodwkr-a2nh",
+            "status": "ok",
+            "url": "mock://clip-3.mp4",
+            "cost": 0,
+            "metrics": null,
+            "error": null,
+            "duration_ms": 248,
+            "submitOutcomeUnknown": false
+          }
+        }
+      ],
+      "outputs": {
+        "file": "clips/s2/2.mp4",
+        "status": "generated",
+        "mode": "image-to-video",
+        "keyframe": "clips/s2/2.keyframe.png",
+        "keyframeReused": true,
+        "error": null,
+        "durationSeconds": 5,
+        "cost": 0,
+        "notes": []
+      },
+      "duration_ms": 248,
+      "at": "2026-12-16T22:01:49.083Z",
+      "prev": "ad22b45e13f9152ea6e43914ef0cf1d429d907c758b48fca5c00ef233626cfb1",
+      "hash": "683f4f4a9883878360d3cd7d27937eda6698a2f4d66aee560b259dc953f79cf9"
+    },
+    {
+      "id": "step-40",
       "name": "generate-clips:summary",
       "stage": "clips",
       "model": "fal-ai/vidu/q3/text-to-video/turbo",
@@ -997,13 +1403,13 @@
         "runCostCapUsd": 2,
         "note": "spent is the account balance delta: it lags by a few seconds and includes any concurrent fal use on the account; estimatedSpendUsd is the per-call estimate used for the run cost cap"
       },
-      "duration_ms": 2146,
-      "at": "2026-12-16T16:27:04.632Z",
-      "prev": "b4ef68ab0cbf079641ba3df84012752a55b85818459b79ae930bcd7e683b915a",
-      "hash": "94fa16d8bc190cc3c65d8045531ac1974f63fd06b5ee2ea850bcdf931f6a0a4e"
+      "duration_ms": 1989,
+      "at": "2026-12-16T22:01:49.126Z",
+      "prev": "683f4f4a9883878360d3cd7d27937eda6698a2f4d66aee560b259dc953f79cf9",
+      "hash": "da78723bf5799182e4bd074551653062f2bcf679919b5d11c9165135f72349f3"
     },
     {
-      "id": "step-27",
+      "id": "step-41",
       "name": "clip-validation:clip",
       "stage": "clip_validation",
       "model": null,
@@ -1024,12 +1430,12 @@
         "unavailable": false
       },
       "duration_ms": null,
-      "at": "2026-12-16T16:27:05.031Z",
-      "prev": "94fa16d8bc190cc3c65d8045531ac1974f63fd06b5ee2ea850bcdf931f6a0a4e",
-      "hash": "743cd09aea6fa95d2bcdf3d3c163ee5600a6aeffab80e64b9f8bdf15bd73d5be"
+      "at": "2026-12-16T22:01:49.173Z",
+      "prev": "da78723bf5799182e4bd074551653062f2bcf679919b5d11c9165135f72349f3",
+      "hash": "cf9e0805a6394ff8e55bb055aa9723cb8c239f6756ef3a7c79c62f9be09c5c49"
     },
     {
-      "id": "step-28",
+      "id": "step-42",
       "name": "accept-clips",
       "stage": "clip_validation",
       "model": null,
@@ -1045,7 +1451,7 @@
             "keyframeScore": 90,
             "keyframePassed": true,
             "acceptedAttempt": 2,
-            "score": 10,
+            "score": 15,
             "passed": false,
             "attempts": 2
           },
@@ -1055,20 +1461,20 @@
             "keyframeScore": 90,
             "keyframePassed": true,
             "acceptedAttempt": 2,
-            "score": 10,
+            "score": 15,
             "passed": false,
             "attempts": 2
           }
         ]
       },
       "duration_ms": null,
-      "at": "2026-12-16T16:27:05.046Z",
+      "at": "2026-12-16T22:01:49.177Z",
       "decision": "best-scoring attempt per scene",
-      "prev": "743cd09aea6fa95d2bcdf3d3c163ee5600a6aeffab80e64b9f8bdf15bd73d5be",
-      "hash": "7f8251385d530b6865d2693c652e0f4c75a4bd32ab4b204e26faf2479201f985"
+      "prev": "cf9e0805a6394ff8e55bb055aa9723cb8c239f6756ef3a7c79c62f9be09c5c49",
+      "hash": "9031c9592f8fd87a1e12d1506ebdeb60735b399b2cb7bea3009893bd1d27eb68"
     },
     {
-      "id": "step-29",
+      "id": "step-43",
       "name": "policy:allow",
       "stage": "clips",
       "model": null,
@@ -1085,44 +1491,96 @@
         "warnings": []
       },
       "duration_ms": null,
-      "at": "2026-12-16T16:27:05.078Z",
-      "prev": "7f8251385d530b6865d2693c652e0f4c75a4bd32ab4b204e26faf2479201f985",
-      "hash": "a7c0049adfc5576ee95cf75a80de4f2d9e17c64a975d46fc2627649451c640fc"
+      "at": "2026-12-16T22:01:49.180Z",
+      "prev": "9031c9592f8fd87a1e12d1506ebdeb60735b399b2cb7bea3009893bd1d27eb68",
+      "hash": "3f1c72d035ca2a3b7deaa6ab3a889be472823b2aaabaf30b8df4f86f773f0ccf"
     },
     {
-      "id": "step-30",
-      "name": "generate-clip:s1#3",
+      "id": "step-44",
+      "name": "keyframe:s1#3",
       "stage": "clips",
-      "model": "fal-ai/vidu/q3/image-to-video/turbo",
-      "requestId": "mock-mxqcfh9h-1rqf",
+      "model": "fal-ai/nano-banana/edit",
+      "requestId": "mock-mxqody2z-cglr",
       "inputs": {
         "sceneId": "s1",
         "attempt": 3,
-        "steering": "hold the product larger and steadier",
+        "steering": null,
         "aspectRatio": "9:16",
         "seconds": 5,
         "resolution": "480p",
         "keyframesOnly": false
       },
-      "prompt": "hold the product larger and steadier. This is the required change from the previous attempt. Slow motion macro shot of freshly roasted coffee beans tumbling out of a copper roaster drum, wisps of smoke, warm sunrise light through a window. Style: cinematic macro photography, warm golden morning light, shallow depth of field, 35mm film grain. Continuity: Warm, slow, tactile. No faces. Let steam and light carry it. Text short and confident. Keep the subject, framing and look of the start frame; smooth, natural motion. Single continuous take, no cuts. No captions, no garbled or fake text, no watermarks.",
+      "prompt": "cinematic still of Judge smoke kettle promo, ugc-creator framing, reveal opening. Creative mode: World Collision. Use an original recognisable genre world; the product must cause, interrupt, enable or resolve the action. No exact copyrighted characters, scenes or celebrity likenesses. Audience objective: make the brand codes recognisable early and end on a brand-ownable peak image.. World anchor: the LAST reference image establishes the genre world (Foreground detail: a row of freshly sharpened wooden stakes points at camera across the lower frame, a great leafy oak and sunlit foliage behind. Cartoon siege preparation, absurdly serious.; mood: comic fortification, home-defence absurdity). Compose an original shot inside that world — same location grammar, lighting, palette, era and texture — not a copy of the reference frame's composition. The product naturally belongs the object the stakes are guarding, visible just behind the line: the treasure worth fortifying. Style: ugc-creator reveal; palette neutral; camera locked-off then push-in; pacing 2 shots of 5s. Continuity: consistent palette and camera language across 2 shots. Single cinematic still frame, sharp focus on the subject, professional composition, photoreal. No captions, no garbled or fake text, no watermarks.",
+      "tool_calls": [
+        {
+          "tool": "fal:fal-ai/nano-banana/edit",
+          "arguments": {
+            "prompt": "cinematic still of Judge smoke kettle promo, ugc-creator framing, reveal opening. Creative mode: World Collision. Use an original recognisable genre world; the product must cause, interrupt, enable or resolve the action. No exact copyrighted characters, scenes or celebrity likenesses. Audience objective: make the brand codes recognisable early and end on a brand-ownable peak image.. World anchor: the LAST reference image establishes the genre world (Foreground detail: a row of freshly sharpened wooden stakes points at camera across the lower frame, a great leafy oak and sunlit foliage behind. Cartoon siege preparation, absurdly serious.; mood: comic fortification, home-defence absurdity). Compose an original shot inside that world — same location grammar, lighting, palette, era and texture — not a copy of the reference frame's composition. The product naturally belongs the object the stakes are guarding, visible just behind the line: the treasure worth fortifying. Style: ugc-creator reveal; palette neutral; camera locked-off then push-in; pacing 2 shots of 5s. Continuity: consistent palette and camera language across 2 shots. Single cinematic still frame, sharp focus on the subject, professional composition, photoreal. No captions, no garbled or fake text, no watermarks.",
+            "aspect_ratio": "9:16",
+            "num_images": 1,
+            "output_format": "png",
+            "image_urls": [
+              "world-anchor-big-buck-bunny-cartoon-009.jpg"
+            ]
+          },
+          "result": {
+            "requestId": "mock-mxqody2z-cglr",
+            "status": "ok",
+            "url": "mock://keyframe-1.png",
+            "cost": 0,
+            "metrics": null,
+            "error": null,
+            "duration_ms": 178,
+            "submitOutcomeUnknown": false
+          }
+        }
+      ],
+      "outputs": {
+        "file": "clips/s1/3.keyframe.png",
+        "productImages": [],
+        "error": null,
+        "cost": 0,
+        "costEstimated": 0
+      },
+      "duration_ms": 178,
+      "at": "2026-12-16T22:01:49.453Z",
+      "prev": "3f1c72d035ca2a3b7deaa6ab3a889be472823b2aaabaf30b8df4f86f773f0ccf",
+      "hash": "c2366b59197b27bba9163c5a5674e93351a1d7ee2799644f0ca9d97ee475b263"
+    },
+    {
+      "id": "step-45",
+      "name": "generate-clip:s1#3",
+      "stage": "clips",
+      "model": "fal-ai/vidu/q3/image-to-video/turbo",
+      "requestId": "mock-mxqody9m-26o9",
+      "inputs": {
+        "sceneId": "s1",
+        "attempt": 3,
+        "steering": null,
+        "aspectRatio": "9:16",
+        "seconds": 5,
+        "resolution": "480p",
+        "keyframesOnly": false
+      },
+      "prompt": "Judge smoke kettle promo enters frame with a decisive physical action. Creative mode: World Collision. Use an original recognisable genre world; the product must cause, interrupt, enable or resolve the action. No exact copyrighted characters, scenes or celebrity likenesses. Audience objective: make the brand codes recognisable early and end on a brand-ownable peak image.. Style: ugc-creator reveal; palette neutral; camera locked-off then push-in; pacing 2 shots of 5s. Continuity: consistent palette and camera language across 2 shots. Keep the subject, framing and look of the start frame; smooth, natural motion. Single continuous take, no cuts. No captions, no garbled or fake text, no watermarks.",
       "tool_calls": [
         {
           "tool": "fal:fal-ai/vidu/q3/image-to-video/turbo",
           "arguments": {
-            "prompt": "hold the product larger and steadier. This is the required change from the previous attempt. Slow motion macro shot of freshly roasted coffee beans tumbling out of a copper roaster drum, wisps of smoke, warm sunrise light through a window. Style: cinematic macro photography, warm golden morning light, shallow depth of field, 35mm film grain. Continuity: Warm, slow, tactile. No faces. Let steam and light carry it. Text short and confident. Keep the subject, framing and look of the start frame; smooth, natural motion. Single continuous take, no cuts. No captions, no garbled or fake text, no watermarks.",
+            "prompt": "Judge smoke kettle promo enters frame with a decisive physical action. Creative mode: World Collision. Use an original recognisable genre world; the product must cause, interrupt, enable or resolve the action. No exact copyrighted characters, scenes or celebrity likenesses. Audience objective: make the brand codes recognisable early and end on a brand-ownable peak image.. Style: ugc-creator reveal; palette neutral; camera locked-off then push-in; pacing 2 shots of 5s. Continuity: consistent palette and camera language across 2 shots. Keep the subject, framing and look of the start frame; smooth, natural motion. Single continuous take, no cuts. No captions, no garbled or fake text, no watermarks.",
             "duration": 5,
             "resolution": "540p",
             "audio": false,
             "image_url": "mock://keyframe-1.png"
           },
           "result": {
-            "requestId": "mock-mxqcfh9h-1rqf",
+            "requestId": "mock-mxqody9m-26o9",
             "status": "ok",
-            "url": "mock://clip-1.mp4",
+            "url": "mock://clip-3.mp4",
             "cost": 0,
             "metrics": null,
             "error": null,
-            "duration_ms": 319,
+            "duration_ms": 314,
             "submitOutcomeUnknown": false
           }
         }
@@ -1131,27 +1589,27 @@
         "file": "clips/s1/3.mp4",
         "status": "generated",
         "mode": "image-to-video",
-        "keyframe": "clips/s1/2.keyframe.png",
-        "keyframeReused": true,
+        "keyframe": "clips/s1/3.keyframe.png",
+        "keyframeReused": false,
         "error": null,
         "durationSeconds": 5,
         "cost": 0,
         "notes": []
       },
-      "duration_ms": 319,
-      "at": "2026-12-16T16:27:06.639Z",
-      "prev": "a7c0049adfc5576ee95cf75a80de4f2d9e17c64a975d46fc2627649451c640fc",
-      "hash": "5c35a90253cfd71f0d226e0d6a7c4d6fd4901e20ae6266562cf2a808893ff17e"
+      "duration_ms": 314,
+      "at": "2026-12-16T22:01:50.055Z",
+      "prev": "c2366b59197b27bba9163c5a5674e93351a1d7ee2799644f0ca9d97ee475b263",
+      "hash": "0b65097bf9bcdf2e693e5a22251d2f80f574637b74ef209c8fa3c7c29979c1c3"
     },
     {
-      "id": "step-31",
+      "id": "step-46",
       "name": "generate-clips:summary",
       "stage": "clips",
       "model": "fal-ai/vidu/q3/text-to-video/turbo",
       "requestId": null,
       "inputs": {
         "scene": "s1",
-        "steering": "hold the product larger and steadier",
+        "steering": null,
         "parallelism": 2,
         "keyframes": true
       },
@@ -1171,18 +1629,18 @@
         "balanceAfter": null,
         "floor": 90,
         "spent": null,
-        "seconds": 2,
+        "seconds": 1,
         "estimatedSpendUsd": 0,
         "runCostCapUsd": 2,
         "note": "spent is the account balance delta: it lags by a few seconds and includes any concurrent fal use on the account; estimatedSpendUsd is the per-call estimate used for the run cost cap"
       },
-      "duration_ms": 1697,
-      "at": "2026-12-16T16:27:06.774Z",
-      "prev": "5c35a90253cfd71f0d226e0d6a7c4d6fd4901e20ae6266562cf2a808893ff17e",
-      "hash": "6240d77e9ec5330cac15d6537a93d168ebcb7fdf4fdb5aec76a5b4982a01c2bd"
+      "duration_ms": 916,
+      "at": "2026-12-16T22:01:50.096Z",
+      "prev": "0b65097bf9bcdf2e693e5a22251d2f80f574637b74ef209c8fa3c7c29979c1c3",
+      "hash": "8ef215f93874cb2516ec60875f95c8e02306af56bd844dd68c1b8cd9ea6ae89e"
     },
     {
-      "id": "step-32",
+      "id": "step-47",
       "name": "policy:allow",
       "stage": "clips",
       "model": null,
@@ -1199,44 +1657,96 @@
         "warnings": []
       },
       "duration_ms": null,
-      "at": "2026-12-16T16:27:06.778Z",
-      "prev": "6240d77e9ec5330cac15d6537a93d168ebcb7fdf4fdb5aec76a5b4982a01c2bd",
-      "hash": "f9abe776cc5bb75a5ef522bcff68bb92c192b3f3224633a21d6861f1f3a26d4c"
+      "at": "2026-12-16T22:01:50.099Z",
+      "prev": "8ef215f93874cb2516ec60875f95c8e02306af56bd844dd68c1b8cd9ea6ae89e",
+      "hash": "cbe477e5f1d6468e0579089ac4bf46095230d82349d0c8d2bffb84e178065d7a"
     },
     {
-      "id": "step-33",
-      "name": "generate-clip:s2#3",
+      "id": "step-48",
+      "name": "keyframe:s2#3",
       "stage": "clips",
-      "model": "fal-ai/vidu/q3/image-to-video/turbo",
-      "requestId": "mock-mxqcfiki-996x",
+      "model": "fal-ai/nano-banana/edit",
+      "requestId": "mock-mxqodysg-wke",
       "inputs": {
         "sceneId": "s2",
         "attempt": 3,
-        "steering": "hold the product larger and steadier",
+        "steering": null,
         "aspectRatio": "9:16",
         "seconds": 5,
         "resolution": "480p",
         "keyframesOnly": false
       },
-      "prompt": "hold the product larger and steadier. This is the required change from the previous attempt. Close-up of hot water poured in a slow spiral onto ground coffee in a ceramic pour-over dripper, the coffee bed blooms and bubbles, steam rising, golden backlight. Style: cinematic macro photography, warm golden morning light, shallow depth of field, 35mm film grain. Continuity: Warm, slow, tactile. No faces. Let steam and light carry it. Text short and confident. Keep the subject, framing and look of the start frame; smooth, natural motion. Single continuous take, no cuts. No captions, no garbled or fake text, no watermarks.",
+      "prompt": "cinematic still of Judge smoke kettle promo, payoff composition matching the opening look. Creative mode: World Collision. Use an original recognisable genre world; the product must cause, interrupt, enable or resolve the action. No exact copyrighted characters, scenes or celebrity likenesses. Audience objective: make the brand codes recognisable early and end on a brand-ownable peak image.. World anchor: the LAST reference image establishes the genre world (Foreground detail: a row of freshly sharpened wooden stakes points at camera across the lower frame, a great leafy oak and sunlit foliage behind. Cartoon siege preparation, absurdly serious.; mood: comic fortification, home-defence absurdity). Compose an original shot inside that world — same location grammar, lighting, palette, era and texture — not a copy of the reference frame's composition. The product naturally belongs the object the stakes are guarding, visible just behind the line: the treasure worth fortifying. Style: ugc-creator reveal; palette neutral; camera locked-off then push-in; pacing 2 shots of 5s. Continuity: consistent palette and camera language across 2 shots. Single cinematic still frame, sharp focus on the subject, professional composition, photoreal. No captions, no garbled or fake text, no watermarks.",
+      "tool_calls": [
+        {
+          "tool": "fal:fal-ai/nano-banana/edit",
+          "arguments": {
+            "prompt": "cinematic still of Judge smoke kettle promo, payoff composition matching the opening look. Creative mode: World Collision. Use an original recognisable genre world; the product must cause, interrupt, enable or resolve the action. No exact copyrighted characters, scenes or celebrity likenesses. Audience objective: make the brand codes recognisable early and end on a brand-ownable peak image.. World anchor: the LAST reference image establishes the genre world (Foreground detail: a row of freshly sharpened wooden stakes points at camera across the lower frame, a great leafy oak and sunlit foliage behind. Cartoon siege preparation, absurdly serious.; mood: comic fortification, home-defence absurdity). Compose an original shot inside that world — same location grammar, lighting, palette, era and texture — not a copy of the reference frame's composition. The product naturally belongs the object the stakes are guarding, visible just behind the line: the treasure worth fortifying. Style: ugc-creator reveal; palette neutral; camera locked-off then push-in; pacing 2 shots of 5s. Continuity: consistent palette and camera language across 2 shots. Single cinematic still frame, sharp focus on the subject, professional composition, photoreal. No captions, no garbled or fake text, no watermarks.",
+            "aspect_ratio": "9:16",
+            "num_images": 1,
+            "output_format": "png",
+            "image_urls": [
+              "world-anchor-big-buck-bunny-cartoon-009.jpg"
+            ]
+          },
+          "result": {
+            "requestId": "mock-mxqodysg-wke",
+            "status": "ok",
+            "url": "mock://keyframe-2.png",
+            "cost": 0,
+            "metrics": null,
+            "error": null,
+            "duration_ms": 250,
+            "submitOutcomeUnknown": false
+          }
+        }
+      ],
+      "outputs": {
+        "file": "clips/s2/3.keyframe.png",
+        "productImages": [],
+        "error": null,
+        "cost": 0,
+        "costEstimated": 0
+      },
+      "duration_ms": 250,
+      "at": "2026-12-16T22:01:50.444Z",
+      "prev": "cbe477e5f1d6468e0579089ac4bf46095230d82349d0c8d2bffb84e178065d7a",
+      "hash": "b18fcbd3b7949ef5c408244b9aa5ce1811e8cecb495fc3372282f500fa46e85f"
+    },
+    {
+      "id": "step-49",
+      "name": "generate-clip:s2#3",
+      "stage": "clips",
+      "model": "fal-ai/vidu/q3/image-to-video/turbo",
+      "requestId": "mock-mxqodz14-b79o",
+      "inputs": {
+        "sceneId": "s2",
+        "attempt": 3,
+        "steering": null,
+        "aspectRatio": "9:16",
+        "seconds": 5,
+        "resolution": "480p",
+        "keyframesOnly": false
+      },
+      "prompt": "Judge smoke kettle promo resolves the shot with a clear payoff moment for the viewer. Creative mode: World Collision. Use an original recognisable genre world; the product must cause, interrupt, enable or resolve the action. No exact copyrighted characters, scenes or celebrity likenesses. Audience objective: make the brand codes recognisable early and end on a brand-ownable peak image.. Style: ugc-creator reveal; palette neutral; camera locked-off then push-in; pacing 2 shots of 5s. Continuity: consistent palette and camera language across 2 shots. Keep the subject, framing and look of the start frame; smooth, natural motion. Single continuous take, no cuts. No captions, no garbled or fake text, no watermarks.",
       "tool_calls": [
         {
           "tool": "fal:fal-ai/vidu/q3/image-to-video/turbo",
           "arguments": {
-            "prompt": "hold the product larger and steadier. This is the required change from the previous attempt. Close-up of hot water poured in a slow spiral onto ground coffee in a ceramic pour-over dripper, the coffee bed blooms and bubbles, steam rising, golden backlight. Style: cinematic macro photography, warm golden morning light, shallow depth of field, 35mm film grain. Continuity: Warm, slow, tactile. No faces. Let steam and light carry it. Text short and confident. Keep the subject, framing and look of the start frame; smooth, natural motion. Single continuous take, no cuts. No captions, no garbled or fake text, no watermarks.",
+            "prompt": "Judge smoke kettle promo resolves the shot with a clear payoff moment for the viewer. Creative mode: World Collision. Use an original recognisable genre world; the product must cause, interrupt, enable or resolve the action. No exact copyrighted characters, scenes or celebrity likenesses. Audience objective: make the brand codes recognisable early and end on a brand-ownable peak image.. Style: ugc-creator reveal; palette neutral; camera locked-off then push-in; pacing 2 shots of 5s. Continuity: consistent palette and camera language across 2 shots. Keep the subject, framing and look of the start frame; smooth, natural motion. Single continuous take, no cuts. No captions, no garbled or fake text, no watermarks.",
             "duration": 5,
             "resolution": "540p",
             "audio": false,
-            "image_url": "mock://keyframe-1.png"
+            "image_url": "mock://keyframe-2.png"
           },
           "result": {
-            "requestId": "mock-mxqcfiki-996x",
+            "requestId": "mock-mxqodz14-b79o",
             "status": "ok",
-            "url": "mock://clip-2.mp4",
+            "url": "mock://clip-3.mp4",
             "cost": 0,
             "metrics": null,
             "error": null,
-            "duration_ms": 480,
+            "duration_ms": 201,
             "submitOutcomeUnknown": false
           }
         }
@@ -1245,27 +1755,27 @@
         "file": "clips/s2/3.mp4",
         "status": "generated",
         "mode": "image-to-video",
-        "keyframe": "clips/s2/2.keyframe.png",
-        "keyframeReused": true,
+        "keyframe": "clips/s2/3.keyframe.png",
+        "keyframeReused": false,
         "error": null,
         "durationSeconds": 5,
         "cost": 0,
         "notes": []
       },
-      "duration_ms": 480,
-      "at": "2026-12-16T16:27:08.336Z",
-      "prev": "f9abe776cc5bb75a5ef522bcff68bb92c192b3f3224633a21d6861f1f3a26d4c",
-      "hash": "8db220104df7c8ec356fcb2ce2b4636567e1a4f343c14a78269c059790bbbdf7"
+      "duration_ms": 201,
+      "at": "2026-12-16T22:01:50.920Z",
+      "prev": "b18fcbd3b7949ef5c408244b9aa5ce1811e8cecb495fc3372282f500fa46e85f",
+      "hash": "300b01665814fa7d68edd8185f02e0dfa533325d8caa9047efd11197e8063e69"
     },
     {
-      "id": "step-34",
+      "id": "step-50",
       "name": "generate-clips:summary",
       "stage": "clips",
       "model": "fal-ai/vidu/q3/text-to-video/turbo",
       "requestId": null,
       "inputs": {
         "scene": "s2",
-        "steering": "hold the product larger and steadier",
+        "steering": null,
         "parallelism": 2,
         "keyframes": true
       },
@@ -1285,18 +1795,18 @@
         "balanceAfter": null,
         "floor": 90,
         "spent": null,
-        "seconds": 2,
+        "seconds": 1,
         "estimatedSpendUsd": 0,
         "runCostCapUsd": 2,
         "note": "spent is the account balance delta: it lags by a few seconds and includes any concurrent fal use on the account; estimatedSpendUsd is the per-call estimate used for the run cost cap"
       },
-      "duration_ms": 1660,
-      "at": "2026-12-16T16:27:08.438Z",
-      "prev": "8db220104df7c8ec356fcb2ce2b4636567e1a4f343c14a78269c059790bbbdf7",
-      "hash": "a3306874248a3fcdc30ed116bc2cb684355c1d3524c98a27a6fd256e5a350552"
+      "duration_ms": 861,
+      "at": "2026-12-16T22:01:50.960Z",
+      "prev": "300b01665814fa7d68edd8185f02e0dfa533325d8caa9047efd11197e8063e69",
+      "hash": "595ea75fc722064c1517b75197f6b8a402b3965b7968272cd9dfb13822b279ad"
     },
     {
-      "id": "step-35",
+      "id": "step-51",
       "name": "clip-validation:clip",
       "stage": "clip_validation",
       "model": null,
@@ -1319,12 +1829,12 @@
         "unavailable": false
       },
       "duration_ms": null,
-      "at": "2026-12-16T16:27:08.568Z",
-      "prev": "a3306874248a3fcdc30ed116bc2cb684355c1d3524c98a27a6fd256e5a350552",
-      "hash": "715a047d32b8a10cc5f06b5ccc1c72fb6dc7e8d92e90a8112a87857a39b5cf2f"
+      "at": "2026-12-16T22:01:51.009Z",
+      "prev": "595ea75fc722064c1517b75197f6b8a402b3965b7968272cd9dfb13822b279ad",
+      "hash": "d40d9e62f97ada0f8d04a3adca76d79904e8cc891b01490cd5f8d3430ef46bac"
     },
     {
-      "id": "step-36",
+      "id": "step-52",
       "name": "accept-clips",
       "stage": "clip_validation",
       "model": null,
@@ -1336,41 +1846,523 @@
         "scenes": [
           {
             "sceneId": "s1",
-            "acceptedKeyframe": 3,
+            "acceptedKeyframe": 2,
             "keyframeScore": 90,
             "keyframePassed": true,
             "acceptedAttempt": 3,
-            "score": 90,
-            "passed": true,
+            "score": 20,
+            "passed": false,
             "attempts": 3
           },
           {
             "sceneId": "s2",
-            "acceptedKeyframe": 3,
+            "acceptedKeyframe": 2,
             "keyframeScore": 90,
             "keyframePassed": true,
             "acceptedAttempt": 3,
-            "score": 90,
-            "passed": true,
+            "score": 20,
+            "passed": false,
             "attempts": 3
           }
         ]
       },
       "duration_ms": null,
-      "at": "2026-12-16T16:27:08.573Z",
+      "at": "2026-12-16T22:01:51.014Z",
       "decision": "best-scoring attempt per scene",
-      "prev": "715a047d32b8a10cc5f06b5ccc1c72fb6dc7e8d92e90a8112a87857a39b5cf2f",
-      "hash": "7c0a556943eeec13cc3601b0d95ff022acb8bb766f03dd079c731a822fcc33b7"
+      "prev": "d40d9e62f97ada0f8d04a3adca76d79904e8cc891b01490cd5f8d3430ef46bac",
+      "hash": "3fb7bc6c701fbc07b5454f2faac4f8ec933b32cd5e947ce0c79f735a44bc49af"
     },
     {
-      "id": "step-37",
+      "id": "step-53",
       "name": "clip-validation:repair-round",
       "stage": "clip_validation",
       "model": null,
       "requestId": null,
       "inputs": {
         "round": 1,
-        "maxRetries": 1,
+        "maxRetries": 2,
+        "budget": {
+          "budgetMinutes": 6,
+          "elapsedMinutes": 0.1,
+          "remainingMinutes": 5.9,
+          "stopRetrying": false
+        }
+      },
+      "prompt": null,
+      "tool_calls": [],
+      "outputs": {
+        "failingBefore": [
+          {
+            "sceneId": "s1",
+            "attempt": 2,
+            "score": 15,
+            "passed": false
+          },
+          {
+            "sceneId": "s2",
+            "attempt": 2,
+            "score": 15,
+            "passed": false
+          }
+        ],
+        "repairs": [
+          {
+            "round": 1,
+            "beforeScore": 15,
+            "sceneId": "s1",
+            "fromAttempt": 2,
+            "route": "regen-seed",
+            "routeReason": "anatomy_or_object_slop is random generation noise; resample once before spending steering effort",
+            "escalate": false,
+            "worldFrame": null,
+            "steering": null,
+            "fallbackFrom": null
+          },
+          {
+            "round": 1,
+            "beforeScore": 15,
+            "sceneId": "s2",
+            "fromAttempt": 2,
+            "route": "regen-seed",
+            "routeReason": "anatomy_or_object_slop is random generation noise; resample once before spending steering effort",
+            "escalate": false,
+            "worldFrame": null,
+            "steering": null,
+            "fallbackFrom": null
+          }
+        ],
+        "acceptAfter": [
+          {
+            "sceneId": "s1",
+            "acceptedAttempt": 3,
+            "score": 20,
+            "passed": false
+          },
+          {
+            "sceneId": "s2",
+            "acceptedAttempt": 3,
+            "score": 20,
+            "passed": false
+          }
+        ]
+      },
+      "duration_ms": null,
+      "at": "2026-12-16T22:01:51.016Z",
+      "decision": "validation-driven clip retry",
+      "causal_shape": "validation failure → steering repair → regenerated attempt",
+      "prev": "3fb7bc6c701fbc07b5454f2faac4f8ec933b32cd5e947ce0c79f735a44bc49af",
+      "hash": "ba71a32f2d8500620af8a71e8ce77eed8d0b820147e61068f9bfc7219750a16d"
+    },
+    {
+      "id": "step-54",
+      "name": "policy:allow",
+      "stage": "clips",
+      "model": null,
+      "requestId": null,
+      "inputs": {
+        "action": "paid-generation",
+        "policyVersion": "production-policy/1"
+      },
+      "prompt": null,
+      "tool_calls": [],
+      "outputs": {
+        "allowed": true,
+        "errors": [],
+        "warnings": []
+      },
+      "duration_ms": null,
+      "at": "2026-12-16T22:01:51.020Z",
+      "prev": "ba71a32f2d8500620af8a71e8ce77eed8d0b820147e61068f9bfc7219750a16d",
+      "hash": "cb9514c5b37f84558f794fd326d81c823e2d7b8e614f0d07b5592513c5348d49"
+    },
+    {
+      "id": "step-55",
+      "name": "keyframe:s1#4",
+      "stage": "clips",
+      "model": "fal-ai/nano-banana/edit",
+      "requestId": "mock-mxqodzi1-fjme",
+      "inputs": {
+        "sceneId": "s1",
+        "attempt": 4,
+        "steering": "pick a calmer frame",
+        "aspectRatio": "9:16",
+        "seconds": 5,
+        "resolution": "480p",
+        "keyframesOnly": false
+      },
+      "prompt": "pick a calmer frame. This is the required change from the previous attempt. cinematic still of Judge smoke kettle promo, ugc-creator framing, reveal opening. Creative mode: World Collision. Use an original recognisable genre world; the product must cause, interrupt, enable or resolve the action. No exact copyrighted characters, scenes or celebrity likenesses. Audience objective: make the brand codes recognisable early and end on a brand-ownable peak image.. World anchor: the LAST reference image establishes the genre world (Full-body wide in blackness: the bald old man balances precariously with arms outstretched, each foot on a small floating copper-rimmed platform hovering in empty dark space, thin green light from the left. Ritualised, impossible circus of the machine world.; mood: absurd balance, ritual performance; era: timeless surreal machine-age). Compose an original shot inside that world — same location grammar, lighting, palette, era and texture — not a copy of the reference frame's composition. The product naturally belongs the object he reaches toward or holds while balancing: the thing worth performing the impossible for. Style: ugc-creator reveal; palette neutral; camera locked-off then push-in; pacing 2 shots of 5s. Continuity: consistent palette and camera language across 2 shots. Single cinematic still frame, sharp focus on the subject, professional composition, photoreal. No captions, no garbled or fake text, no watermarks.",
+      "tool_calls": [
+        {
+          "tool": "fal:fal-ai/nano-banana/edit",
+          "arguments": {
+            "prompt": "pick a calmer frame. This is the required change from the previous attempt. cinematic still of Judge smoke kettle promo, ugc-creator framing, reveal opening. Creative mode: World Collision. Use an original recognisable genre world; the product must cause, interrupt, enable or resolve the action. No exact copyrighted characters, scenes or celebrity likenesses. Audience objective: make the brand codes recognisable early and end on a brand-ownable peak image.. World anchor: the LAST reference image establishes the genre world (Full-body wide in blackness: the bald old man balances precariously with arms outstretched, each foot on a small floating copper-rimmed platform hovering in empty dark space, thin green light from the left. Ritualised, impossible circus of the machine world.; mood: absurd balance, ritual performance; era: timeless surreal machine-age). Compose an original shot inside that world — same location grammar, lighting, palette, era and texture — not a copy of the reference frame's composition. The product naturally belongs the object he reaches toward or holds while balancing: the thing worth performing the impossible for. Style: ugc-creator reveal; palette neutral; camera locked-off then push-in; pacing 2 shots of 5s. Continuity: consistent palette and camera language across 2 shots. Single cinematic still frame, sharp focus on the subject, professional composition, photoreal. No captions, no garbled or fake text, no watermarks.",
+            "aspect_ratio": "9:16",
+            "num_images": 1,
+            "output_format": "png",
+            "image_urls": [
+              "world-anchor-004.jpg"
+            ]
+          },
+          "result": {
+            "requestId": "mock-mxqodzi1-fjme",
+            "status": "ok",
+            "url": "mock://keyframe-1.png",
+            "cost": 0,
+            "metrics": null,
+            "error": null,
+            "duration_ms": 329,
+            "submitOutcomeUnknown": false
+          }
+        }
+      ],
+      "outputs": {
+        "file": "clips/s1/4.keyframe.png",
+        "productImages": [],
+        "error": null,
+        "cost": 0,
+        "costEstimated": 0
+      },
+      "duration_ms": 329,
+      "at": "2026-12-16T22:01:51.459Z",
+      "prev": "cb9514c5b37f84558f794fd326d81c823e2d7b8e614f0d07b5592513c5348d49",
+      "hash": "6958500c9cb192717a2e955aac8ec0c89e6facfc2b484fa920aa6462e3af6fc5"
+    },
+    {
+      "id": "step-56",
+      "name": "generate-clip:s1#4",
+      "stage": "clips",
+      "model": "fal-ai/vidu/q3/image-to-video/turbo",
+      "requestId": "mock-mxqodztb-k4v8",
+      "inputs": {
+        "sceneId": "s1",
+        "attempt": 4,
+        "steering": "pick a calmer frame",
+        "aspectRatio": "9:16",
+        "seconds": 5,
+        "resolution": "480p",
+        "keyframesOnly": false
+      },
+      "prompt": "pick a calmer frame. This is the required change from the previous attempt. Judge smoke kettle promo enters frame with a decisive physical action. Creative mode: World Collision. Use an original recognisable genre world; the product must cause, interrupt, enable or resolve the action. No exact copyrighted characters, scenes or celebrity likenesses. Audience objective: make the brand codes recognisable early and end on a brand-ownable peak image.. Style: ugc-creator reveal; palette neutral; camera locked-off then push-in; pacing 2 shots of 5s. Continuity: consistent palette and camera language across 2 shots. Keep the subject, framing and look of the start frame; smooth, natural motion. Single continuous take, no cuts. No captions, no garbled or fake text, no watermarks.",
+      "tool_calls": [
+        {
+          "tool": "fal:fal-ai/vidu/q3/image-to-video/turbo",
+          "arguments": {
+            "prompt": "pick a calmer frame. This is the required change from the previous attempt. Judge smoke kettle promo enters frame with a decisive physical action. Creative mode: World Collision. Use an original recognisable genre world; the product must cause, interrupt, enable or resolve the action. No exact copyrighted characters, scenes or celebrity likenesses. Audience objective: make the brand codes recognisable early and end on a brand-ownable peak image.. Style: ugc-creator reveal; palette neutral; camera locked-off then push-in; pacing 2 shots of 5s. Continuity: consistent palette and camera language across 2 shots. Keep the subject, framing and look of the start frame; smooth, natural motion. Single continuous take, no cuts. No captions, no garbled or fake text, no watermarks.",
+            "duration": 5,
+            "resolution": "540p",
+            "audio": false,
+            "image_url": "mock://keyframe-1.png"
+          },
+          "result": {
+            "requestId": "mock-mxqodztb-k4v8",
+            "status": "ok",
+            "url": "mock://clip-2.mp4",
+            "cost": 0,
+            "metrics": null,
+            "error": null,
+            "duration_ms": 349,
+            "submitOutcomeUnknown": false
+          }
+        }
+      ],
+      "outputs": {
+        "file": "clips/s1/4.mp4",
+        "status": "generated",
+        "mode": "image-to-video",
+        "keyframe": "clips/s1/4.keyframe.png",
+        "keyframeReused": false,
+        "error": null,
+        "durationSeconds": 5,
+        "cost": 0,
+        "notes": []
+      },
+      "duration_ms": 349,
+      "at": "2026-12-16T22:01:52.091Z",
+      "prev": "6958500c9cb192717a2e955aac8ec0c89e6facfc2b484fa920aa6462e3af6fc5",
+      "hash": "22c596115dfaddb445e6282b78174ea396971fac843d831706740ce6b2a0471f"
+    },
+    {
+      "id": "step-57",
+      "name": "generate-clips:summary",
+      "stage": "clips",
+      "model": "fal-ai/vidu/q3/text-to-video/turbo",
+      "requestId": null,
+      "inputs": {
+        "scene": "s1",
+        "steering": "pick a calmer frame",
+        "parallelism": 2,
+        "keyframes": true
+      },
+      "prompt": null,
+      "tool_calls": [],
+      "outputs": {
+        "model": "fal-ai/vidu/q3/text-to-video/turbo",
+        "imageModel": "fal-ai/flux/schnell",
+        "productImages": [],
+        "keyframesOnly": false,
+        "scenes": 1,
+        "produced": 1,
+        "failed": 0,
+        "stopped": null,
+        "clipTimeoutSeconds": 240,
+        "balanceBefore": null,
+        "balanceAfter": null,
+        "floor": 90,
+        "spent": null,
+        "seconds": 1,
+        "estimatedSpendUsd": 0,
+        "runCostCapUsd": 2,
+        "note": "spent is the account balance delta: it lags by a few seconds and includes any concurrent fal use on the account; estimatedSpendUsd is the per-call estimate used for the run cost cap"
+      },
+      "duration_ms": 1112,
+      "at": "2026-12-16T22:01:52.132Z",
+      "prev": "22c596115dfaddb445e6282b78174ea396971fac843d831706740ce6b2a0471f",
+      "hash": "80eb4da0a41ca684da35acc50d8411b755134c75479462186ce46a89a5a26e49"
+    },
+    {
+      "id": "step-58",
+      "name": "policy:allow",
+      "stage": "clips",
+      "model": null,
+      "requestId": null,
+      "inputs": {
+        "action": "paid-generation",
+        "policyVersion": "production-policy/1"
+      },
+      "prompt": null,
+      "tool_calls": [],
+      "outputs": {
+        "allowed": true,
+        "errors": [],
+        "warnings": []
+      },
+      "duration_ms": null,
+      "at": "2026-12-16T22:01:52.135Z",
+      "prev": "80eb4da0a41ca684da35acc50d8411b755134c75479462186ce46a89a5a26e49",
+      "hash": "80369a1c2057f77c5086b1432b7026ce902040183c50b2b770abde66d957e336"
+    },
+    {
+      "id": "step-59",
+      "name": "keyframe:s2#4",
+      "stage": "clips",
+      "model": "fal-ai/nano-banana/edit",
+      "requestId": "mock-mxqoe0cy-iedv",
+      "inputs": {
+        "sceneId": "s2",
+        "attempt": 4,
+        "steering": "pick a calmer frame",
+        "aspectRatio": "9:16",
+        "seconds": 5,
+        "resolution": "480p",
+        "keyframesOnly": false
+      },
+      "prompt": "pick a calmer frame. This is the required change from the previous attempt. cinematic still of Judge smoke kettle promo, payoff composition matching the opening look. Creative mode: World Collision. Use an original recognisable genre world; the product must cause, interrupt, enable or resolve the action. No exact copyrighted characters, scenes or celebrity likenesses. Audience objective: make the brand codes recognisable early and end on a brand-ownable peak image.. World anchor: the LAST reference image establishes the genre world (Full-body wide in blackness: the bald old man balances precariously with arms outstretched, each foot on a small floating copper-rimmed platform hovering in empty dark space, thin green light from the left. Ritualised, impossible circus of the machine world.; mood: absurd balance, ritual performance; era: timeless surreal machine-age). Compose an original shot inside that world — same location grammar, lighting, palette, era and texture — not a copy of the reference frame's composition. The product naturally belongs the object he reaches toward or holds while balancing: the thing worth performing the impossible for. Style: ugc-creator reveal; palette neutral; camera locked-off then push-in; pacing 2 shots of 5s. Continuity: consistent palette and camera language across 2 shots. Single cinematic still frame, sharp focus on the subject, professional composition, photoreal. No captions, no garbled or fake text, no watermarks.",
+      "tool_calls": [
+        {
+          "tool": "fal:fal-ai/nano-banana/edit",
+          "arguments": {
+            "prompt": "pick a calmer frame. This is the required change from the previous attempt. cinematic still of Judge smoke kettle promo, payoff composition matching the opening look. Creative mode: World Collision. Use an original recognisable genre world; the product must cause, interrupt, enable or resolve the action. No exact copyrighted characters, scenes or celebrity likenesses. Audience objective: make the brand codes recognisable early and end on a brand-ownable peak image.. World anchor: the LAST reference image establishes the genre world (Full-body wide in blackness: the bald old man balances precariously with arms outstretched, each foot on a small floating copper-rimmed platform hovering in empty dark space, thin green light from the left. Ritualised, impossible circus of the machine world.; mood: absurd balance, ritual performance; era: timeless surreal machine-age). Compose an original shot inside that world — same location grammar, lighting, palette, era and texture — not a copy of the reference frame's composition. The product naturally belongs the object he reaches toward or holds while balancing: the thing worth performing the impossible for. Style: ugc-creator reveal; palette neutral; camera locked-off then push-in; pacing 2 shots of 5s. Continuity: consistent palette and camera language across 2 shots. Single cinematic still frame, sharp focus on the subject, professional composition, photoreal. No captions, no garbled or fake text, no watermarks.",
+            "aspect_ratio": "9:16",
+            "num_images": 1,
+            "output_format": "png",
+            "image_urls": [
+              "world-anchor-004.jpg"
+            ]
+          },
+          "result": {
+            "requestId": "mock-mxqoe0cy-iedv",
+            "status": "ok",
+            "url": "mock://keyframe-3.png",
+            "cost": 0,
+            "metrics": null,
+            "error": null,
+            "duration_ms": 498,
+            "submitOutcomeUnknown": false
+          }
+        }
+      ],
+      "outputs": {
+        "file": "clips/s2/4.keyframe.png",
+        "productImages": [],
+        "error": null,
+        "cost": 0,
+        "costEstimated": 0
+      },
+      "duration_ms": 498,
+      "at": "2026-12-16T22:01:52.737Z",
+      "prev": "80369a1c2057f77c5086b1432b7026ce902040183c50b2b770abde66d957e336",
+      "hash": "7ff627245b50349a620d55e8bfa64622b7155432c7615980657086a5abf66ffb"
+    },
+    {
+      "id": "step-60",
+      "name": "generate-clip:s2#4",
+      "stage": "clips",
+      "model": "fal-ai/vidu/q3/image-to-video/turbo",
+      "requestId": "mock-mxqoe0sq-2yn5",
+      "inputs": {
+        "sceneId": "s2",
+        "attempt": 4,
+        "steering": "pick a calmer frame",
+        "aspectRatio": "9:16",
+        "seconds": 5,
+        "resolution": "480p",
+        "keyframesOnly": false
+      },
+      "prompt": "pick a calmer frame. This is the required change from the previous attempt. Judge smoke kettle promo resolves the shot with a clear payoff moment for the viewer. Creative mode: World Collision. Use an original recognisable genre world; the product must cause, interrupt, enable or resolve the action. No exact copyrighted characters, scenes or celebrity likenesses. Audience objective: make the brand codes recognisable early and end on a brand-ownable peak image.. Style: ugc-creator reveal; palette neutral; camera locked-off then push-in; pacing 2 shots of 5s. Continuity: consistent palette and camera language across 2 shots. Keep the subject, framing and look of the start frame; smooth, natural motion. Single continuous take, no cuts. No captions, no garbled or fake text, no watermarks.",
+      "tool_calls": [
+        {
+          "tool": "fal:fal-ai/vidu/q3/image-to-video/turbo",
+          "arguments": {
+            "prompt": "pick a calmer frame. This is the required change from the previous attempt. Judge smoke kettle promo resolves the shot with a clear payoff moment for the viewer. Creative mode: World Collision. Use an original recognisable genre world; the product must cause, interrupt, enable or resolve the action. No exact copyrighted characters, scenes or celebrity likenesses. Audience objective: make the brand codes recognisable early and end on a brand-ownable peak image.. Style: ugc-creator reveal; palette neutral; camera locked-off then push-in; pacing 2 shots of 5s. Continuity: consistent palette and camera language across 2 shots. Keep the subject, framing and look of the start frame; smooth, natural motion. Single continuous take, no cuts. No captions, no garbled or fake text, no watermarks.",
+            "duration": 5,
+            "resolution": "540p",
+            "audio": false,
+            "image_url": "mock://keyframe-3.png"
+          },
+          "result": {
+            "requestId": "mock-mxqoe0sq-2yn5",
+            "status": "ok",
+            "url": "mock://clip-1.mp4",
+            "cost": 0,
+            "metrics": null,
+            "error": null,
+            "duration_ms": 431,
+            "submitOutcomeUnknown": false
+          }
+        }
+      ],
+      "outputs": {
+        "file": "clips/s2/4.mp4",
+        "status": "generated",
+        "mode": "image-to-video",
+        "keyframe": "clips/s2/4.keyframe.png",
+        "keyframeReused": false,
+        "error": null,
+        "durationSeconds": 5,
+        "cost": 0,
+        "notes": []
+      },
+      "duration_ms": 431,
+      "at": "2026-12-16T22:01:53.454Z",
+      "prev": "7ff627245b50349a620d55e8bfa64622b7155432c7615980657086a5abf66ffb",
+      "hash": "067d1a00521dde219336c7adbc8c404b328ba4e0e65fd29d15eb9342427c864c"
+    },
+    {
+      "id": "step-61",
+      "name": "generate-clips:summary",
+      "stage": "clips",
+      "model": "fal-ai/vidu/q3/text-to-video/turbo",
+      "requestId": null,
+      "inputs": {
+        "scene": "s2",
+        "steering": "pick a calmer frame",
+        "parallelism": 2,
+        "keyframes": true
+      },
+      "prompt": null,
+      "tool_calls": [],
+      "outputs": {
+        "model": "fal-ai/vidu/q3/text-to-video/turbo",
+        "imageModel": "fal-ai/flux/schnell",
+        "productImages": [],
+        "keyframesOnly": false,
+        "scenes": 1,
+        "produced": 1,
+        "failed": 0,
+        "stopped": null,
+        "clipTimeoutSeconds": 240,
+        "balanceBefore": null,
+        "balanceAfter": null,
+        "floor": 90,
+        "spent": null,
+        "seconds": 1,
+        "estimatedSpendUsd": 0,
+        "runCostCapUsd": 2,
+        "note": "spent is the account balance delta: it lags by a few seconds and includes any concurrent fal use on the account; estimatedSpendUsd is the per-call estimate used for the run cost cap"
+      },
+      "duration_ms": 1359,
+      "at": "2026-12-16T22:01:53.495Z",
+      "prev": "067d1a00521dde219336c7adbc8c404b328ba4e0e65fd29d15eb9342427c864c",
+      "hash": "d01ae43d5a03d1f21c5bf6b0ef42aacac6709d9e07a0bb9ebd8662ce3b40d869"
+    },
+    {
+      "id": "step-62",
+      "name": "clip-validation:clip",
+      "stage": "clip_validation",
+      "model": null,
+      "requestId": null,
+      "inputs": {
+        "phase": "clip",
+        "commandConfigured": true
+      },
+      "prompt": null,
+      "tool_calls": [],
+      "outputs": {
+        "error": null,
+        "unavailableWritten": [],
+        "workerFilesPresent": [
+          "clips/s1/2.validation.json",
+          "clips/s1/3.validation.json",
+          "clips/s1/4.validation.json",
+          "clips/s2/2.validation.json",
+          "clips/s2/3.validation.json",
+          "clips/s2/4.validation.json"
+        ],
+        "unavailable": false
+      },
+      "duration_ms": null,
+      "at": "2026-12-16T22:01:53.544Z",
+      "prev": "d01ae43d5a03d1f21c5bf6b0ef42aacac6709d9e07a0bb9ebd8662ce3b40d869",
+      "hash": "da11a69f239170aef9a40ce8fd678447aea36fd213e7ff03df31747da453a612"
+    },
+    {
+      "id": "step-63",
+      "name": "accept-clips",
+      "stage": "clip_validation",
+      "model": null,
+      "requestId": null,
+      "inputs": {},
+      "prompt": null,
+      "tool_calls": [],
+      "outputs": {
+        "scenes": [
+          {
+            "sceneId": "s1",
+            "acceptedKeyframe": 2,
+            "keyframeScore": 90,
+            "keyframePassed": true,
+            "acceptedAttempt": 4,
+            "score": 90,
+            "passed": true,
+            "attempts": 4
+          },
+          {
+            "sceneId": "s2",
+            "acceptedKeyframe": 2,
+            "keyframeScore": 90,
+            "keyframePassed": true,
+            "acceptedAttempt": 4,
+            "score": 90,
+            "passed": true,
+            "attempts": 4
+          }
+        ]
+      },
+      "duration_ms": null,
+      "at": "2026-12-16T22:01:53.549Z",
+      "decision": "best-scoring attempt per scene",
+      "prev": "da11a69f239170aef9a40ce8fd678447aea36fd213e7ff03df31747da453a612",
+      "hash": "640ff33af3f5e43a1dc7ec89d85801b4aaebc6f29d72ef36c3e5a215539c961e"
+    },
+    {
+      "id": "step-64",
+      "name": "clip-validation:repair-round",
+      "stage": "clip_validation",
+      "model": null,
+      "requestId": null,
+      "inputs": {
+        "round": 2,
+        "maxRetries": 2,
         "budget": {
           "budgetMinutes": 6,
           "elapsedMinutes": 0.2,
@@ -1384,63 +2376,87 @@
         "failingBefore": [
           {
             "sceneId": "s1",
-            "attempt": 2,
-            "score": 10,
+            "attempt": 3,
+            "score": 20,
             "passed": false
           },
           {
             "sceneId": "s2",
-            "attempt": 2,
-            "score": 10,
+            "attempt": 3,
+            "score": 20,
             "passed": false
           }
         ],
         "repairs": [
           {
-            "round": 1,
+            "round": 2,
+            "beforeScore": 20,
             "sceneId": "s1",
-            "fromAttempt": 2,
-            "steering": "hold the product larger and steadier",
-            "beforeScore": 10
+            "fromAttempt": 3,
+            "route": "re-pick",
+            "routeReason": "gate failure (world_collision.ip_safe) means this anchor frame is wrong for the brief, not merely under-directed",
+            "escalate": false,
+            "worldFrame": {
+              "id": "elephants-dream-surreal/004",
+              "file": "worlds/elephants-dream-surreal/frames/004.jpg",
+              "world": "elephants-dream-surreal",
+              "productSlot": "the object he reaches toward or holds while balancing: the thing worth performing the impossible for",
+              "mood": "absurd balance, ritual performance",
+              "description": "Full-body wide in blackness: the bald old man balances precariously with arms outstretched, each foot on a small floating copper-rimmed platform hovering in empty dark space, thin green light from the left. Ritualised, impossible circus of the machine world."
+            },
+            "steering": "pick a calmer frame",
+            "fallbackFrom": null
           },
           {
-            "round": 1,
+            "round": 2,
+            "beforeScore": 20,
             "sceneId": "s2",
-            "fromAttempt": 2,
-            "steering": "hold the product larger and steadier",
-            "beforeScore": 10
+            "fromAttempt": 3,
+            "route": "re-pick",
+            "routeReason": "gate failure (world_collision.ip_safe) means this anchor frame is wrong for the brief, not merely under-directed",
+            "escalate": false,
+            "worldFrame": {
+              "id": "elephants-dream-surreal/004",
+              "file": "worlds/elephants-dream-surreal/frames/004.jpg",
+              "world": "elephants-dream-surreal",
+              "productSlot": "the object he reaches toward or holds while balancing: the thing worth performing the impossible for",
+              "mood": "absurd balance, ritual performance",
+              "description": "Full-body wide in blackness: the bald old man balances precariously with arms outstretched, each foot on a small floating copper-rimmed platform hovering in empty dark space, thin green light from the left. Ritualised, impossible circus of the machine world."
+            },
+            "steering": "pick a calmer frame",
+            "fallbackFrom": null
           }
         ],
         "acceptAfter": [
           {
             "sceneId": "s1",
-            "acceptedAttempt": 3,
+            "acceptedAttempt": 4,
             "score": 90,
             "passed": true
           },
           {
             "sceneId": "s2",
-            "acceptedAttempt": 3,
+            "acceptedAttempt": 4,
             "score": 90,
             "passed": true
           }
         ]
       },
       "duration_ms": null,
-      "at": "2026-12-16T16:27:08.578Z",
+      "at": "2026-12-16T22:01:53.551Z",
       "decision": "validation-driven clip retry",
       "causal_shape": "validation failure → steering repair → regenerated attempt",
-      "prev": "7c0a556943eeec13cc3601b0d95ff022acb8bb766f03dd079c731a822fcc33b7",
-      "hash": "563d24ecc486edf3e250113a83a53a60e411cba75c38c09e87cc8ad2d69d0a03"
+      "prev": "640ff33af3f5e43a1dc7ec89d85801b4aaebc6f29d72ef36c3e5a215539c961e",
+      "hash": "6c18f2323c1cdb4f4a570cdb363b4d88d0a2e0e64a06c1765cbef8f0d70f733e"
     },
     {
-      "id": "step-38",
+      "id": "step-65",
       "name": "runner:step-done",
       "stage": "clips",
       "model": null,
       "requestId": null,
       "inputs": {
-        "runner": "production",
+        "runner": "full-pipeline",
         "step": "animate-clips"
       },
       "prompt": null,
@@ -1450,33 +2466,33 @@
         "note": "animate accepted keyframes into scene clips"
       },
       "duration_ms": null,
-      "at": "2026-12-16T16:27:08.597Z",
-      "prev": "563d24ecc486edf3e250113a83a53a60e411cba75c38c09e87cc8ad2d69d0a03",
-      "hash": "4fff6a2924d1a7cb58129fa53716ccebfc0555c6e52d11254ed03c7828f8156c"
+      "at": "2026-12-16T22:01:53.560Z",
+      "prev": "6c18f2323c1cdb4f4a570cdb363b4d88d0a2e0e64a06c1765cbef8f0d70f733e",
+      "hash": "eed8aaa1077d76accecd9921490a87621e15b6641739fbaa84ed0e9414c1005a"
     },
     {
-      "id": "step-39",
+      "id": "step-66",
       "name": "runner:step-start",
       "stage": "composition",
       "model": null,
       "requestId": null,
       "inputs": {
-        "runner": "production",
+        "runner": "full-pipeline",
         "step": "compose"
       },
       "prompt": null,
       "tool_calls": [],
       "outputs": {
-        "pid": 13957,
+        "pid": 66839,
         "stateStatus": "running"
       },
       "duration_ms": null,
-      "at": "2026-12-16T16:27:08.600Z",
-      "prev": "4fff6a2924d1a7cb58129fa53716ccebfc0555c6e52d11254ed03c7828f8156c",
-      "hash": "77f23474f12e571a0526940bf394e7ab7b0bbfef8d6710d6a0f4bd6441049d4a"
+      "at": "2026-12-16T22:01:53.563Z",
+      "prev": "eed8aaa1077d76accecd9921490a87621e15b6641739fbaa84ed0e9414c1005a",
+      "hash": "9b4fc78dfb9ed2397b09da8a57b14a58d26047e429d2df515cf57800424002da"
     },
     {
-      "id": "step-40",
+      "id": "step-67",
       "name": "compose:comp-1",
       "stage": "composition",
       "model": null,
@@ -1485,28 +2501,28 @@
         "clips": [
           {
             "sceneId": "s1",
-            "attempt": 3,
-            "file": "clips/s1/3.mp4"
+            "attempt": 4,
+            "file": "clips/s1/4.mp4"
           },
           {
             "sceneId": "s2",
-            "attempt": 3,
-            "file": "clips/s2/3.mp4"
+            "attempt": 4,
+            "file": "clips/s2/4.mp4"
           }
         ],
         "aspectRatio": "9:16",
-        "width": 720,
-        "height": 1280,
+        "width": 1080,
+        "height": 1920,
         "fps": 30,
         "transitions": "cut",
         "endCardDissolve": 0.4,
         "onScreenText": [
-          "Roasted at dawn",
-          "Brewed slow",
+          "",
+          "",
           ""
         ],
         "audienceObjective": "remember_brand",
-        "creativeMode": "brandcraft",
+        "creativeMode": "world_collision",
         "structuralRules": {
           "brandCueBySeconds": 2,
           "hookBySeconds": 2,
@@ -1523,7 +2539,7 @@
         {
           "tool": "ffmpeg",
           "arguments": {
-            "command": "ffmpeg -i /var/folders/70/0d2zqmt917ng4z2hc30v8hvc0000gn/T/recliner-judge-mYBWGs/runs/judge-smoke/compositions/1/work/seg_0.mp4 -i /var/folders/70/0d2zqmt917ng4z2hc30v8hvc0000gn/T/recliner-judge-mYBWGs/runs/judge-smoke/compositions/1/work/seg_1.mp4 -i /var/folders/70/0d2zqmt917ng4z2hc30v8hvc0000gn/T/recliner-judge-mYBWGs/runs/judge-smoke/compositions/1/work/seg_2.mp4 -i /var/folders/70/0d2zqmt917ng4z2hc30v8hvc0000gn/T/recliner-judge-mYBWGs/runs/judge-smoke/compositions/1/bed.wav -filter_complex [0:v]settb=1/30000,setpts=PTS-STARTPTS,fps=30[s0];[1:v]settb=1/30000,setpts=PTS-STARTPTS,fps=30[s1];[2:v]settb=1/30000,setpts=PTS-STARTPTS,fps=30[s2];[s0][s1]concat=n=2:v=1:a=0,settb=1/30000,fps=30[x1];[x1][s2]xfade=transition=fade:duration=0.4:offset=9.967,settb=1/30000,fps=30[x2];[x2]fade=in:st=0:d=0.25,fade=out:st=11.400:d=0.5,format=yuv420p[v];[3:a]atrim=0:11.900,apad=whole_dur=11.900,aresample=48000[a] -map [v] -map [a] -c:a aac -b:a 192k -ar 48000 -ac 2 -c:v libx264 -preset medium -crf 19 -profile:v high -level 4.1 -pix_fmt yuv420p -r 30 -movflags +faststart -t 11.900 /var/folders/70/0d2zqmt917ng4z2hc30v8hvc0000gn/T/recliner-judge-mYBWGs/runs/judge-smoke/compositions/1/final.mp4"
+            "command": "ffmpeg -i /var/folders/70/0d2zqmt917ng4z2hc30v8hvc0000gn/T/recliner-judge-AVWtaO/runs/20261216-220144-judge-smoke/compositions/1/work/seg_0.mp4 -i /var/folders/70/0d2zqmt917ng4z2hc30v8hvc0000gn/T/recliner-judge-AVWtaO/runs/20261216-220144-judge-smoke/compositions/1/work/seg_1.mp4 -i /var/folders/70/0d2zqmt917ng4z2hc30v8hvc0000gn/T/recliner-judge-AVWtaO/runs/20261216-220144-judge-smoke/compositions/1/work/seg_2.mp4 -i /var/folders/70/0d2zqmt917ng4z2hc30v8hvc0000gn/T/recliner-judge-AVWtaO/runs/20261216-220144-judge-smoke/compositions/1/bed.wav -filter_complex [0:v]settb=1/30000,setpts=PTS-STARTPTS,fps=30[s0];[1:v]settb=1/30000,setpts=PTS-STARTPTS,fps=30[s1];[2:v]settb=1/30000,setpts=PTS-STARTPTS,fps=30[s2];[s0][s1]concat=n=2:v=1:a=0,settb=1/30000,fps=30[x1];[x1][s2]xfade=transition=fade:duration=0.4:offset=9.967,settb=1/30000,fps=30[x2];[x2]fade=in:st=0:d=0.25,fade=out:st=11.900:d=0.5,format=yuv420p[v];[3:a]atrim=0:12.400,apad=whole_dur=12.400,aresample=48000[a] -map [v] -map [a] -c:a aac -b:a 192k -ar 48000 -ac 2 -c:v libx264 -preset medium -crf 19 -profile:v high -level 4.1 -pix_fmt yuv420p -r 30 -movflags +faststart -t 12.400 /var/folders/70/0d2zqmt917ng4z2hc30v8hvc0000gn/T/recliner-judge-AVWtaO/runs/20261216-220144-judge-smoke/compositions/1/final.mp4"
           },
           "result": {
             "file": "compositions/1/final.mp4"
@@ -1533,44 +2549,46 @@
       "outputs": {
         "file": "compositions/1/final.mp4",
         "thumbnail": "compositions/1/thumb.jpg",
-        "durationSeconds": 11.9,
+        "durationSeconds": 12.4,
         "compositor": "ffmpeg",
         "endCard": {
-          "headline": "Dawn Roasters",
-          "subline": "Small-batch coffee, roasted at first light",
-          "seconds": 1.5,
+          "headline": "Judge smoke kettle promo",
+          "subline": "see it for yourself",
+          "seconds": 2,
           "visualMode": "final-frame",
-          "typography": "editorial",
-          "palette": [],
+          "typography": "native",
+          "palette": [
+            "neutral"
+          ],
           "background": {
             "mode": "final-frame",
-            "source": "clips/s2/3.mp4",
+            "source": "clips/s2/4.mp4",
             "at": 4.82
           }
         },
         "audio": {
           "present": true,
           "bed": "compositions/1/bed.wav",
-          "lufs": -14.2,
+          "lufs": -14.4,
           "truePeak": -1.4,
           "audible": true
         },
         "notes": [],
-        "audio_ms": 1665
+        "audio_ms": 939
       },
-      "duration_ms": 19576,
-      "at": "2026-12-16T16:27:28.184Z",
-      "prev": "77f23474f12e571a0526940bf394e7ab7b0bbfef8d6710d6a0f4bd6441049d4a",
-      "hash": "4557e3d86e9891f26ce77d410ce13a53dca6ff791927892cbdc82bba9dcbda48"
+      "duration_ms": 13050,
+      "at": "2026-12-16T22:02:06.617Z",
+      "prev": "9b4fc78dfb9ed2397b09da8a57b14a58d26047e429d2df515cf57800424002da",
+      "hash": "feb59c9478e89d063302319e30aee4c4646b84f13077b94e987c99219aa3d171"
     },
     {
-      "id": "step-41",
+      "id": "step-68",
       "name": "runner:step-done",
       "stage": "composition",
       "model": null,
       "requestId": null,
       "inputs": {
-        "runner": "production",
+        "runner": "full-pipeline",
         "step": "compose"
       },
       "prompt": null,
@@ -1580,33 +2598,33 @@
         "note": "compose accepted clips into a deliverable"
       },
       "duration_ms": null,
-      "at": "2026-12-16T16:27:28.188Z",
-      "prev": "4557e3d86e9891f26ce77d410ce13a53dca6ff791927892cbdc82bba9dcbda48",
-      "hash": "7ba51e5b803d0e7b04a92438cb1cbc7639290c8f463be19c4c5fa922c407ada9"
+      "at": "2026-12-16T22:02:06.626Z",
+      "prev": "feb59c9478e89d063302319e30aee4c4646b84f13077b94e987c99219aa3d171",
+      "hash": "f504468a36f13c18607aa3f476421c036b77195d9790dd8bc7d3802e76b19c69"
     },
     {
-      "id": "step-42",
+      "id": "step-69",
       "name": "runner:step-start",
       "stage": "final_validation",
       "model": null,
       "requestId": null,
       "inputs": {
-        "runner": "production",
+        "runner": "full-pipeline",
         "step": "technical-validation"
       },
       "prompt": null,
       "tool_calls": [],
       "outputs": {
-        "pid": 13957,
+        "pid": 66839,
         "stateStatus": "running"
       },
       "duration_ms": null,
-      "at": "2026-12-16T16:27:28.191Z",
-      "prev": "7ba51e5b803d0e7b04a92438cb1cbc7639290c8f463be19c4c5fa922c407ada9",
-      "hash": "dfc4a76dfced8e0e53362ca238e68ed75ee058baec5ba5dc15ff049823eb9476"
+      "at": "2026-12-16T22:02:06.629Z",
+      "prev": "f504468a36f13c18607aa3f476421c036b77195d9790dd8bc7d3802e76b19c69",
+      "hash": "15c88f818cf8bc98cf6aa5318681373a340bcf05e3414d35de7896e4484a7416"
     },
     {
-      "id": "step-43",
+      "id": "step-70",
       "name": "validate-output:comp-1",
       "stage": "final_validation",
       "model": null,
@@ -1614,15 +2632,15 @@
       "inputs": {
         "file": "compositions/1/final.mp4",
         "mode": "video-only",
-        "sourceBrief": "/var/folders/70/0d2zqmt917ng4z2hc30v8hvc0000gn/T/recliner-judge-mYBWGs/runs/judge-smoke/brief.json",
-        "targetDurationSeconds": 10
+        "sourceBrief": "/var/folders/70/0d2zqmt917ng4z2hc30v8hvc0000gn/T/recliner-judge-AVWtaO/judge-smoke.md",
+        "targetDurationSeconds": 12
       },
       "prompt": null,
       "tool_calls": [
         {
           "tool": "validation.run",
           "arguments": {
-            "command": "python3 -m validation.run /var/folders/70/0d2zqmt917ng4z2hc30v8hvc0000gn/T/recliner-judge-mYBWGs/runs/judge-smoke/compositions/1 --video /var/folders/70/0d2zqmt917ng4z2hc30v8hvc0000gn/T/recliner-judge-mYBWGs/runs/judge-smoke/compositions/1/final.mp4 --write /var/folders/70/0d2zqmt917ng4z2hc30v8hvc0000gn/T/recliner-judge-mYBWGs/runs/judge-smoke/compositions/1/validation_report.json --repair-write /var/folders/70/0d2zqmt917ng4z2hc30v8hvc0000gn/T/recliner-judge-mYBWGs/runs/judge-smoke/compositions/1/repair_plan.json --contact-sheet /var/folders/70/0d2zqmt917ng4z2hc30v8hvc0000gn/T/recliner-judge-mYBWGs/runs/judge-smoke/compositions/1/contact-sheet.png --video-only --source-brief /var/folders/70/0d2zqmt917ng4z2hc30v8hvc0000gn/T/recliner-judge-mYBWGs/runs/judge-smoke/brief.json --duration-min 9 --duration-max 12.5"
+            "command": "python3 -m validation.run /var/folders/70/0d2zqmt917ng4z2hc30v8hvc0000gn/T/recliner-judge-AVWtaO/runs/20261216-220144-judge-smoke/compositions/1 --video /var/folders/70/0d2zqmt917ng4z2hc30v8hvc0000gn/T/recliner-judge-AVWtaO/runs/20261216-220144-judge-smoke/compositions/1/final.mp4 --write /var/folders/70/0d2zqmt917ng4z2hc30v8hvc0000gn/T/recliner-judge-AVWtaO/runs/20261216-220144-judge-smoke/compositions/1/validation_report.json --repair-write /var/folders/70/0d2zqmt917ng4z2hc30v8hvc0000gn/T/recliner-judge-AVWtaO/runs/20261216-220144-judge-smoke/compositions/1/repair_plan.json --contact-sheet /var/folders/70/0d2zqmt917ng4z2hc30v8hvc0000gn/T/recliner-judge-AVWtaO/runs/20261216-220144-judge-smoke/compositions/1/contact-sheet.png --video-only --source-brief /var/folders/70/0d2zqmt917ng4z2hc30v8hvc0000gn/T/recliner-judge-AVWtaO/judge-smoke.md --duration-min 10.8 --duration-max 15.2"
           },
           "result": {
             "ok": true,
@@ -1644,19 +2662,19 @@
           "scene validation skipped: video-only mode"
         ]
       },
-      "duration_ms": 2219,
-      "at": "2026-12-16T16:27:30.412Z",
-      "prev": "dfc4a76dfced8e0e53362ca238e68ed75ee058baec5ba5dc15ff049823eb9476",
-      "hash": "1ac88d438f4d58b82a90f2c11ae4116191cfb34c998014cddad7e4a8c6bc194c"
+      "duration_ms": 1421,
+      "at": "2026-12-16T22:02:08.053Z",
+      "prev": "15c88f818cf8bc98cf6aa5318681373a340bcf05e3414d35de7896e4484a7416",
+      "hash": "31154068bbc45f0daf94c80f23a9d397143eb4439985236cdd5be39a9fe7d538"
     },
     {
-      "id": "step-44",
+      "id": "step-71",
       "name": "runner:step-done",
       "stage": "final_validation",
       "model": null,
       "requestId": null,
       "inputs": {
-        "runner": "production",
+        "runner": "full-pipeline",
         "step": "technical-validation"
       },
       "prompt": null,
@@ -1666,39 +2684,39 @@
         "note": "deterministic ffmpeg/audio QA"
       },
       "duration_ms": null,
-      "at": "2026-12-16T16:27:30.416Z",
-      "prev": "1ac88d438f4d58b82a90f2c11ae4116191cfb34c998014cddad7e4a8c6bc194c",
-      "hash": "8a9728d447b324d4ccd1bc05fca9c834ff26f630774b44bca871fa9e04eb37ac"
+      "at": "2026-12-16T22:02:08.057Z",
+      "prev": "31154068bbc45f0daf94c80f23a9d397143eb4439985236cdd5be39a9fe7d538",
+      "hash": "2ea8d22b188a4a6a5c5c8521e1c3162b67a8b2fa5615f01c56a715680664e4bc"
     },
     {
-      "id": "step-45",
+      "id": "step-72",
       "name": "runner:step-start",
       "stage": "final_validation",
       "model": null,
       "requestId": null,
       "inputs": {
-        "runner": "production",
+        "runner": "full-pipeline",
         "step": "creative-validation"
       },
       "prompt": null,
       "tool_calls": [],
       "outputs": {
-        "pid": 13957,
+        "pid": 66839,
         "stateStatus": "running"
       },
       "duration_ms": null,
-      "at": "2026-12-16T16:27:30.418Z",
-      "prev": "8a9728d447b324d4ccd1bc05fca9c834ff26f630774b44bca871fa9e04eb37ac",
-      "hash": "b743116edd6974d45a007efadd368a80c3d3362cf5a670e1107924c9946c64e2"
+      "at": "2026-12-16T22:02:08.060Z",
+      "prev": "2ea8d22b188a4a6a5c5c8521e1c3162b67a8b2fa5615f01c56a715680664e4bc",
+      "hash": "920ee5547f27696e8eee392d64201e7742e5d6964cc6ca13236557bf96620ec3"
     },
     {
-      "id": "step-46",
+      "id": "step-73",
       "name": "runner:step-done",
       "stage": "final_validation",
       "model": null,
       "requestId": null,
       "inputs": {
-        "runner": "production",
+        "runner": "full-pipeline",
         "step": "creative-validation"
       },
       "prompt": null,
@@ -1708,33 +2726,33 @@
         "note": "creative final review or an explicitly labelled unavailable fallback"
       },
       "duration_ms": null,
-      "at": "2026-12-16T16:27:30.515Z",
-      "prev": "b743116edd6974d45a007efadd368a80c3d3362cf5a670e1107924c9946c64e2",
-      "hash": "3c01a0a69e91c70765daccceb915063a335ff515387056c4c85fc5035bea906b"
+      "at": "2026-12-16T22:02:08.111Z",
+      "prev": "920ee5547f27696e8eee392d64201e7742e5d6964cc6ca13236557bf96620ec3",
+      "hash": "41e649b513783ea0ca1b13a5fb306a871bf2318a01d95759d2a735244f8bc1c4"
     },
     {
-      "id": "step-47",
+      "id": "step-74",
       "name": "runner:step-start",
       "stage": "final_validation",
       "model": null,
       "requestId": null,
       "inputs": {
-        "runner": "production",
+        "runner": "full-pipeline",
         "step": "final-repair"
       },
       "prompt": null,
       "tool_calls": [],
       "outputs": {
-        "pid": 13957,
+        "pid": 66839,
         "stateStatus": "running"
       },
       "duration_ms": null,
-      "at": "2026-12-16T16:27:30.517Z",
-      "prev": "3c01a0a69e91c70765daccceb915063a335ff515387056c4c85fc5035bea906b",
-      "hash": "0546520233b86edc1835d315d97fe02294e3084e76c4c30feba69de65ce9f3c9"
+      "at": "2026-12-16T22:02:08.114Z",
+      "prev": "41e649b513783ea0ca1b13a5fb306a871bf2318a01d95759d2a735244f8bc1c4",
+      "hash": "e223b77b7e506fd9c7ab3c6ebc9cc4688def0225afe4d0c58944942af7e86549"
     },
     {
-      "id": "step-48",
+      "id": "step-75",
       "name": "policy:allow",
       "stage": "clips",
       "model": null,
@@ -1751,50 +2769,50 @@
         "warnings": []
       },
       "duration_ms": null,
-      "at": "2026-12-16T16:27:30.522Z",
-      "prev": "0546520233b86edc1835d315d97fe02294e3084e76c4c30feba69de65ce9f3c9",
-      "hash": "04e720e03dc04cbfe1c2f94e7147b12b71e6bffedf56994d44bdf2e019526403"
+      "at": "2026-12-16T22:02:08.117Z",
+      "prev": "e223b77b7e506fd9c7ab3c6ebc9cc4688def0225afe4d0c58944942af7e86549",
+      "hash": "c54185490697103913cb8bbc262c9a1c3c8f660ec90f4ec2b0a65e0e7ed623ee"
     },
     {
-      "id": "step-49",
-      "name": "generate-clip:s1#4",
+      "id": "step-76",
+      "name": "generate-clip:s1#5",
       "stage": "clips",
       "model": "fal-ai/vidu/q3/image-to-video/turbo",
-      "requestId": "mock-mxqcg0r5-jb10",
+      "requestId": "mock-mxqoecoz-b52e",
       "inputs": {
         "sceneId": "s1",
-        "attempt": 4,
+        "attempt": 5,
         "steering": "hold the product visibly through the final frame",
         "aspectRatio": "9:16",
         "seconds": 5,
         "resolution": "480p",
         "keyframesOnly": false
       },
-      "prompt": "hold the product visibly through the final frame. This is the required change from the previous attempt. Slow motion macro shot of freshly roasted coffee beans tumbling out of a copper roaster drum, wisps of smoke, warm sunrise light through a window. Style: cinematic macro photography, warm golden morning light, shallow depth of field, 35mm film grain. Continuity: Warm, slow, tactile. No faces. Let steam and light carry it. Text short and confident. Keep the subject, framing and look of the start frame; smooth, natural motion. Single continuous take, no cuts. No captions, no garbled or fake text, no watermarks.",
+      "prompt": "hold the product visibly through the final frame. This is the required change from the previous attempt. Judge smoke kettle promo enters frame with a decisive physical action. Creative mode: World Collision. Use an original recognisable genre world; the product must cause, interrupt, enable or resolve the action. No exact copyrighted characters, scenes or celebrity likenesses. Audience objective: make the brand codes recognisable early and end on a brand-ownable peak image.. Style: ugc-creator reveal; palette neutral; camera locked-off then push-in; pacing 2 shots of 5s. Continuity: consistent palette and camera language across 2 shots. Keep the subject, framing and look of the start frame; smooth, natural motion. Single continuous take, no cuts. No captions, no garbled or fake text, no watermarks.",
       "tool_calls": [
         {
           "tool": "fal:fal-ai/vidu/q3/image-to-video/turbo",
           "arguments": {
-            "prompt": "hold the product visibly through the final frame. This is the required change from the previous attempt. Slow motion macro shot of freshly roasted coffee beans tumbling out of a copper roaster drum, wisps of smoke, warm sunrise light through a window. Style: cinematic macro photography, warm golden morning light, shallow depth of field, 35mm film grain. Continuity: Warm, slow, tactile. No faces. Let steam and light carry it. Text short and confident. Keep the subject, framing and look of the start frame; smooth, natural motion. Single continuous take, no cuts. No captions, no garbled or fake text, no watermarks.",
+            "prompt": "hold the product visibly through the final frame. This is the required change from the previous attempt. Judge smoke kettle promo enters frame with a decisive physical action. Creative mode: World Collision. Use an original recognisable genre world; the product must cause, interrupt, enable or resolve the action. No exact copyrighted characters, scenes or celebrity likenesses. Audience objective: make the brand codes recognisable early and end on a brand-ownable peak image.. Style: ugc-creator reveal; palette neutral; camera locked-off then push-in; pacing 2 shots of 5s. Continuity: consistent palette and camera language across 2 shots. Keep the subject, framing and look of the start frame; smooth, natural motion. Single continuous take, no cuts. No captions, no garbled or fake text, no watermarks.",
             "duration": 5,
             "resolution": "540p",
             "audio": false,
-            "image_url": "mock://keyframe-1.png"
+            "image_url": "mock://keyframe-3.png"
           },
           "result": {
-            "requestId": "mock-mxqcg0r5-jb10",
+            "requestId": "mock-mxqoecoz-b52e",
             "status": "ok",
-            "url": "mock://clip-3.mp4",
+            "url": "mock://clip-1.mp4",
             "cost": 0,
             "metrics": null,
             "error": null,
-            "duration_ms": 508,
+            "duration_ms": 442,
             "submitOutcomeUnknown": false
           }
         }
       ],
       "outputs": {
-        "file": "clips/s1/4.mp4",
+        "file": "clips/s1/5.mp4",
         "status": "generated",
         "mode": "image-to-video",
         "keyframe": "clips/s1/2.keyframe.png",
@@ -1804,13 +2822,13 @@
         "cost": 0,
         "notes": []
       },
-      "duration_ms": 508,
-      "at": "2026-12-16T16:27:31.428Z",
-      "prev": "04e720e03dc04cbfe1c2f94e7147b12b71e6bffedf56994d44bdf2e019526403",
-      "hash": "1b07035604fd1fd2effa5f14e6971015267fbc2ac59625ab50d8c2c9b1e6a4c2"
+      "duration_ms": 442,
+      "at": "2026-12-16T22:02:08.871Z",
+      "prev": "c54185490697103913cb8bbc262c9a1c3c8f660ec90f4ec2b0a65e0e7ed623ee",
+      "hash": "5201fdaae29f1f7fe5d33954993a05b537c0d7a1bf0fe5e4b025a4a5a544f42e"
     },
     {
-      "id": "step-50",
+      "id": "step-77",
       "name": "generate-clips:summary",
       "stage": "clips",
       "model": "fal-ai/vidu/q3/text-to-video/turbo",
@@ -1842,13 +2860,13 @@
         "runCostCapUsd": 2,
         "note": "spent is the account balance delta: it lags by a few seconds and includes any concurrent fal use on the account; estimatedSpendUsd is the per-call estimate used for the run cost cap"
       },
-      "duration_ms": 953,
-      "at": "2026-12-16T16:27:31.475Z",
-      "prev": "1b07035604fd1fd2effa5f14e6971015267fbc2ac59625ab50d8c2c9b1e6a4c2",
-      "hash": "3dedeaaad8f5975808a18d24abfe3b93973a195aaa4a368aa7bf54373db64b8e"
+      "duration_ms": 796,
+      "at": "2026-12-16T22:02:08.913Z",
+      "prev": "5201fdaae29f1f7fe5d33954993a05b537c0d7a1bf0fe5e4b025a4a5a544f42e",
+      "hash": "c935454d191d93977dcb60d4d50a39f329091e8723bdb81923107174821df229"
     },
     {
-      "id": "step-51",
+      "id": "step-78",
       "name": "clip-validation:clip",
       "stage": "clip_validation",
       "model": null,
@@ -1866,18 +2884,20 @@
           "clips/s1/2.validation.json",
           "clips/s1/3.validation.json",
           "clips/s1/4.validation.json",
+          "clips/s1/5.validation.json",
           "clips/s2/2.validation.json",
-          "clips/s2/3.validation.json"
+          "clips/s2/3.validation.json",
+          "clips/s2/4.validation.json"
         ],
         "unavailable": false
       },
       "duration_ms": null,
-      "at": "2026-12-16T16:27:31.533Z",
-      "prev": "3dedeaaad8f5975808a18d24abfe3b93973a195aaa4a368aa7bf54373db64b8e",
-      "hash": "18f60f3001bef907687002b7e109064e7d79bcb412cc7709cc5b1914cd7f22f6"
+      "at": "2026-12-16T22:02:08.964Z",
+      "prev": "c935454d191d93977dcb60d4d50a39f329091e8723bdb81923107174821df229",
+      "hash": "0e5edd8553d3654f3a6f8f38b9b3f0e5db6f59abc4e78beef6d64bd80bde87d4"
     },
     {
-      "id": "step-52",
+      "id": "step-79",
       "name": "accept-clips",
       "stage": "clip_validation",
       "model": null,
@@ -1889,34 +2909,34 @@
         "scenes": [
           {
             "sceneId": "s1",
-            "acceptedKeyframe": 4,
+            "acceptedKeyframe": 5,
+            "keyframeScore": 90,
+            "keyframePassed": true,
+            "acceptedAttempt": 5,
+            "score": 90,
+            "passed": true,
+            "attempts": 5
+          },
+          {
+            "sceneId": "s2",
+            "acceptedKeyframe": 2,
             "keyframeScore": 90,
             "keyframePassed": true,
             "acceptedAttempt": 4,
             "score": 90,
             "passed": true,
             "attempts": 4
-          },
-          {
-            "sceneId": "s2",
-            "acceptedKeyframe": 3,
-            "keyframeScore": 90,
-            "keyframePassed": true,
-            "acceptedAttempt": 3,
-            "score": 90,
-            "passed": true,
-            "attempts": 3
           }
         ]
       },
       "duration_ms": null,
-      "at": "2026-12-16T16:27:31.537Z",
+      "at": "2026-12-16T22:02:08.969Z",
       "decision": "best-scoring attempt per scene",
-      "prev": "18f60f3001bef907687002b7e109064e7d79bcb412cc7709cc5b1914cd7f22f6",
-      "hash": "daf4472b903303b0fe8bd7d274d140501776e0ffd5d1fbc4c9fff2dcddd09a66"
+      "prev": "0e5edd8553d3654f3a6f8f38b9b3f0e5db6f59abc4e78beef6d64bd80bde87d4",
+      "hash": "bd6448eef9eda27b4e2bf2b60643f83a2032b9ce743ffc1b284e2983cd60b9f9"
     },
     {
-      "id": "step-53",
+      "id": "step-80",
       "name": "compose:comp-2",
       "stage": "composition",
       "model": null,
@@ -1925,28 +2945,28 @@
         "clips": [
           {
             "sceneId": "s1",
-            "attempt": 4,
-            "file": "clips/s1/4.mp4"
+            "attempt": 5,
+            "file": "clips/s1/5.mp4"
           },
           {
             "sceneId": "s2",
-            "attempt": 3,
-            "file": "clips/s2/3.mp4"
+            "attempt": 4,
+            "file": "clips/s2/4.mp4"
           }
         ],
         "aspectRatio": "9:16",
-        "width": 720,
-        "height": 1280,
+        "width": 1080,
+        "height": 1920,
         "fps": 30,
         "transitions": "cut",
         "endCardDissolve": 0.4,
         "onScreenText": [
-          "Roasted at dawn",
-          "Brewed slow",
+          "",
+          "",
           ""
         ],
         "audienceObjective": "remember_brand",
-        "creativeMode": "brandcraft",
+        "creativeMode": "world_collision",
         "structuralRules": {
           "brandCueBySeconds": 2,
           "hookBySeconds": 2,
@@ -1963,7 +2983,7 @@
         {
           "tool": "ffmpeg",
           "arguments": {
-            "command": "ffmpeg -i /var/folders/70/0d2zqmt917ng4z2hc30v8hvc0000gn/T/recliner-judge-mYBWGs/runs/judge-smoke/compositions/2/work/seg_0.mp4 -i /var/folders/70/0d2zqmt917ng4z2hc30v8hvc0000gn/T/recliner-judge-mYBWGs/runs/judge-smoke/compositions/2/work/seg_1.mp4 -i /var/folders/70/0d2zqmt917ng4z2hc30v8hvc0000gn/T/recliner-judge-mYBWGs/runs/judge-smoke/compositions/2/work/seg_2.mp4 -i /var/folders/70/0d2zqmt917ng4z2hc30v8hvc0000gn/T/recliner-judge-mYBWGs/runs/judge-smoke/compositions/2/bed.wav -filter_complex [0:v]settb=1/30000,setpts=PTS-STARTPTS,fps=30[s0];[1:v]settb=1/30000,setpts=PTS-STARTPTS,fps=30[s1];[2:v]settb=1/30000,setpts=PTS-STARTPTS,fps=30[s2];[s0][s1]concat=n=2:v=1:a=0,settb=1/30000,fps=30[x1];[x1][s2]xfade=transition=fade:duration=0.4:offset=9.967,settb=1/30000,fps=30[x2];[x2]fade=in:st=0:d=0.25,fade=out:st=11.400:d=0.5,format=yuv420p[v];[3:a]atrim=0:11.900,apad=whole_dur=11.900,aresample=48000[a] -map [v] -map [a] -c:a aac -b:a 192k -ar 48000 -ac 2 -c:v libx264 -preset medium -crf 19 -profile:v high -level 4.1 -pix_fmt yuv420p -r 30 -movflags +faststart -t 11.900 /var/folders/70/0d2zqmt917ng4z2hc30v8hvc0000gn/T/recliner-judge-mYBWGs/runs/judge-smoke/compositions/2/final.mp4"
+            "command": "ffmpeg -i /var/folders/70/0d2zqmt917ng4z2hc30v8hvc0000gn/T/recliner-judge-AVWtaO/runs/20261216-220144-judge-smoke/compositions/2/work/seg_0.mp4 -i /var/folders/70/0d2zqmt917ng4z2hc30v8hvc0000gn/T/recliner-judge-AVWtaO/runs/20261216-220144-judge-smoke/compositions/2/work/seg_1.mp4 -i /var/folders/70/0d2zqmt917ng4z2hc30v8hvc0000gn/T/recliner-judge-AVWtaO/runs/20261216-220144-judge-smoke/compositions/2/work/seg_2.mp4 -i /var/folders/70/0d2zqmt917ng4z2hc30v8hvc0000gn/T/recliner-judge-AVWtaO/runs/20261216-220144-judge-smoke/compositions/2/bed.wav -filter_complex [0:v]settb=1/30000,setpts=PTS-STARTPTS,fps=30[s0];[1:v]settb=1/30000,setpts=PTS-STARTPTS,fps=30[s1];[2:v]settb=1/30000,setpts=PTS-STARTPTS,fps=30[s2];[s0][s1]concat=n=2:v=1:a=0,settb=1/30000,fps=30[x1];[x1][s2]xfade=transition=fade:duration=0.4:offset=9.967,settb=1/30000,fps=30[x2];[x2]fade=in:st=0:d=0.25,fade=out:st=11.900:d=0.5,format=yuv420p[v];[3:a]atrim=0:12.400,apad=whole_dur=12.400,aresample=48000[a] -map [v] -map [a] -c:a aac -b:a 192k -ar 48000 -ac 2 -c:v libx264 -preset medium -crf 19 -profile:v high -level 4.1 -pix_fmt yuv420p -r 30 -movflags +faststart -t 12.400 /var/folders/70/0d2zqmt917ng4z2hc30v8hvc0000gn/T/recliner-judge-AVWtaO/runs/20261216-220144-judge-smoke/compositions/2/final.mp4"
           },
           "result": {
             "file": "compositions/2/final.mp4"
@@ -1973,38 +2993,40 @@
       "outputs": {
         "file": "compositions/2/final.mp4",
         "thumbnail": "compositions/2/thumb.jpg",
-        "durationSeconds": 11.9,
+        "durationSeconds": 12.4,
         "compositor": "ffmpeg",
         "endCard": {
-          "headline": "Dawn Roasters",
-          "subline": "Small-batch coffee, roasted at first light",
-          "seconds": 1.5,
+          "headline": "Judge smoke kettle promo",
+          "subline": "see it for yourself",
+          "seconds": 2,
           "visualMode": "final-frame",
-          "typography": "editorial",
-          "palette": [],
+          "typography": "native",
+          "palette": [
+            "neutral"
+          ],
           "background": {
             "mode": "final-frame",
-            "source": "clips/s2/3.mp4",
+            "source": "clips/s2/4.mp4",
             "at": 4.82
           }
         },
         "audio": {
           "present": true,
           "bed": "compositions/2/bed.wav",
-          "lufs": -14.2,
+          "lufs": -14.4,
           "truePeak": -1.4,
           "audible": true
         },
         "notes": [],
-        "audio_ms": 1037
+        "audio_ms": 929
       },
-      "duration_ms": 11936,
-      "at": "2026-12-16T16:27:43.477Z",
-      "prev": "daf4472b903303b0fe8bd7d274d140501776e0ffd5d1fbc4c9fff2dcddd09a66",
-      "hash": "9942950425b2145970aedbfacc3a94e8c2d54f7783d3220e164c71f26f8baadb"
+      "duration_ms": 12214,
+      "at": "2026-12-16T22:02:21.187Z",
+      "prev": "bd6448eef9eda27b4e2bf2b60643f83a2032b9ce743ffc1b284e2983cd60b9f9",
+      "hash": "f882d48b5c74b564b6bd19d4648ed5565835fd6b5a6b6daeafc29fc37add44ea"
     },
     {
-      "id": "step-54",
+      "id": "step-81",
       "name": "validate-output:comp-2",
       "stage": "final_validation",
       "model": null,
@@ -2012,15 +3034,15 @@
       "inputs": {
         "file": "compositions/2/final.mp4",
         "mode": "video-only",
-        "sourceBrief": "/var/folders/70/0d2zqmt917ng4z2hc30v8hvc0000gn/T/recliner-judge-mYBWGs/runs/judge-smoke/brief.json",
-        "targetDurationSeconds": 10
+        "sourceBrief": "/var/folders/70/0d2zqmt917ng4z2hc30v8hvc0000gn/T/recliner-judge-AVWtaO/judge-smoke.md",
+        "targetDurationSeconds": 12
       },
       "prompt": null,
       "tool_calls": [
         {
           "tool": "validation.run",
           "arguments": {
-            "command": "python3 -m validation.run /var/folders/70/0d2zqmt917ng4z2hc30v8hvc0000gn/T/recliner-judge-mYBWGs/runs/judge-smoke/compositions/2 --video /var/folders/70/0d2zqmt917ng4z2hc30v8hvc0000gn/T/recliner-judge-mYBWGs/runs/judge-smoke/compositions/2/final.mp4 --write /var/folders/70/0d2zqmt917ng4z2hc30v8hvc0000gn/T/recliner-judge-mYBWGs/runs/judge-smoke/compositions/2/validation_report.json --repair-write /var/folders/70/0d2zqmt917ng4z2hc30v8hvc0000gn/T/recliner-judge-mYBWGs/runs/judge-smoke/compositions/2/repair_plan.json --contact-sheet /var/folders/70/0d2zqmt917ng4z2hc30v8hvc0000gn/T/recliner-judge-mYBWGs/runs/judge-smoke/compositions/2/contact-sheet.png --video-only --source-brief /var/folders/70/0d2zqmt917ng4z2hc30v8hvc0000gn/T/recliner-judge-mYBWGs/runs/judge-smoke/brief.json --duration-min 9 --duration-max 12.5"
+            "command": "python3 -m validation.run /var/folders/70/0d2zqmt917ng4z2hc30v8hvc0000gn/T/recliner-judge-AVWtaO/runs/20261216-220144-judge-smoke/compositions/2 --video /var/folders/70/0d2zqmt917ng4z2hc30v8hvc0000gn/T/recliner-judge-AVWtaO/runs/20261216-220144-judge-smoke/compositions/2/final.mp4 --write /var/folders/70/0d2zqmt917ng4z2hc30v8hvc0000gn/T/recliner-judge-AVWtaO/runs/20261216-220144-judge-smoke/compositions/2/validation_report.json --repair-write /var/folders/70/0d2zqmt917ng4z2hc30v8hvc0000gn/T/recliner-judge-AVWtaO/runs/20261216-220144-judge-smoke/compositions/2/repair_plan.json --contact-sheet /var/folders/70/0d2zqmt917ng4z2hc30v8hvc0000gn/T/recliner-judge-AVWtaO/runs/20261216-220144-judge-smoke/compositions/2/contact-sheet.png --video-only --source-brief /var/folders/70/0d2zqmt917ng4z2hc30v8hvc0000gn/T/recliner-judge-AVWtaO/judge-smoke.md --duration-min 10.8 --duration-max 15.2"
           },
           "result": {
             "ok": true,
@@ -2042,13 +3064,13 @@
           "scene validation skipped: video-only mode"
         ]
       },
-      "duration_ms": 2064,
-      "at": "2026-12-16T16:27:45.548Z",
-      "prev": "9942950425b2145970aedbfacc3a94e8c2d54f7783d3220e164c71f26f8baadb",
-      "hash": "9240517d9722d73aea2e03c39b89eca924c40d9910cf6f542c59d015879acd85"
+      "duration_ms": 1417,
+      "at": "2026-12-16T22:02:22.609Z",
+      "prev": "f882d48b5c74b564b6bd19d4648ed5565835fd6b5a6b6daeafc29fc37add44ea",
+      "hash": "bfce057afd9af5daa27683b869b6bd09c4290fa98eeabef6f909b246382c63b9"
     },
     {
-      "id": "step-55",
+      "id": "step-82",
       "name": "final-validation:repair-round",
       "stage": "final_validation",
       "model": null,
@@ -2058,8 +3080,8 @@
         "maxRetries": 1,
         "budget": {
           "budgetMinutes": 6,
-          "elapsedMinutes": 0.8,
-          "remainingMinutes": 5.2,
+          "elapsedMinutes": 0.6,
+          "remainingMinutes": 5.4,
           "stopRetrying": false
         }
       },
@@ -2084,33 +3106,33 @@
         "accept": [
           {
             "sceneId": "s1",
-            "acceptedAttempt": 4,
+            "acceptedAttempt": 5,
             "score": 90,
             "passed": true
           },
           {
             "sceneId": "s2",
-            "acceptedAttempt": 3,
+            "acceptedAttempt": 4,
             "score": 90,
             "passed": true
           }
         ]
       },
       "duration_ms": null,
-      "at": "2026-12-16T16:27:45.613Z",
+      "at": "2026-12-16T22:02:22.663Z",
       "decision": "validation-driven final repair",
       "causal_shape": "final validation failure → scene steering repair → recomposed and revalidated attempt",
-      "prev": "9240517d9722d73aea2e03c39b89eca924c40d9910cf6f542c59d015879acd85",
-      "hash": "217a0cca9177e9b242e8a04deb664923988652c24f339f374e74dbbe909cfc71"
+      "prev": "bfce057afd9af5daa27683b869b6bd09c4290fa98eeabef6f909b246382c63b9",
+      "hash": "25c254eea5a67605dda2cf72f09e0fbcfde13cc7c6f65b9be855f9b5b9cc42e8"
     },
     {
-      "id": "step-56",
+      "id": "step-83",
       "name": "runner:step-done",
       "stage": "final_validation",
       "model": null,
       "requestId": null,
       "inputs": {
-        "runner": "production",
+        "runner": "full-pipeline",
         "step": "final-repair"
       },
       "prompt": null,
@@ -2120,33 +3142,33 @@
         "note": "apply at most config.finalRetries validation-driven recomposition loops"
       },
       "duration_ms": null,
-      "at": "2026-12-16T16:27:45.616Z",
-      "prev": "217a0cca9177e9b242e8a04deb664923988652c24f339f374e74dbbe909cfc71",
-      "hash": "722fea14b6b8f6a4095cc0a9d60360a8e72c388fee7d4dd64cc534926543cde4"
+      "at": "2026-12-16T22:02:22.667Z",
+      "prev": "25c254eea5a67605dda2cf72f09e0fbcfde13cc7c6f65b9be855f9b5b9cc42e8",
+      "hash": "fc88d26cc8be965774bd00917c85e87b31348606cac17741dba0117d221ad6cd"
     },
     {
-      "id": "step-57",
+      "id": "step-84",
       "name": "runner:step-start",
       "stage": "final_validation",
       "model": null,
       "requestId": null,
       "inputs": {
-        "runner": "production",
+        "runner": "full-pipeline",
         "step": "rank"
       },
       "prompt": null,
       "tool_calls": [],
       "outputs": {
-        "pid": 13957,
+        "pid": 66839,
         "stateStatus": "running"
       },
       "duration_ms": null,
-      "at": "2026-12-16T16:27:45.618Z",
-      "prev": "722fea14b6b8f6a4095cc0a9d60360a8e72c388fee7d4dd64cc534926543cde4",
-      "hash": "762f46317e3efdf1bf25a4b41def89847f7200e79db7d3e23ee1d06ff84fd538"
+      "at": "2026-12-16T22:02:22.670Z",
+      "prev": "fc88d26cc8be965774bd00917c85e87b31348606cac17741dba0117d221ad6cd",
+      "hash": "031484b621a955f86560cff8de935c4357003c7d9e02567ce2a16652d0187779"
     },
     {
-      "id": "step-58",
+      "id": "step-85",
       "name": "rank",
       "stage": "final_validation",
       "model": null,
@@ -2170,7 +3192,7 @@
         ]
       },
       "duration_ms": null,
-      "at": "2026-12-16T16:27:45.621Z",
+      "at": "2026-12-16T22:02:22.674Z",
       "causal_shape": "evidence → decision → consequence",
       "evidence": [
         "comp-1: final score 20",
@@ -2179,17 +3201,17 @@
       "decision": "selected comp-2",
       "consequence": "comp-2 becomes the export candidate; lower-scoring compositions remain inspectable alternates",
       "rationale": "highest final validation score",
-      "prev": "762f46317e3efdf1bf25a4b41def89847f7200e79db7d3e23ee1d06ff84fd538",
-      "hash": "8b2dd3043ff454f453d7ae72dabcf88fbbe8c2f3dd2e95946a99843aa705d7eb"
+      "prev": "031484b621a955f86560cff8de935c4357003c7d9e02567ce2a16652d0187779",
+      "hash": "877eabf746a6e6dcf818de713898b075887a4f95d22af5cb20ed07c4ad5790e0"
     },
     {
-      "id": "step-59",
+      "id": "step-86",
       "name": "runner:step-done",
       "stage": "final_validation",
       "model": null,
       "requestId": null,
       "inputs": {
-        "runner": "production",
+        "runner": "full-pipeline",
         "step": "rank"
       },
       "prompt": null,
@@ -2199,33 +3221,33 @@
         "note": "select the highest-scoring composition"
       },
       "duration_ms": null,
-      "at": "2026-12-16T16:27:45.624Z",
-      "prev": "8b2dd3043ff454f453d7ae72dabcf88fbbe8c2f3dd2e95946a99843aa705d7eb",
-      "hash": "16ca876b87c48e2700e95d46abeecbb9b04c4fa1ce115549d42329786b863c60"
+      "at": "2026-12-16T22:02:22.678Z",
+      "prev": "877eabf746a6e6dcf818de713898b075887a4f95d22af5cb20ed07c4ad5790e0",
+      "hash": "391f1ac7fe0c7830bc65bac83f5b6af1980bb583b6d9b300bcdb4f9edef410c4"
     },
     {
-      "id": "step-60",
+      "id": "step-87",
       "name": "runner:step-start",
       "stage": "output",
       "model": null,
       "requestId": null,
       "inputs": {
-        "runner": "production",
+        "runner": "full-pipeline",
         "step": "export"
       },
       "prompt": null,
       "tool_calls": [],
       "outputs": {
-        "pid": 13957,
+        "pid": 66839,
         "stateStatus": "running"
       },
       "duration_ms": null,
-      "at": "2026-12-16T16:27:45.626Z",
-      "prev": "16ca876b87c48e2700e95d46abeecbb9b04c4fa1ce115549d42329786b863c60",
-      "hash": "ba2a8917d33c9885c6049335361d888a7d1b7999d570eaafdc4898a73253fbbb"
+      "at": "2026-12-16T22:02:22.681Z",
+      "prev": "391f1ac7fe0c7830bc65bac83f5b6af1980bb583b6d9b300bcdb4f9edef410c4",
+      "hash": "986e8ebd0f3c8e169e4c76b43e8451bd81d74b0077a788033031293794e4e969"
     },
     {
-      "id": "step-61",
+      "id": "step-88",
       "name": "export",
       "stage": "output",
       "model": null,
@@ -2254,15 +3276,29 @@
         "creativeRationale": "outputs/judge-smoke/creative_rationale.json",
         "modeContext": "outputs/judge-smoke/mode_context.json",
         "tasteMemory": {
-          "runId": "judge-smoke",
-          "briefSlug": "judge-smoke-artifact",
-          "goalId": "goal-2",
-          "title": "Judge smoke proof",
-          "creativeThesis": null,
+          "runId": "20261216-220144-judge-smoke",
+          "briefSlug": "judge-smoke",
+          "goalId": "goal-3",
+          "title": "Judge smoke kettle promo — ugc-creator reveal cut",
+          "creativeThesis": "A ugc-creator approach where Judge smoke kettle promo is the agent of the reveal hook, built for remember_brand.",
           "audienceObjective": "remember_brand",
-          "creativeMode": "brandcraft",
+          "creativeMode": "world_collision",
           "assuranceMode": "standard",
-          "styleTags": {},
+          "styleTags": {
+            "modality": "ugc-creator",
+            "hookType": "reveal",
+            "openingAction": "Judge smoke kettle promo enters frame with a decisive physical action",
+            "palette": [
+              "neutral"
+            ],
+            "pacing": "2 shots of 5s",
+            "cameraLanguage": "locked-off then push-in",
+            "musicGenre": "ugc-creator instrumental bed",
+            "derived": [
+              "openingAction",
+              "musicGenre"
+            ]
+          },
           "referenceEvidence": [],
           "outcome": {
             "score": 90,
@@ -2272,22 +3308,22 @@
           },
           "failureTags": [],
           "lessons": [],
-          "at": "2026-12-16T16:27:45.637Z"
+          "at": "2026-12-16T22:02:22.689Z"
         }
       },
       "duration_ms": null,
-      "at": "2026-12-16T16:27:45.638Z",
-      "prev": "ba2a8917d33c9885c6049335361d888a7d1b7999d570eaafdc4898a73253fbbb",
-      "hash": "fcb49cf24019d3652f3248818676d55ca26ccfc23f0d0be8e1bd77f272d46ad6"
+      "at": "2026-12-16T22:02:22.690Z",
+      "prev": "986e8ebd0f3c8e169e4c76b43e8451bd81d74b0077a788033031293794e4e969",
+      "hash": "871cc3c94158361b668c913029420f7982c630cf113b9d7545698d43de7cc6bb"
     },
     {
-      "id": "step-62",
+      "id": "step-89",
       "name": "runner:step-done",
       "stage": "output",
       "model": null,
       "requestId": null,
       "inputs": {
-        "runner": "production",
+        "runner": "full-pipeline",
         "step": "export"
       },
       "prompt": null,
@@ -2297,39 +3333,44 @@
         "note": "copy final artifacts to outputs/"
       },
       "duration_ms": null,
-      "at": "2026-12-16T16:27:45.643Z",
-      "prev": "fcb49cf24019d3652f3248818676d55ca26ccfc23f0d0be8e1bd77f272d46ad6",
-      "hash": "dde8aa31b57b28b0fc3dec8e85110119e1b6e78c032837d01bcf1f30db6ce140"
+      "at": "2026-12-16T22:02:22.699Z",
+      "prev": "871cc3c94158361b668c913029420f7982c630cf113b9d7545698d43de7cc6bb",
+      "hash": "991d35e1d990314e47e87ba6bafd6841dab7a243fc7a8aa0adefdfedbc8bf664"
     },
     {
-      "id": "step-63",
+      "id": "step-90",
       "name": "run:finished",
       "stage": "output",
       "model": null,
       "requestId": null,
       "inputs": {
-        "runner": "production"
+        "runner": "full-pipeline"
       },
       "prompt": null,
       "tool_calls": [],
       "outputs": {
         "status": "done",
         "export": {
-          "runId": "judge-smoke",
+          "runId": "20261216-220144-judge-smoke",
           "selectedId": "comp-2",
           "video": "outputs/judge-smoke/final.mp4",
           "traces": "outputs/judge-smoke/traces.json",
           "creativeRationale": "outputs/judge-smoke/creative_rationale.json"
         },
-        "duration_ms": 47214
+        "artifacts": {
+          "finalVideoSha256": "83ce4f6f3af15e74be4efbd027d648726b46c7b01e78998526743730dde5f52c",
+          "finalVideoBytes": 1417564,
+          "planSha256": "296ddeab26915f6a3ae8e69e5f716fbadf205e74bf5154526dd925eab73b9416"
+        },
+        "duration_ms": 37390
       },
       "duration_ms": null,
-      "at": "2026-12-16T16:27:45.646Z",
-      "prev": "dde8aa31b57b28b0fc3dec8e85110119e1b6e78c032837d01bcf1f30db6ce140",
-      "hash": "5ebca388d060b21412e7820aa531dc02f21cedb3dcebfd00e7cc812cef370099"
+      "at": "2026-12-16T22:02:22.703Z",
+      "prev": "991d35e1d990314e47e87ba6bafd6841dab7a243fc7a8aa0adefdfedbc8bf664",
+      "hash": "a26b032bbe34035c17aa29d9a2e95a08c8db1cb5622b79f3f69f7f391117f5dd"
     }
   ],
-  "run_id": "judge-smoke",
+  "run_id": "20261216-220144-judge-smoke",
   "selected_result": {
     "id": "comp-2",
     "file": "compositions/2/final.mp4",
@@ -2352,7 +3393,7 @@
       "blockerCount": 0,
       "majorCount": 0,
       "minorCount": 0,
-      "wallTimeMs": 1927,
+      "wallTimeMs": 1318,
       "mode": "video-only"
     }
   }

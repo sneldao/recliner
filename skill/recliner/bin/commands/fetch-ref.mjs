@@ -8,6 +8,7 @@ import { updateJson, appendTraceLocked } from '../../lib/lock.mjs';
 import { extractFrames, probeDuration } from '../../lib/compositors/ffmpeg.mjs';
 import { searchProvider, pageImages, imageSearch, VIDEO_POST, tiktokPostFromImage } from '../../lib/search.mjs';
 import { enrichReference } from '../../lib/social-evidence.mjs';
+import { checkFetchUrl, scanUntrustedContent } from '../../lib/scanner.mjs';
 
 // "<brand> <product> product photo", product cut to its first clause, brand not repeated.
 function brandImageQuery(brand, product) {
@@ -143,7 +144,7 @@ function pageImgTags(html, base) {
   return out.slice(0, 8);
 }
 
-async function candidates(url, tried, { pageImgs = false } = {}) {
+async function candidates(url, tried, { pageImgs = false, scans = null, allowLocal = false } = {}) {
   const list = [];
   const yt = youtubeId(url);
   if (yt) list.push(`https://i.ytimg.com/vi/${yt}/maxresdefault.jpg`, `https://i.ytimg.com/vi/${yt}/hqdefault.jpg`);
@@ -154,13 +155,17 @@ async function candidates(url, tried, { pageImgs = false } = {}) {
     tried.push({ url, status: r.status });
     if (r.ok && /html/i.test(r.headers.get('content-type') || '')) {
       const html = (await r.text()).slice(0, 800000);
+      const scan = scanUntrustedContent(html, { kind: 'html', filename: url });
+      scans?.push({ url, kind: scan.kind, findings: scan.findings, anomalies: scan.anomalies, canaries: scan.canaries, harvestedSecrets: scan.harvestedSecrets, zeroWidthCount: scan.zeroWidthCount, encodingMismatch: scan.encodingMismatch });
       list.push(...metaImages(html, r.url));
       if (pageImgs) list.push(...pageImgTags(html, r.url));
     }
   } catch (err) {
     tried.push({ url, error: err.name === 'TimeoutError' ? 'timeout' : err.message });
   }
-  return [...new Set(list)];
+  // Even discovered image URLs pass the fetch guard: a poisoned page cannot turn this
+  // command into an SSRF/exfil channel by naming a private host or a credentialed URL.
+  return [...new Set(list)].filter((u) => checkFetchUrl(u, { allowLocal }).allowed);
 }
 
 const EXT = { 'image/jpeg': 'jpg', 'image/png': 'png', 'image/webp': 'webp', 'image/gif': 'gif', 'image/avif': 'avif' };
@@ -187,10 +192,23 @@ function targetFile(runId, refId, flagFile) {
 export default async function ([runId, refId, rawUrl], flags) {
   // A TikTok image URL from search stands for its video post.
   const url = tiktokPostFromImage(rawUrl) || rawUrl;
-  if (!runId || !refId || !url) throw new Error('Usage: fetch-ref <runId> <referenceId> <url> [--kind brand] [--title t] [--file f]');
+  if (!runId || !refId || !url) throw new Error('Usage: fetch-ref <runId> <referenceId> <url> [--kind brand] [--title t] [--file f] [--allow-local]');
   if (!readJson(runId, 'state.json')) throw new Error(`No run ${runId}`);
   const t0 = Date.now();
   const tried = [];
+  const scans = [];
+  const allowLocal = !!flags['allow-local'];
+  // Fetch guard runs before yt-dlp or any HTTP request: no private hosts, no exfil URLs, no secrets.
+  const verdict = checkFetchUrl(url, { allowLocal });
+  if (!verdict.allowed) {
+    appendTraceLocked(runId, {
+      name: 'trust-boundary:fetch-url', stage: 'references',
+      inputs: { referenceId: refId, url },
+      outputs: { allowed: false, reason: verdict.reason },
+      duration_ms: Date.now() - t0,
+    });
+    return { ok: false, referenceId: refId, reason: `fetch refused: ${verdict.reason}` };
+  }
   const dir = runPath(runId, 'references', refId);
   // 1. Video posts: real frames and measured pacing (yt-dlp + ffmpeg). Any failure falls through to one image.
   const isBrand = flags.kind === 'brand';
@@ -200,7 +218,7 @@ export default async function ([runId, refId, rawUrl], flags) {
   const savedList = [];
   if (!video) {
     let n = 1;
-    for (const img of await candidates(url, tried, { pageImgs: isBrand })) {
+    for (const img of await candidates(url, tried, { pageImgs: isBrand, scans, allowLocal })) {
       try {
         const d = await download(img, dir, n, isBrand ? 15000 : 2000);
         savedList.push({ ...d, source: img });
@@ -295,5 +313,13 @@ export default async function ([runId, refId, rawUrl], flags) {
       ? { ok: true, referenceId: refId, mode: saved ? 'image' : 'search', files: rels, sources, ...socialOut, recordedIn: file }
       : { ok: false, referenceId: refId, reason: 'no image found', recordedIn: file, tried: tried.slice(-6) };
   appendTraceLocked(runId, { name: 'fetch-ref', stage: 'references', inputs: { referenceId: refId, url, kind: flags.kind || 'reference' }, tool_calls: tried.map((t) => ({ tool: t.tool || 'fetch', arguments: { url: t.url }, result: t.error || t.status || t.result })), outputs: out, duration_ms: Date.now() - t0 });
+  if (scans.length) {
+    appendTraceLocked(runId, {
+      name: 'trust-boundary:fetch-scan', stage: 'references',
+      inputs: { referenceId: refId, url },
+      outputs: { scans },
+      duration_ms: 0,
+    });
+  }
   return out;
 }

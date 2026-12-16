@@ -1,9 +1,9 @@
 {
   "artifact_type": "validation_report",
   "version": "0.1.0",
-  "created_at": "2026-12-16T16:27:45Z",
-  "source_brief": "/var/folders/70/0d2zqmt917ng4z2hc30v8hvc0000gn/T/recliner-judge-mYBWGs/runs/judge-smoke/brief.json",
-  "target_video": "runs/judge-smoke/compositions/2/final.mp4",
+  "created_at": "2026-12-16T22:02:22Z",
+  "source_brief": "/var/folders/70/0d2zqmt917ng4z2hc30v8hvc0000gn/T/recliner-judge-AVWtaO/judge-smoke.md",
+  "target_video": "runs/20261216-220144-judge-smoke/compositions/2/final.mp4",
   "status": "pass",
   "hard_gates": [
     {
@@ -11,7 +11,7 @@
       "passed": true,
       "severity": "blocker",
       "evidence": [
-        "runs/judge-smoke/compositions/2/final.mp4"
+        "runs/20261216-220144-judge-smoke/compositions/2/final.mp4"
       ]
     },
     {
@@ -19,7 +19,7 @@
       "passed": true,
       "severity": "blocker",
       "actual": {
-        "duration_seconds": 11.9,
+        "duration_seconds": 12.4,
         "has_video_stream": true
       }
     },
@@ -27,17 +27,17 @@
       "id": "duration.in_range",
       "passed": true,
       "severity": "blocker",
-      "actual": 11.9,
-      "details": "required range 9-12.5s"
+      "actual": 12.4,
+      "details": "required range 10.8-15.2s"
     },
     {
       "id": "resolution.minimum",
       "passed": true,
       "severity": "major",
       "actual": {
-        "width": 720,
-        "height": 1280,
-        "short_edge": 720
+        "width": 1080,
+        "height": 1920,
+        "short_edge": 1080
       }
     },
     {
@@ -77,7 +77,7 @@
       "passed": true,
       "severity": "major",
       "actual": {
-        "mean_db": -15.4,
+        "mean_db": -15.3,
         "max_db": -1.5
       }
     },
@@ -86,7 +86,7 @@
       "passed": true,
       "severity": "minor",
       "actual": {
-        "mean_db": -15.4,
+        "mean_db": -15.3,
         "max_db": -1.5
       }
     }
@@ -110,27 +110,27 @@
     "model_output_tokens": 0,
     "estimated_model_cost_usd": 0,
     "tavily_credits": 0,
-    "wall_time_ms": 1927
+    "wall_time_ms": 1318
   },
   "inputs": {
-    "artifact_root": "runs/judge-smoke/compositions/2",
-    "scene_metadata": "runs/judge-smoke/compositions/2/scene_metadata.json",
-    "scene_plan": "runs/judge-smoke/compositions/2/scene_plan.json",
-    "contact_sheet": "runs/judge-smoke/compositions/2/contact-sheet.png"
+    "artifact_root": "runs/20261216-220144-judge-smoke/compositions/2",
+    "scene_metadata": "runs/20261216-220144-judge-smoke/compositions/2/scene_metadata.json",
+    "scene_plan": "runs/20261216-220144-judge-smoke/compositions/2/scene_plan.json",
+    "contact_sheet": "runs/20261216-220144-judge-smoke/compositions/2/contact-sheet.png"
   },
   "probes": {
     "video": {
-      "path": "runs/judge-smoke/compositions/2/final.mp4",
-      "duration_seconds": 11.9,
-      "width": 720,
-      "height": 1280,
+      "path": "runs/20261216-220144-judge-smoke/compositions/2/final.mp4",
+      "duration_seconds": 12.4,
+      "width": 1080,
+      "height": 1920,
       "fps": 30.0,
       "video_codec": "h264",
       "audio_stream_count": 1,
       "black_segments": [],
       "freeze_segments": [],
       "audio_volume": {
-        "mean_db": -15.4,
+        "mean_db": -15.3,
         "max_db": -1.5
       }
     },

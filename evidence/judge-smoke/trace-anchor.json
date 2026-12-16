@@ -1,12 +1,22 @@
 {
   "artifact_type": "trace_anchor",
   "version": 1,
-  "runId": "judge-smoke",
-  "head": "5ebca388d060b21412e7820aa531dc02f21cedb3dcebfd00e7cc812cef370099",
+  "runId": "20261216-220144-judge-smoke",
+  "head": "a26b032bbe34035c17aa29d9a2e95a08c8db1cb5622b79f3f69f7f391117f5dd",
   "terminal": "run:finished",
-  "events": 63,
-  "at": "2026-12-16T16:27:45.650Z",
-  "prev": "0474886cc3422818215783d594c8758fbf8d714fdbe2e94cf90b8599eee8bc49",
-  "hash": "d2a62cc853c9e656c047c2ceb65164ead5fc389da42e567742fb60f99fa32db8",
+  "events": 90,
+  "at": "2026-12-16T22:02:22.709Z",
+  "gitHead": "4dd96f4",
+  "artifacts": {
+    "finalVideoSha256": "83ce4f6f3af15e74be4efbd027d648726b46c7b01e78998526743730dde5f52c",
+    "finalVideoBytes": 1417564,
+    "planSha256": "296ddeab26915f6a3ae8e69e5f716fbadf205e74bf5154526dd925eab73b9416"
+  },
+  "signatureAlg": "ed25519",
+  "signature": "3di7y0YJYc8sNH4+VNYIcbyVsvYwZi7ywFaEQiW5DKE66WkieJTb0lN5wu6wCnjbN8mraQsdzbsuoW244O0SDw==",
+  "publicKeyPem": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEA0Nt5K+v/vDAUaiB8SB+67KEMT6Fe0vPExbHoechZYvU=\n-----END PUBLIC KEY-----\n",
+  "keyFingerprint": "4a5a8cbc61151f2f",
+  "prev": "dbc6b012865bf11f7242ae2a61c5d40729275ea9894220b06a87f0d28a5793a9",
+  "hash": "7a357de83e22e6f3de37ceafc67ec951c0dca1cc46ef6fdb6932227724bfea78",
   "alreadyAnchored": false
 }

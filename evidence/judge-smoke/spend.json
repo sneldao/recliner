@@ -1,111 +1,171 @@
 {
   "estimatedUsd": 0,
   "reservedUsd": 0,
-  "calls": 10,
+  "calls": 16,
   "capUsd": 2,
   "byEndpoint": {},
   "reservations": {},
   "outcomes": [
     {
-      "id": "32fb46ba-8dc6-41a4-b547-4ec83f634c48",
-      "endpoint": "fal-ai/flux/schnell",
+      "id": "19c71566-7ea1-4d9a-985a-ddbe39c433ca",
+      "endpoint": "fal-ai/nano-banana/edit",
       "outcome": "completed-mock",
       "amountUsd": 0,
       "costKnown": true,
       "status": "ok",
-      "requestId": "mock-mxqcfc7a-g6vv",
-      "at": "2026-12-16T16:26:59.165Z"
+      "requestId": "mock-mxqodv53-j2h9",
+      "at": "2026-12-16T22:01:45.682Z"
     },
     {
-      "id": "0e6b2fda-fe17-46ef-bdad-1692178849af",
-      "endpoint": "fal-ai/flux/schnell",
+      "id": "07f2822e-ce61-4516-b275-880a2ef01e94",
+      "endpoint": "fal-ai/nano-banana/edit",
       "outcome": "completed-mock",
       "amountUsd": 0,
       "costKnown": true,
       "status": "ok",
-      "requestId": "mock-mxqcfcd8-k1m5",
-      "at": "2026-12-16T16:26:59.409Z"
+      "requestId": "mock-mxqodv6k-af53",
+      "at": "2026-12-16T22:01:45.752Z"
     },
     {
-      "id": "db671b6c-7009-4b51-aa7f-edb0364f5250",
-      "endpoint": "fal-ai/flux/schnell",
+      "id": "e92d4427-b47f-430f-a50c-f0461a4f0dbe",
+      "endpoint": "fal-ai/nano-banana/edit",
       "outcome": "completed-mock",
       "amountUsd": 0,
       "costKnown": true,
       "status": "ok",
-      "requestId": "mock-mxqcfdw1-awm6",
-      "at": "2026-12-16T16:27:01.368Z"
+      "requestId": "mock-mxqodvu0-dknr",
+      "at": "2026-12-16T22:01:46.676Z"
     },
     {
-      "id": "8d493dd4-09f2-4234-875b-9a966cb1768d",
-      "endpoint": "fal-ai/flux/schnell",
+      "id": "690c56ee-f73c-401a-8025-702a9f93ae56",
+      "endpoint": "fal-ai/nano-banana/edit",
       "outcome": "completed-mock",
       "amountUsd": 0,
       "costKnown": true,
       "status": "ok",
-      "requestId": "mock-mxqcfehr-hyh6",
-      "at": "2026-12-16T16:27:02.213Z"
+      "requestId": "mock-mxqodw7b-18es",
+      "at": "2026-12-16T22:01:47.005Z"
     },
     {
-      "id": "c4d27fda-4549-4ada-8059-a4d686385ace",
+      "id": "a49235d4-01c5-4695-9b2f-a49d45df5dfe",
       "endpoint": "fal-ai/vidu/q3/image-to-video/turbo",
       "outcome": "completed-mock",
       "amountUsd": 0,
       "costKnown": true,
       "status": "ok",
-      "requestId": "mock-mxqcffbo-4l5x",
-      "at": "2026-12-16T16:27:03.054Z"
+      "requestId": "mock-mxqodwkr-a2nh",
+      "at": "2026-12-16T22:01:47.556Z"
     },
     {
-      "id": "201eebd6-df56-4c3f-8bf7-ee59f71d2e56",
-      "endpoint": "fal-ai/vidu/q3/image-to-video/turbo",
-      "outcome": "completed-mock",
-      "amountUsd": 0,
-      "costKnown": true,
-      "status": "ok",
-      "requestId": "mock-mxqcff9b-h1yy",
-      "at": "2026-12-16T16:27:03.108Z"
-    },
-    {
-      "id": "cdac2428-f483-4681-b981-8fb965153a8f",
+      "id": "e748202f-ec7f-4d0b-a893-eea85ab5046b",
       "endpoint": "fal-ai/stable-audio-25/text-to-audio",
       "outcome": "completed-mock",
       "amountUsd": 0,
       "costKnown": true,
       "status": "ok",
-      "requestId": "mock-mxqcff71-cocj",
-      "at": "2026-12-16T16:27:03.152Z"
+      "requestId": "mock-mxqodwi5-jtth",
+      "at": "2026-12-16T22:01:47.660Z"
     },
     {
-      "id": "0fa692b7-b41e-4bbe-bfd2-44be568fcd60",
+      "id": "0e31e43c-d7bc-409a-9c1c-e4638945e2fe",
       "endpoint": "fal-ai/vidu/q3/image-to-video/turbo",
       "outcome": "completed-mock",
       "amountUsd": 0,
       "costKnown": true,
       "status": "ok",
-      "requestId": "mock-mxqcfh9h-1rqf",
-      "at": "2026-12-16T16:27:05.700Z"
+      "requestId": "mock-mxqodwjf-gk4b",
+      "at": "2026-12-16T22:01:47.681Z"
     },
     {
-      "id": "8e2c91d1-25f3-45df-a332-f19ae47279f9",
+      "id": "ab23b1a2-8ad4-4a2d-92cc-28ee0ad6752d",
+      "endpoint": "fal-ai/nano-banana/edit",
+      "outcome": "completed-mock",
+      "amountUsd": 0,
+      "costKnown": true,
+      "status": "ok",
+      "requestId": "mock-mxqody2z-cglr",
+      "at": "2026-12-16T22:01:49.435Z"
+    },
+    {
+      "id": "e5bdacb5-bdc8-44b7-b805-ab52d2db3e2d",
       "endpoint": "fal-ai/vidu/q3/image-to-video/turbo",
       "outcome": "completed-mock",
       "amountUsd": 0,
       "costKnown": true,
       "status": "ok",
-      "requestId": "mock-mxqcfiki-996x",
-      "at": "2026-12-16T16:27:07.554Z"
+      "requestId": "mock-mxqody9m-26o9",
+      "at": "2026-12-16T22:01:49.814Z"
     },
     {
-      "id": "26823147-ca50-4dab-8657-e5f90b1018c1",
+      "id": "85d7195b-05f5-47ee-9c0a-4f594b73ee38",
+      "endpoint": "fal-ai/nano-banana/edit",
+      "outcome": "completed-mock",
+      "amountUsd": 0,
+      "costKnown": true,
+      "status": "ok",
+      "requestId": "mock-mxqodysg-wke",
+      "at": "2026-12-16T22:01:50.424Z"
+    },
+    {
+      "id": "e729e055-a4e3-4742-8c49-aae9a410fc49",
       "endpoint": "fal-ai/vidu/q3/image-to-video/turbo",
       "outcome": "completed-mock",
       "amountUsd": 0,
       "costKnown": true,
       "status": "ok",
-      "requestId": "mock-mxqcg0r5-jb10",
-      "at": "2026-12-16T16:27:31.149Z"
+      "requestId": "mock-mxqodz14-b79o",
+      "at": "2026-12-16T22:01:50.689Z"
+    },
+    {
+      "id": "73af1d8b-3a3e-4448-9785-ecf5d2e98c5c",
+      "endpoint": "fal-ai/nano-banana/edit",
+      "outcome": "completed-mock",
+      "amountUsd": 0,
+      "costKnown": true,
+      "status": "ok",
+      "requestId": "mock-mxqodzi1-fjme",
+      "at": "2026-12-16T22:01:51.427Z"
+    },
+    {
+      "id": "02bf40cf-a746-489a-8e10-9142b3f13f96",
+      "endpoint": "fal-ai/vidu/q3/image-to-video/turbo",
+      "outcome": "completed-mock",
+      "amountUsd": 0,
+      "costKnown": true,
+      "status": "ok",
+      "requestId": "mock-mxqodztb-k4v8",
+      "at": "2026-12-16T22:01:51.853Z"
+    },
+    {
+      "id": "b19c5890-62f5-4562-9ebe-c3fa2c202bcd",
+      "endpoint": "fal-ai/nano-banana/edit",
+      "outcome": "completed-mock",
+      "amountUsd": 0,
+      "costKnown": true,
+      "status": "ok",
+      "requestId": "mock-mxqoe0cy-iedv",
+      "at": "2026-12-16T22:01:52.708Z"
+    },
+    {
+      "id": "9b7b53cf-6fc4-44c0-8781-aeebd5bbb6f3",
+      "endpoint": "fal-ai/vidu/q3/image-to-video/turbo",
+      "outcome": "completed-mock",
+      "amountUsd": 0,
+      "costKnown": true,
+      "status": "ok",
+      "requestId": "mock-mxqoe0sq-2yn5",
+      "at": "2026-12-16T22:01:53.210Z"
+    },
+    {
+      "id": "9f068aa0-ad08-4571-9b6c-76cd942cada5",
+      "endpoint": "fal-ai/vidu/q3/image-to-video/turbo",
+      "outcome": "completed-mock",
+      "amountUsd": 0,
+      "costKnown": true,
+      "status": "ok",
+      "requestId": "mock-mxqoecoz-b52e",
+      "at": "2026-12-16T22:02:08.638Z"
     }
   ],
-  "updatedAt": "2026-12-16T16:27:31.167Z"
+  "updatedAt": "2026-12-16T22:02:08.658Z"
 }

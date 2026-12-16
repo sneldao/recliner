@@ -2,11 +2,13 @@
   "scenes": [
     {
       "sceneId": "s1",
-      "acceptedKeyframe": 4,
-      "acceptedAttempt": 4,
+      "acceptedKeyframe": 5,
+      "acceptedAttempt": 5,
       "attempts": [
         {
           "attempt": 1,
+          "repairRoute": null,
+          "repairRoutePhase": null,
           "file": "clips/s1/1.mp4",
           "model": "fal-ai/vidu/q3/text-to-video/turbo",
           "prompt": null,
@@ -19,44 +21,52 @@
           "mode": "image-to-video",
           "keyframe": {
             "file": "clips/s1/1.keyframe.png",
-            "prompt": "Slow motion macro shot of freshly roasted coffee beans tumbling out of a copper roaster drum, wisps of smoke, warm sunrise light through a window. Style: cinematic macro photography, warm golden morning light, shallow depth of field, 35mm film grain. Continuity: Warm, slow, tactile. No faces. Let steam and light carry it. Text short and confident. Single cinematic still frame, sharp focus on the subject, professional composition, photoreal. No captions, no garbled or fake text, no watermarks.",
-            "model": "fal-ai/flux/schnell",
-            "requestId": "mock-mxqcfc7a-g6vv",
+            "prompt": "cinematic still of Judge smoke kettle promo, ugc-creator framing, reveal opening. Creative mode: World Collision. Use an original recognisable genre world; the product must cause, interrupt, enable or resolve the action. No exact copyrighted characters, scenes or celebrity likenesses. Audience objective: make the brand codes recognisable early and end on a brand-ownable peak image.. World anchor: the LAST reference image establishes the genre world (Foreground detail: a row of freshly sharpened wooden stakes points at camera across the lower frame, a great leafy oak and sunlit foliage behind. Cartoon siege preparation, absurdly serious.; mood: comic fortification, home-defence absurdity). Compose an original shot inside that world — same location grammar, lighting, palette, era and texture — not a copy of the reference frame's composition. The product naturally belongs the object the stakes are guarding, visible just behind the line: the treasure worth fortifying. Style: ugc-creator reveal; palette neutral; camera locked-off then push-in; pacing 2 shots of 5s. Continuity: consistent palette and camera language across 2 shots. Single cinematic still frame, sharp focus on the subject, professional composition, photoreal. No captions, no garbled or fake text, no watermarks.",
+            "model": "fal-ai/nano-banana/edit",
+            "requestId": "mock-mxqodv53-j2h9",
             "status": "generated",
             "error": null,
             "validation": {
               "score": 10,
               "passed": false,
               "reason": "keyframe product is unreadable",
+              "fix": "product_missing_or_late",
               "steering": "centre the product in the first frame"
             },
+            "worldAnchor": {
+              "id": "big-buck-bunny-cartoon/009",
+              "file": "world-anchor-big-buck-bunny-cartoon-009.jpg",
+              "world": "big-buck-bunny-cartoon"
+            },
             "url": "mock://keyframe-1.png",
-            "productImages": null,
-            "worldAnchor": null
+            "productImages": []
           }
         },
         {
           "attempt": 2,
+          "repairRoute": "regen-prompt",
+          "repairRoutePhase": "keyframe",
           "file": "clips/s1/2.mp4",
           "model": "fal-ai/vidu/q3/image-to-video/turbo",
-          "prompt": "Slow motion macro shot of freshly roasted coffee beans tumbling out of a copper roaster drum, wisps of smoke, warm sunrise light through a window. Style: cinematic macro photography, warm golden morning light, shallow depth of field, 35mm film grain. Continuity: Warm, slow, tactile. No faces. Let steam and light carry it. Text short and confident. Keep the subject, framing and look of the start frame; smooth, natural motion. Single continuous take, no cuts. No captions, no garbled or fake text, no watermarks.",
+          "prompt": "Judge smoke kettle promo enters frame with a decisive physical action. Creative mode: World Collision. Use an original recognisable genre world; the product must cause, interrupt, enable or resolve the action. No exact copyrighted characters, scenes or celebrity likenesses. Audience objective: make the brand codes recognisable early and end on a brand-ownable peak image.. Style: ugc-creator reveal; palette neutral; camera locked-off then push-in; pacing 2 shots of 5s. Continuity: consistent palette and camera language across 2 shots. Keep the subject, framing and look of the start frame; smooth, natural motion. Single continuous take, no cuts. No captions, no garbled or fake text, no watermarks.",
           "steering": "centre the product in the first frame",
-          "requestId": "mock-mxqcff9b-h1yy",
+          "requestId": "mock-mxqodwjf-gk4b",
           "status": "generated",
           "error": null,
           "durationSeconds": 5,
           "validation": {
-            "score": 10,
+            "score": 15,
             "passed": false,
-            "reason": "product is unreadable",
-            "steering": "hold the product larger and steadier"
+            "reason": "object melts mid-shot",
+            "fix": "anatomy_or_object_slop",
+            "steering": ""
           },
           "mode": "image-to-video",
           "keyframe": {
             "file": "clips/s1/2.keyframe.png",
-            "prompt": "centre the product in the first frame. This is the required change from the previous attempt. Slow motion macro shot of freshly roasted coffee beans tumbling out of a copper roaster drum, wisps of smoke, warm sunrise light through a window. Style: cinematic macro photography, warm golden morning light, shallow depth of field, 35mm film grain. Continuity: Warm, slow, tactile. No faces. Let steam and light carry it. Text short and confident. Single cinematic still frame, sharp focus on the subject, professional composition, photoreal. No captions, no garbled or fake text, no watermarks.",
-            "model": "fal-ai/flux/schnell",
-            "requestId": "mock-mxqcfdw1-awm6",
+            "prompt": "centre the product in the first frame. This is the required change from the previous attempt. cinematic still of Judge smoke kettle promo, ugc-creator framing, reveal opening. Creative mode: World Collision. Use an original recognisable genre world; the product must cause, interrupt, enable or resolve the action. No exact copyrighted characters, scenes or celebrity likenesses. Audience objective: make the brand codes recognisable early and end on a brand-ownable peak image.. World anchor: the LAST reference image establishes the genre world (Foreground detail: a row of freshly sharpened wooden stakes points at camera across the lower frame, a great leafy oak and sunlit foliage behind. Cartoon siege preparation, absurdly serious.; mood: comic fortification, home-defence absurdity). Compose an original shot inside that world — same location grammar, lighting, palette, era and texture — not a copy of the reference frame's composition. The product naturally belongs the object the stakes are guarding, visible just behind the line: the treasure worth fortifying. Style: ugc-creator reveal; palette neutral; camera locked-off then push-in; pacing 2 shots of 5s. Continuity: consistent palette and camera language across 2 shots. Single cinematic still frame, sharp focus on the subject, professional composition, photoreal. No captions, no garbled or fake text, no watermarks.",
+            "model": "fal-ai/nano-banana/edit",
+            "requestId": "mock-mxqodvu0-dknr",
             "status": "generated",
             "error": null,
             "validation": {
@@ -65,71 +75,120 @@
               "reason": "keyframe passes",
               "steering": ""
             },
-            "url": "mock://keyframe-1.png",
-            "productImages": null,
-            "worldAnchor": null
+            "worldAnchor": {
+              "id": "big-buck-bunny-cartoon/009",
+              "file": "world-anchor-big-buck-bunny-cartoon-009.jpg",
+              "world": "big-buck-bunny-cartoon"
+            },
+            "url": "mock://keyframe-3.png",
+            "productImages": []
           },
           "notes": []
         },
         {
           "attempt": 3,
+          "repairRoute": "regen-seed",
+          "repairRoutePhase": "clip",
           "file": "clips/s1/3.mp4",
           "model": "fal-ai/vidu/q3/image-to-video/turbo",
-          "prompt": "hold the product larger and steadier. This is the required change from the previous attempt. Slow motion macro shot of freshly roasted coffee beans tumbling out of a copper roaster drum, wisps of smoke, warm sunrise light through a window. Style: cinematic macro photography, warm golden morning light, shallow depth of field, 35mm film grain. Continuity: Warm, slow, tactile. No faces. Let steam and light carry it. Text short and confident. Keep the subject, framing and look of the start frame; smooth, natural motion. Single continuous take, no cuts. No captions, no garbled or fake text, no watermarks.",
-          "steering": "hold the product larger and steadier",
-          "requestId": "mock-mxqcfh9h-1rqf",
+          "prompt": "Judge smoke kettle promo enters frame with a decisive physical action. Creative mode: World Collision. Use an original recognisable genre world; the product must cause, interrupt, enable or resolve the action. No exact copyrighted characters, scenes or celebrity likenesses. Audience objective: make the brand codes recognisable early and end on a brand-ownable peak image.. Style: ugc-creator reveal; palette neutral; camera locked-off then push-in; pacing 2 shots of 5s. Continuity: consistent palette and camera language across 2 shots. Keep the subject, framing and look of the start frame; smooth, natural motion. Single continuous take, no cuts. No captions, no garbled or fake text, no watermarks.",
+          "steering": null,
+          "requestId": "mock-mxqody9m-26o9",
           "status": "generated",
           "error": null,
           "durationSeconds": 5,
           "validation": {
-            "score": 90,
-            "passed": true,
-            "reason": "retry passes",
-            "steering": ""
+            "score": 20,
+            "passed": false,
+            "reason": "anchor frame clashes with the product",
+            "gateResults": [
+              {
+                "id": "world_collision.ip_safe",
+                "passed": false
+              }
+            ],
+            "steering": "pick a calmer frame"
           },
           "mode": "image-to-video",
           "keyframe": {
-            "file": "clips/s1/2.keyframe.png",
-            "prompt": "centre the product in the first frame. This is the required change from the previous attempt. Slow motion macro shot of freshly roasted coffee beans tumbling out of a copper roaster drum, wisps of smoke, warm sunrise light through a window. Style: cinematic macro photography, warm golden morning light, shallow depth of field, 35mm film grain. Continuity: Warm, slow, tactile. No faces. Let steam and light carry it. Text short and confident. Single cinematic still frame, sharp focus on the subject, professional composition, photoreal. No captions, no garbled or fake text, no watermarks.",
-            "model": "fal-ai/flux/schnell",
-            "requestId": "mock-mxqcfdw1-awm6",
+            "file": "clips/s1/3.keyframe.png",
+            "prompt": "cinematic still of Judge smoke kettle promo, ugc-creator framing, reveal opening. Creative mode: World Collision. Use an original recognisable genre world; the product must cause, interrupt, enable or resolve the action. No exact copyrighted characters, scenes or celebrity likenesses. Audience objective: make the brand codes recognisable early and end on a brand-ownable peak image.. World anchor: the LAST reference image establishes the genre world (Foreground detail: a row of freshly sharpened wooden stakes points at camera across the lower frame, a great leafy oak and sunlit foliage behind. Cartoon siege preparation, absurdly serious.; mood: comic fortification, home-defence absurdity). Compose an original shot inside that world — same location grammar, lighting, palette, era and texture — not a copy of the reference frame's composition. The product naturally belongs the object the stakes are guarding, visible just behind the line: the treasure worth fortifying. Style: ugc-creator reveal; palette neutral; camera locked-off then push-in; pacing 2 shots of 5s. Continuity: consistent palette and camera language across 2 shots. Single cinematic still frame, sharp focus on the subject, professional composition, photoreal. No captions, no garbled or fake text, no watermarks.",
+            "model": "fal-ai/nano-banana/edit",
+            "requestId": "mock-mxqody2z-cglr",
             "status": "generated",
             "error": null,
-            "validation": {
-              "score": 90,
-              "passed": true,
-              "reason": "keyframe passes",
-              "steering": ""
+            "validation": null,
+            "worldAnchor": {
+              "id": "big-buck-bunny-cartoon/009",
+              "file": "world-anchor-big-buck-bunny-cartoon-009.jpg",
+              "world": "big-buck-bunny-cartoon"
             },
             "url": "mock://keyframe-1.png",
-            "productImages": null,
-            "worldAnchor": null,
-            "reusedFrom": 2
+            "productImages": []
           },
           "notes": []
         },
         {
           "attempt": 4,
+          "repairRoute": "re-pick",
+          "repairRoutePhase": "clip",
           "file": "clips/s1/4.mp4",
           "model": "fal-ai/vidu/q3/image-to-video/turbo",
-          "prompt": "hold the product visibly through the final frame. This is the required change from the previous attempt. Slow motion macro shot of freshly roasted coffee beans tumbling out of a copper roaster drum, wisps of smoke, warm sunrise light through a window. Style: cinematic macro photography, warm golden morning light, shallow depth of field, 35mm film grain. Continuity: Warm, slow, tactile. No faces. Let steam and light carry it. Text short and confident. Keep the subject, framing and look of the start frame; smooth, natural motion. Single continuous take, no cuts. No captions, no garbled or fake text, no watermarks.",
-          "steering": "hold the product visibly through the final frame",
-          "requestId": "mock-mxqcg0r5-jb10",
+          "prompt": "pick a calmer frame. This is the required change from the previous attempt. Judge smoke kettle promo enters frame with a decisive physical action. Creative mode: World Collision. Use an original recognisable genre world; the product must cause, interrupt, enable or resolve the action. No exact copyrighted characters, scenes or celebrity likenesses. Audience objective: make the brand codes recognisable early and end on a brand-ownable peak image.. Style: ugc-creator reveal; palette neutral; camera locked-off then push-in; pacing 2 shots of 5s. Continuity: consistent palette and camera language across 2 shots. Keep the subject, framing and look of the start frame; smooth, natural motion. Single continuous take, no cuts. No captions, no garbled or fake text, no watermarks.",
+          "steering": "pick a calmer frame",
+          "requestId": "mock-mxqodztb-k4v8",
           "status": "generated",
           "error": null,
           "durationSeconds": 5,
           "validation": {
             "score": 90,
             "passed": true,
-            "reason": "retry passes",
+            "reason": "clip passes",
+            "steering": ""
+          },
+          "mode": "image-to-video",
+          "keyframe": {
+            "file": "clips/s1/4.keyframe.png",
+            "prompt": "pick a calmer frame. This is the required change from the previous attempt. cinematic still of Judge smoke kettle promo, ugc-creator framing, reveal opening. Creative mode: World Collision. Use an original recognisable genre world; the product must cause, interrupt, enable or resolve the action. No exact copyrighted characters, scenes or celebrity likenesses. Audience objective: make the brand codes recognisable early and end on a brand-ownable peak image.. World anchor: the LAST reference image establishes the genre world (Full-body wide in blackness: the bald old man balances precariously with arms outstretched, each foot on a small floating copper-rimmed platform hovering in empty dark space, thin green light from the left. Ritualised, impossible circus of the machine world.; mood: absurd balance, ritual performance; era: timeless surreal machine-age). Compose an original shot inside that world — same location grammar, lighting, palette, era and texture — not a copy of the reference frame's composition. The product naturally belongs the object he reaches toward or holds while balancing: the thing worth performing the impossible for. Style: ugc-creator reveal; palette neutral; camera locked-off then push-in; pacing 2 shots of 5s. Continuity: consistent palette and camera language across 2 shots. Single cinematic still frame, sharp focus on the subject, professional composition, photoreal. No captions, no garbled or fake text, no watermarks.",
+            "model": "fal-ai/nano-banana/edit",
+            "requestId": "mock-mxqodzi1-fjme",
+            "status": "generated",
+            "error": null,
+            "validation": null,
+            "worldAnchor": {
+              "id": "elephants-dream-surreal/004",
+              "file": "world-anchor-004.jpg",
+              "world": "elephants-dream-surreal"
+            },
+            "url": "mock://keyframe-1.png",
+            "productImages": []
+          },
+          "notes": []
+        },
+        {
+          "attempt": 5,
+          "repairRoute": null,
+          "repairRoutePhase": null,
+          "file": "clips/s1/5.mp4",
+          "model": "fal-ai/vidu/q3/image-to-video/turbo",
+          "prompt": "hold the product visibly through the final frame. This is the required change from the previous attempt. Judge smoke kettle promo enters frame with a decisive physical action. Creative mode: World Collision. Use an original recognisable genre world; the product must cause, interrupt, enable or resolve the action. No exact copyrighted characters, scenes or celebrity likenesses. Audience objective: make the brand codes recognisable early and end on a brand-ownable peak image.. Style: ugc-creator reveal; palette neutral; camera locked-off then push-in; pacing 2 shots of 5s. Continuity: consistent palette and camera language across 2 shots. Keep the subject, framing and look of the start frame; smooth, natural motion. Single continuous take, no cuts. No captions, no garbled or fake text, no watermarks.",
+          "steering": "hold the product visibly through the final frame",
+          "requestId": "mock-mxqoecoz-b52e",
+          "status": "generated",
+          "error": null,
+          "durationSeconds": 5,
+          "validation": {
+            "score": 90,
+            "passed": true,
+            "reason": "clip passes",
             "steering": ""
           },
           "mode": "image-to-video",
           "keyframe": {
             "file": "clips/s1/2.keyframe.png",
-            "prompt": "centre the product in the first frame. This is the required change from the previous attempt. Slow motion macro shot of freshly roasted coffee beans tumbling out of a copper roaster drum, wisps of smoke, warm sunrise light through a window. Style: cinematic macro photography, warm golden morning light, shallow depth of field, 35mm film grain. Continuity: Warm, slow, tactile. No faces. Let steam and light carry it. Text short and confident. Single cinematic still frame, sharp focus on the subject, professional composition, photoreal. No captions, no garbled or fake text, no watermarks.",
-            "model": "fal-ai/flux/schnell",
-            "requestId": "mock-mxqcfdw1-awm6",
+            "prompt": "centre the product in the first frame. This is the required change from the previous attempt. cinematic still of Judge smoke kettle promo, ugc-creator framing, reveal opening. Creative mode: World Collision. Use an original recognisable genre world; the product must cause, interrupt, enable or resolve the action. No exact copyrighted characters, scenes or celebrity likenesses. Audience objective: make the brand codes recognisable early and end on a brand-ownable peak image.. World anchor: the LAST reference image establishes the genre world (Foreground detail: a row of freshly sharpened wooden stakes points at camera across the lower frame, a great leafy oak and sunlit foliage behind. Cartoon siege preparation, absurdly serious.; mood: comic fortification, home-defence absurdity). Compose an original shot inside that world — same location grammar, lighting, palette, era and texture — not a copy of the reference frame's composition. The product naturally belongs the object the stakes are guarding, visible just behind the line: the treasure worth fortifying. Style: ugc-creator reveal; palette neutral; camera locked-off then push-in; pacing 2 shots of 5s. Continuity: consistent palette and camera language across 2 shots. Single cinematic still frame, sharp focus on the subject, professional composition, photoreal. No captions, no garbled or fake text, no watermarks.",
+            "model": "fal-ai/nano-banana/edit",
+            "requestId": "mock-mxqodvu0-dknr",
             "status": "generated",
             "error": null,
             "validation": {
@@ -138,10 +197,14 @@
               "reason": "keyframe passes",
               "steering": ""
             },
-            "url": "mock://keyframe-1.png",
-            "productImages": null,
-            "worldAnchor": null,
-            "reusedFrom": 3
+            "worldAnchor": {
+              "id": "big-buck-bunny-cartoon/009",
+              "file": "world-anchor-big-buck-bunny-cartoon-009.jpg",
+              "world": "big-buck-bunny-cartoon"
+            },
+            "url": "mock://keyframe-3.png",
+            "productImages": [],
+            "reusedFrom": 2
           },
           "notes": []
         }
@@ -149,11 +212,13 @@
     },
     {
       "sceneId": "s2",
-      "acceptedKeyframe": 3,
-      "acceptedAttempt": 3,
+      "acceptedKeyframe": 2,
+      "acceptedAttempt": 4,
       "attempts": [
         {
           "attempt": 1,
+          "repairRoute": null,
+          "repairRoutePhase": null,
           "file": "clips/s2/1.mp4",
           "model": "fal-ai/vidu/q3/text-to-video/turbo",
           "prompt": null,
@@ -166,44 +231,52 @@
           "mode": "image-to-video",
           "keyframe": {
             "file": "clips/s2/1.keyframe.png",
-            "prompt": "Close-up of hot water poured in a slow spiral onto ground coffee in a ceramic pour-over dripper, the coffee bed blooms and bubbles, steam rising, golden backlight. Style: cinematic macro photography, warm golden morning light, shallow depth of field, 35mm film grain. Continuity: Warm, slow, tactile. No faces. Let steam and light carry it. Text short and confident. Single cinematic still frame, sharp focus on the subject, professional composition, photoreal. No captions, no garbled or fake text, no watermarks.",
-            "model": "fal-ai/flux/schnell",
-            "requestId": "mock-mxqcfcd8-k1m5",
+            "prompt": "cinematic still of Judge smoke kettle promo, payoff composition matching the opening look. Creative mode: World Collision. Use an original recognisable genre world; the product must cause, interrupt, enable or resolve the action. No exact copyrighted characters, scenes or celebrity likenesses. Audience objective: make the brand codes recognisable early and end on a brand-ownable peak image.. World anchor: the LAST reference image establishes the genre world (Foreground detail: a row of freshly sharpened wooden stakes points at camera across the lower frame, a great leafy oak and sunlit foliage behind. Cartoon siege preparation, absurdly serious.; mood: comic fortification, home-defence absurdity). Compose an original shot inside that world — same location grammar, lighting, palette, era and texture — not a copy of the reference frame's composition. The product naturally belongs the object the stakes are guarding, visible just behind the line: the treasure worth fortifying. Style: ugc-creator reveal; palette neutral; camera locked-off then push-in; pacing 2 shots of 5s. Continuity: consistent palette and camera language across 2 shots. Single cinematic still frame, sharp focus on the subject, professional composition, photoreal. No captions, no garbled or fake text, no watermarks.",
+            "model": "fal-ai/nano-banana/edit",
+            "requestId": "mock-mxqodv6k-af53",
             "status": "generated",
             "error": null,
             "validation": {
               "score": 10,
               "passed": false,
               "reason": "keyframe product is unreadable",
+              "fix": "product_missing_or_late",
               "steering": "centre the product in the first frame"
             },
-            "url": "mock://keyframe-1.png",
-            "productImages": null,
-            "worldAnchor": null
+            "worldAnchor": {
+              "id": "big-buck-bunny-cartoon/009",
+              "file": "world-anchor-big-buck-bunny-cartoon-009.jpg",
+              "world": "big-buck-bunny-cartoon"
+            },
+            "url": "mock://keyframe-2.png",
+            "productImages": []
           }
         },
         {
           "attempt": 2,
+          "repairRoute": "regen-prompt",
+          "repairRoutePhase": "keyframe",
           "file": "clips/s2/2.mp4",
           "model": "fal-ai/vidu/q3/image-to-video/turbo",
-          "prompt": "Close-up of hot water poured in a slow spiral onto ground coffee in a ceramic pour-over dripper, the coffee bed blooms and bubbles, steam rising, golden backlight. Style: cinematic macro photography, warm golden morning light, shallow depth of field, 35mm film grain. Continuity: Warm, slow, tactile. No faces. Let steam and light carry it. Text short and confident. Keep the subject, framing and look of the start frame; smooth, natural motion. Single continuous take, no cuts. No captions, no garbled or fake text, no watermarks.",
+          "prompt": "Judge smoke kettle promo resolves the shot with a clear payoff moment for the viewer. Creative mode: World Collision. Use an original recognisable genre world; the product must cause, interrupt, enable or resolve the action. No exact copyrighted characters, scenes or celebrity likenesses. Audience objective: make the brand codes recognisable early and end on a brand-ownable peak image.. Style: ugc-creator reveal; palette neutral; camera locked-off then push-in; pacing 2 shots of 5s. Continuity: consistent palette and camera language across 2 shots. Keep the subject, framing and look of the start frame; smooth, natural motion. Single continuous take, no cuts. No captions, no garbled or fake text, no watermarks.",
           "steering": "centre the product in the first frame",
-          "requestId": "mock-mxqcffbo-4l5x",
+          "requestId": "mock-mxqodwkr-a2nh",
           "status": "generated",
           "error": null,
           "durationSeconds": 5,
           "validation": {
-            "score": 10,
+            "score": 15,
             "passed": false,
-            "reason": "product is unreadable",
-            "steering": "hold the product larger and steadier"
+            "reason": "object melts mid-shot",
+            "fix": "anatomy_or_object_slop",
+            "steering": ""
           },
           "mode": "image-to-video",
           "keyframe": {
             "file": "clips/s2/2.keyframe.png",
-            "prompt": "centre the product in the first frame. This is the required change from the previous attempt. Close-up of hot water poured in a slow spiral onto ground coffee in a ceramic pour-over dripper, the coffee bed blooms and bubbles, steam rising, golden backlight. Style: cinematic macro photography, warm golden morning light, shallow depth of field, 35mm film grain. Continuity: Warm, slow, tactile. No faces. Let steam and light carry it. Text short and confident. Single cinematic still frame, sharp focus on the subject, professional composition, photoreal. No captions, no garbled or fake text, no watermarks.",
-            "model": "fal-ai/flux/schnell",
-            "requestId": "mock-mxqcfehr-hyh6",
+            "prompt": "centre the product in the first frame. This is the required change from the previous attempt. cinematic still of Judge smoke kettle promo, payoff composition matching the opening look. Creative mode: World Collision. Use an original recognisable genre world; the product must cause, interrupt, enable or resolve the action. No exact copyrighted characters, scenes or celebrity likenesses. Audience objective: make the brand codes recognisable early and end on a brand-ownable peak image.. World anchor: the LAST reference image establishes the genre world (Foreground detail: a row of freshly sharpened wooden stakes points at camera across the lower frame, a great leafy oak and sunlit foliage behind. Cartoon siege preparation, absurdly serious.; mood: comic fortification, home-defence absurdity). Compose an original shot inside that world — same location grammar, lighting, palette, era and texture — not a copy of the reference frame's composition. The product naturally belongs the object the stakes are guarding, visible just behind the line: the treasure worth fortifying. Style: ugc-creator reveal; palette neutral; camera locked-off then push-in; pacing 2 shots of 5s. Continuity: consistent palette and camera language across 2 shots. Single cinematic still frame, sharp focus on the subject, professional composition, photoreal. No captions, no garbled or fake text, no watermarks.",
+            "model": "fal-ai/nano-banana/edit",
+            "requestId": "mock-mxqodw7b-18es",
             "status": "generated",
             "error": null,
             "validation": {
@@ -212,46 +285,93 @@
               "reason": "keyframe passes",
               "steering": ""
             },
-            "url": "mock://keyframe-1.png",
-            "productImages": null,
-            "worldAnchor": null
+            "worldAnchor": {
+              "id": "big-buck-bunny-cartoon/009",
+              "file": "world-anchor-big-buck-bunny-cartoon-009.jpg",
+              "world": "big-buck-bunny-cartoon"
+            },
+            "url": "mock://keyframe-3.png",
+            "productImages": []
           },
           "notes": []
         },
         {
           "attempt": 3,
+          "repairRoute": "regen-seed",
+          "repairRoutePhase": "clip",
           "file": "clips/s2/3.mp4",
           "model": "fal-ai/vidu/q3/image-to-video/turbo",
-          "prompt": "hold the product larger and steadier. This is the required change from the previous attempt. Close-up of hot water poured in a slow spiral onto ground coffee in a ceramic pour-over dripper, the coffee bed blooms and bubbles, steam rising, golden backlight. Style: cinematic macro photography, warm golden morning light, shallow depth of field, 35mm film grain. Continuity: Warm, slow, tactile. No faces. Let steam and light carry it. Text short and confident. Keep the subject, framing and look of the start frame; smooth, natural motion. Single continuous take, no cuts. No captions, no garbled or fake text, no watermarks.",
-          "steering": "hold the product larger and steadier",
-          "requestId": "mock-mxqcfiki-996x",
+          "prompt": "Judge smoke kettle promo resolves the shot with a clear payoff moment for the viewer. Creative mode: World Collision. Use an original recognisable genre world; the product must cause, interrupt, enable or resolve the action. No exact copyrighted characters, scenes or celebrity likenesses. Audience objective: make the brand codes recognisable early and end on a brand-ownable peak image.. Style: ugc-creator reveal; palette neutral; camera locked-off then push-in; pacing 2 shots of 5s. Continuity: consistent palette and camera language across 2 shots. Keep the subject, framing and look of the start frame; smooth, natural motion. Single continuous take, no cuts. No captions, no garbled or fake text, no watermarks.",
+          "steering": null,
+          "requestId": "mock-mxqodz14-b79o",
+          "status": "generated",
+          "error": null,
+          "durationSeconds": 5,
+          "validation": {
+            "score": 20,
+            "passed": false,
+            "reason": "anchor frame clashes with the product",
+            "gateResults": [
+              {
+                "id": "world_collision.ip_safe",
+                "passed": false
+              }
+            ],
+            "steering": "pick a calmer frame"
+          },
+          "mode": "image-to-video",
+          "keyframe": {
+            "file": "clips/s2/3.keyframe.png",
+            "prompt": "cinematic still of Judge smoke kettle promo, payoff composition matching the opening look. Creative mode: World Collision. Use an original recognisable genre world; the product must cause, interrupt, enable or resolve the action. No exact copyrighted characters, scenes or celebrity likenesses. Audience objective: make the brand codes recognisable early and end on a brand-ownable peak image.. World anchor: the LAST reference image establishes the genre world (Foreground detail: a row of freshly sharpened wooden stakes points at camera across the lower frame, a great leafy oak and sunlit foliage behind. Cartoon siege preparation, absurdly serious.; mood: comic fortification, home-defence absurdity). Compose an original shot inside that world — same location grammar, lighting, palette, era and texture — not a copy of the reference frame's composition. The product naturally belongs the object the stakes are guarding, visible just behind the line: the treasure worth fortifying. Style: ugc-creator reveal; palette neutral; camera locked-off then push-in; pacing 2 shots of 5s. Continuity: consistent palette and camera language across 2 shots. Single cinematic still frame, sharp focus on the subject, professional composition, photoreal. No captions, no garbled or fake text, no watermarks.",
+            "model": "fal-ai/nano-banana/edit",
+            "requestId": "mock-mxqodysg-wke",
+            "status": "generated",
+            "error": null,
+            "validation": null,
+            "worldAnchor": {
+              "id": "big-buck-bunny-cartoon/009",
+              "file": "world-anchor-big-buck-bunny-cartoon-009.jpg",
+              "world": "big-buck-bunny-cartoon"
+            },
+            "url": "mock://keyframe-2.png",
+            "productImages": []
+          },
+          "notes": []
+        },
+        {
+          "attempt": 4,
+          "repairRoute": "re-pick",
+          "repairRoutePhase": "clip",
+          "file": "clips/s2/4.mp4",
+          "model": "fal-ai/vidu/q3/image-to-video/turbo",
+          "prompt": "pick a calmer frame. This is the required change from the previous attempt. Judge smoke kettle promo resolves the shot with a clear payoff moment for the viewer. Creative mode: World Collision. Use an original recognisable genre world; the product must cause, interrupt, enable or resolve the action. No exact copyrighted characters, scenes or celebrity likenesses. Audience objective: make the brand codes recognisable early and end on a brand-ownable peak image.. Style: ugc-creator reveal; palette neutral; camera locked-off then push-in; pacing 2 shots of 5s. Continuity: consistent palette and camera language across 2 shots. Keep the subject, framing and look of the start frame; smooth, natural motion. Single continuous take, no cuts. No captions, no garbled or fake text, no watermarks.",
+          "steering": "pick a calmer frame",
+          "requestId": "mock-mxqoe0sq-2yn5",
           "status": "generated",
           "error": null,
           "durationSeconds": 5,
           "validation": {
             "score": 90,
             "passed": true,
-            "reason": "retry passes",
+            "reason": "clip passes",
             "steering": ""
           },
           "mode": "image-to-video",
           "keyframe": {
-            "file": "clips/s2/2.keyframe.png",
-            "prompt": "centre the product in the first frame. This is the required change from the previous attempt. Close-up of hot water poured in a slow spiral onto ground coffee in a ceramic pour-over dripper, the coffee bed blooms and bubbles, steam rising, golden backlight. Style: cinematic macro photography, warm golden morning light, shallow depth of field, 35mm film grain. Continuity: Warm, slow, tactile. No faces. Let steam and light carry it. Text short and confident. Single cinematic still frame, sharp focus on the subject, professional composition, photoreal. No captions, no garbled or fake text, no watermarks.",
-            "model": "fal-ai/flux/schnell",
-            "requestId": "mock-mxqcfehr-hyh6",
+            "file": "clips/s2/4.keyframe.png",
+            "prompt": "pick a calmer frame. This is the required change from the previous attempt. cinematic still of Judge smoke kettle promo, payoff composition matching the opening look. Creative mode: World Collision. Use an original recognisable genre world; the product must cause, interrupt, enable or resolve the action. No exact copyrighted characters, scenes or celebrity likenesses. Audience objective: make the brand codes recognisable early and end on a brand-ownable peak image.. World anchor: the LAST reference image establishes the genre world (Full-body wide in blackness: the bald old man balances precariously with arms outstretched, each foot on a small floating copper-rimmed platform hovering in empty dark space, thin green light from the left. Ritualised, impossible circus of the machine world.; mood: absurd balance, ritual performance; era: timeless surreal machine-age). Compose an original shot inside that world — same location grammar, lighting, palette, era and texture — not a copy of the reference frame's composition. The product naturally belongs the object he reaches toward or holds while balancing: the thing worth performing the impossible for. Style: ugc-creator reveal; palette neutral; camera locked-off then push-in; pacing 2 shots of 5s. Continuity: consistent palette and camera language across 2 shots. Single cinematic still frame, sharp focus on the subject, professional composition, photoreal. No captions, no garbled or fake text, no watermarks.",
+            "model": "fal-ai/nano-banana/edit",
+            "requestId": "mock-mxqoe0cy-iedv",
             "status": "generated",
             "error": null,
-            "validation": {
-              "score": 90,
-              "passed": true,
-              "reason": "keyframe passes",
-              "steering": ""
+            "validation": null,
+            "worldAnchor": {
+              "id": "elephants-dream-surreal/004",
+              "file": "world-anchor-004.jpg",
+              "world": "elephants-dream-surreal"
             },
-            "url": "mock://keyframe-1.png",
-            "productImages": null,
-            "worldAnchor": null,
-            "reusedFrom": 2
+            "url": "mock://keyframe-3.png",
+            "productImages": []
           },
           "notes": []
         }
