@@ -1,0 +1,81 @@
+{
+  "runId": "judge-smoke",
+  "status": "done",
+  "currentStage": "output",
+  "stages": [
+    {
+      "id": "brief",
+      "label": "Brief",
+      "status": "done",
+      "startedAt": "2026-12-16T16:26:58.146Z",
+      "finishedAt": "2026-12-16T16:26:58.192Z",
+      "note": "Brief file · effort 1"
+    },
+    {
+      "id": "references",
+      "label": "References",
+      "status": "skipped",
+      "startedAt": null,
+      "finishedAt": "2026-12-16T16:26:58.511Z",
+      "note": "not executed by the deterministic post-plan production runner"
+    },
+    {
+      "id": "goals",
+      "label": "Goals",
+      "status": "skipped",
+      "startedAt": null,
+      "finishedAt": "2026-12-16T16:26:58.511Z",
+      "note": "not executed by the deterministic post-plan production runner"
+    },
+    {
+      "id": "scoring",
+      "label": "Scoring",
+      "status": "skipped",
+      "startedAt": null,
+      "finishedAt": "2026-12-16T16:26:58.513Z",
+      "note": "not executed by the deterministic post-plan production runner"
+    },
+    {
+      "id": "clips",
+      "label": "Clips",
+      "status": "done",
+      "startedAt": "2026-12-16T16:26:58.519Z",
+      "finishedAt": "2026-12-16T16:27:08.596Z",
+      "note": "animate accepted keyframes into scene clips"
+    },
+    {
+      "id": "clip_validation",
+      "label": "Clip validation",
+      "status": "done",
+      "startedAt": "2026-12-16T16:26:58.522Z",
+      "finishedAt": "2026-12-16T16:27:08.588Z",
+      "note": "operator validation worker; 2 repair attempt(s)"
+    },
+    {
+      "id": "composition",
+      "label": "Composition",
+      "status": "done",
+      "startedAt": "2026-12-16T16:27:08.599Z",
+      "finishedAt": "2026-12-16T16:27:28.187Z",
+      "note": "compose accepted clips into a deliverable"
+    },
+    {
+      "id": "final_validation",
+      "label": "Final validation",
+      "status": "done",
+      "startedAt": "2026-12-16T16:27:28.190Z",
+      "finishedAt": "2026-12-16T16:27:45.623Z",
+      "note": "select the highest-scoring composition"
+    },
+    {
+      "id": "output",
+      "label": "Output",
+      "status": "done",
+      "startedAt": "2026-12-16T16:27:45.626Z",
+      "finishedAt": "2026-12-16T16:27:45.639Z",
+      "note": "exported to outputs/judge-smoke"
+    }
+  ],
+  "createdAt": "2026-12-16T16:26:58.146Z",
+  "updatedAt": "2026-12-16T16:27:45.639Z"
+}

@@ -14,3 +14,20 @@ build/
 *.tmp
 
 runs/
+# Generated exports are local artifacts, not source. (Files already tracked in
+# outputs/ remain tracked until deliberately untracked.)
+outputs/
+
+# Do not commit video/audio media. Existing tracked fixtures and sample assets
+# remain tracked for compatibility, but new media artifacts stay local.
+*.mp4
+*.mov
+*.webm
+*.mkv
+*.avi
+*.m4v
+*.mp3
+*.wav
+*.m4a
+*.aac
+*.ogg

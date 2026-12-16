@@ -1,0 +1,2359 @@
+{
+  "brief": "runs/judge-smoke/brief.json",
+  "output_video": "outputs/judge-smoke/final.mp4",
+  "started_at": "2026-12-16T16:26:58.146Z",
+  "finished_at": "2026-12-16T16:27:45.639Z",
+  "steps": [
+    {
+      "id": "step-1",
+      "name": "brief",
+      "stage": "brief",
+      "model": null,
+      "requestId": null,
+      "inputs": {
+        "source": "file"
+      },
+      "prompt": null,
+      "tool_calls": [],
+      "outputs": {
+        "brief": {
+          "runId": "judge-smoke",
+          "source": "file",
+          "file": null,
+          "promote": "Judge smoke artifact",
+          "objective": "Prove the deterministic production control plane offline in mock mode.",
+          "url": "",
+          "platform": "TikTok",
+          "videoType": "",
+          "domain": "",
+          "aspectRatio": "9:16",
+          "notes": "",
+          "raw": "Offline deterministic proof run.",
+          "submittedAt": "2026-12-16T16:26:58.150Z"
+        },
+        "config": {
+          "effort": 1,
+          "scenes": 2,
+          "clipSeconds": 5,
+          "parallelism": 2,
+          "videoModel": "fal-ai/vidu/q3/text-to-video/turbo",
+          "imageModel": "fal-ai/flux/schnell",
+          "resolution": "480p",
+          "referencesCount": 2,
+          "goalsCount": 3,
+          "clipRetries": 1,
+          "finalRetries": 1,
+          "passScore": 50,
+          "timeBudgetMinutes": 6,
+          "scorer": "haiku",
+          "compositor": "ffmpeg",
+          "audio": true,
+          "keyframes": true,
+          "audienceObjective": "auto",
+          "creativeMode": "auto",
+          "assuranceMode": "standard",
+          "outputLongEdge": 1280
+        }
+      },
+      "duration_ms": null,
+      "at": "2026-12-16T16:26:58.183Z",
+      "prev": "05775cb6f97df13558bbe060ea13c17d5d9d22d0f78adc09954a0c3e023c173a",
+      "hash": "1fc5e96bceefd54daee06d98893c8d2d2c57e2ec4de03e4c735a5565703d57ef"
+    },
+    {
+      "id": "step-2",
+      "name": "resolve-mode-context",
+      "stage": "brief",
+      "model": null,
+      "requestId": null,
+      "inputs": {
+        "configured": {
+          "audienceObjective": "auto",
+          "creativeMode": "auto",
+          "assuranceMode": "standard"
+        }
+      },
+      "prompt": null,
+      "tool_calls": [],
+      "outputs": {
+        "modeContext": {
+          "audienceObjective": "remember_brand",
+          "creativeMode": "brandcraft",
+          "assuranceMode": "standard",
+          "selection": {
+            "audienceObjective": {
+              "id": "remember_brand",
+              "reason": "no stronger behavioural signal; defaulting to brand memory",
+              "source": "inferred"
+            },
+            "creativeMode": {
+              "id": "brandcraft",
+              "reason": "brief is product/brand-led, so product truth and craft are the safest differentiators",
+              "source": "inferred"
+            },
+            "assuranceMode": {
+              "id": "standard",
+              "source": "explicit",
+              "reason": "Normal technical, objective and mode gates."
+            }
+          }
+        },
+        "file": "mode_context.json"
+      },
+      "duration_ms": null,
+      "at": "2026-12-16T16:26:58.190Z",
+      "causal_shape": "evidence → decision → consequence",
+      "evidence": [
+        "brief promote/objective: Judge smoke artifact — Prove the deterministic production control plane offline in mock mode.",
+        "audience objective selection: no stronger behavioural signal; defaulting to brand memory",
+        "creative mode selection: brief is product/brand-led, so product truth and craft are the safest differentiators"
+      ],
+      "decision": "run uses remember_brand × brandcraft × standard",
+      "consequence": "goal writing, scoring, keyframe/clip/final validation and repair steering must apply this objective and mode as hard constraints",
+      "rationale": "one explicit creative contract per run makes output differences intentional rather than prompt decoration",
+      "alternatives_rejected": [],
+      "before": null,
+      "after": null,
+      "prev": "1fc5e96bceefd54daee06d98893c8d2d2c57e2ec4de03e4c735a5565703d57ef",
+      "hash": "46edc90afa1d8e5237b111d0b169d0333994aa5afe113b7bdaf75e1a023a8311"
+    },
+    {
+      "id": "step-3",
+      "name": "runner:policy",
+      "stage": "clips",
+      "model": null,
+      "requestId": null,
+      "inputs": {
+        "action": "deterministic-production",
+        "policyVersion": "production-policy/1",
+        "spendAuthorized": true,
+        "authorizationSource": "produce-authorize-spend"
+      },
+      "prompt": null,
+      "tool_calls": [],
+      "outputs": {
+        "allowed": true,
+        "warnings": [],
+        "scenes": 2,
+        "upstreamStagesSkipped": [
+          "references",
+          "goals",
+          "scoring"
+        ]
+      },
+      "duration_ms": null,
+      "at": "2026-12-16T16:26:58.516Z",
+      "prev": "46edc90afa1d8e5237b111d0b169d0333994aa5afe113b7bdaf75e1a023a8311",
+      "hash": "8a78e029a141751ffdf7ed4fce895eebf25f568362aac972061ad64d08c161ef"
+    },
+    {
+      "id": "step-4",
+      "name": "runner:step-start",
+      "stage": "clips",
+      "model": null,
+      "requestId": null,
+      "inputs": {
+        "runner": "production",
+        "step": "keyframes"
+      },
+      "prompt": null,
+      "tool_calls": [],
+      "outputs": {
+        "pid": 13957,
+        "stateStatus": "running"
+      },
+      "duration_ms": null,
+      "at": "2026-12-16T16:26:58.521Z",
+      "prev": "8a78e029a141751ffdf7ed4fce895eebf25f568362aac972061ad64d08c161ef",
+      "hash": "11abac5248e966d4164de939a6dbd71ba0d2bd659181ab620f0f34fd43db09ea"
+    },
+    {
+      "id": "step-5",
+      "name": "policy:allow",
+      "stage": "clips",
+      "model": null,
+      "requestId": null,
+      "inputs": {
+        "action": "paid-generation",
+        "policyVersion": "production-policy/1"
+      },
+      "prompt": null,
+      "tool_calls": [],
+      "outputs": {
+        "allowed": true,
+        "errors": [],
+        "warnings": []
+      },
+      "duration_ms": null,
+      "at": "2026-12-16T16:26:58.526Z",
+      "prev": "11abac5248e966d4164de939a6dbd71ba0d2bd659181ab620f0f34fd43db09ea",
+      "hash": "9b131c7435b21939703090f3e7bd9d68ebf7829048c13c22a44b809ec1b03568"
+    },
+    {
+      "id": "step-6",
+      "name": "keyframe:s1#1",
+      "stage": "clips",
+      "model": "fal-ai/flux/schnell",
+      "requestId": "mock-mxqcfc7a-g6vv",
+      "inputs": {
+        "sceneId": "s1",
+        "attempt": 1,
+        "steering": null,
+        "aspectRatio": "9:16",
+        "seconds": 5,
+        "resolution": "480p",
+        "keyframesOnly": true
+      },
+      "prompt": "Slow motion macro shot of freshly roasted coffee beans tumbling out of a copper roaster drum, wisps of smoke, warm sunrise light through a window. Style: cinematic macro photography, warm golden morning light, shallow depth of field, 35mm film grain. Continuity: Warm, slow, tactile. No faces. Let steam and light carry it. Text short and confident. Single cinematic still frame, sharp focus on the subject, professional composition, photoreal. No captions, no garbled or fake text, no watermarks.",
+      "tool_calls": [
+        {
+          "tool": "fal:fal-ai/flux/schnell",
+          "arguments": {
+            "prompt": "Slow motion macro shot of freshly roasted coffee beans tumbling out of a copper roaster drum, wisps of smoke, warm sunrise light through a window. Style: cinematic macro photography, warm golden morning light, shallow depth of field, 35mm film grain. Continuity: Warm, slow, tactile. No faces. Let steam and light carry it. Text short and confident. Single cinematic still frame, sharp focus on the subject, professional composition, photoreal. No captions, no garbled or fake text, no watermarks.",
+            "image_size": "portrait_16_9",
+            "num_images": 1,
+            "output_format": "png",
+            "enable_safety_checker": true
+          },
+          "result": {
+            "requestId": "mock-mxqcfc7a-g6vv",
+            "status": "ok",
+            "url": "mock://keyframe-1.png",
+            "cost": 0,
+            "metrics": null,
+            "error": null,
+            "duration_ms": 343,
+            "submitOutcomeUnknown": false
+          }
+        }
+      ],
+      "outputs": {
+        "file": "clips/s1/1.keyframe.png",
+        "productImages": null,
+        "error": null,
+        "cost": 0,
+        "costEstimated": 0
+      },
+      "duration_ms": 343,
+      "at": "2026-12-16T16:26:59.208Z",
+      "prev": "9b131c7435b21939703090f3e7bd9d68ebf7829048c13c22a44b809ec1b03568",
+      "hash": "225ed9288581f3a5f362aaa6a621ce8896d79a0c3d636bf3cdd863c32b9d21f1"
+    },
+    {
+      "id": "step-7",
+      "name": "keyframe:s2#1",
+      "stage": "clips",
+      "model": "fal-ai/flux/schnell",
+      "requestId": "mock-mxqcfcd8-k1m5",
+      "inputs": {
+        "sceneId": "s2",
+        "attempt": 1,
+        "steering": null,
+        "aspectRatio": "9:16",
+        "seconds": 5,
+        "resolution": "480p",
+        "keyframesOnly": true
+      },
+      "prompt": "Close-up of hot water poured in a slow spiral onto ground coffee in a ceramic pour-over dripper, the coffee bed blooms and bubbles, steam rising, golden backlight. Style: cinematic macro photography, warm golden morning light, shallow depth of field, 35mm film grain. Continuity: Warm, slow, tactile. No faces. Let steam and light carry it. Text short and confident. Single cinematic still frame, sharp focus on the subject, professional composition, photoreal. No captions, no garbled or fake text, no watermarks.",
+      "tool_calls": [
+        {
+          "tool": "fal:fal-ai/flux/schnell",
+          "arguments": {
+            "prompt": "Close-up of hot water poured in a slow spiral onto ground coffee in a ceramic pour-over dripper, the coffee bed blooms and bubbles, steam rising, golden backlight. Style: cinematic macro photography, warm golden morning light, shallow depth of field, 35mm film grain. Continuity: Warm, slow, tactile. No faces. Let steam and light carry it. Text short and confident. Single cinematic still frame, sharp focus on the subject, professional composition, photoreal. No captions, no garbled or fake text, no watermarks.",
+            "image_size": "portrait_16_9",
+            "num_images": 1,
+            "output_format": "png",
+            "enable_safety_checker": true
+          },
+          "result": {
+            "requestId": "mock-mxqcfcd8-k1m5",
+            "status": "ok",
+            "url": "mock://keyframe-1.png",
+            "cost": 0,
+            "metrics": null,
+            "error": null,
+            "duration_ms": 373,
+            "submitOutcomeUnknown": false
+          }
+        }
+      ],
+      "outputs": {
+        "file": "clips/s2/1.keyframe.png",
+        "productImages": null,
+        "error": null,
+        "cost": 0,
+        "costEstimated": 0
+      },
+      "duration_ms": 373,
+      "at": "2026-12-16T16:26:59.619Z",
+      "prev": "225ed9288581f3a5f362aaa6a621ce8896d79a0c3d636bf3cdd863c32b9d21f1",
+      "hash": "20755059d9104f2a9d6312bbee3b21b3961c6f8aad13814c59649d1d2ae6de0c"
+    },
+    {
+      "id": "step-8",
+      "name": "generate-keyframes:summary",
+      "stage": "clips",
+      "model": "fal-ai/vidu/q3/text-to-video/turbo",
+      "requestId": null,
+      "inputs": {
+        "scene": null,
+        "steering": null,
+        "parallelism": 2,
+        "keyframes": true
+      },
+      "prompt": null,
+      "tool_calls": [],
+      "outputs": {
+        "model": "fal-ai/vidu/q3/text-to-video/turbo",
+        "imageModel": "fal-ai/flux/schnell",
+        "productImages": [],
+        "keyframesOnly": true,
+        "scenes": 2,
+        "produced": 2,
+        "failed": 0,
+        "stopped": null,
+        "clipTimeoutSeconds": 240,
+        "balanceBefore": null,
+        "balanceAfter": null,
+        "floor": 90,
+        "spent": null,
+        "seconds": 1,
+        "estimatedSpendUsd": 0,
+        "runCostCapUsd": 2,
+        "note": "spent is the account balance delta: it lags by a few seconds and includes any concurrent fal use on the account; estimatedSpendUsd is the per-call estimate used for the run cost cap"
+      },
+      "duration_ms": 1511,
+      "at": "2026-12-16T16:27:00.053Z",
+      "prev": "20755059d9104f2a9d6312bbee3b21b3961c6f8aad13814c59649d1d2ae6de0c",
+      "hash": "609e688b9fe4e3768ed86d57d1d80831723ac715531c5f27753d7fe333745b84"
+    },
+    {
+      "id": "step-9",
+      "name": "clip-validation:keyframe",
+      "stage": "clip_validation",
+      "model": null,
+      "requestId": null,
+      "inputs": {
+        "phase": "keyframe",
+        "commandConfigured": true
+      },
+      "prompt": null,
+      "tool_calls": [],
+      "outputs": {
+        "error": null,
+        "unavailableWritten": [],
+        "workerFilesPresent": [
+          "clips/s1/1.keyframe.validation.json",
+          "clips/s2/1.keyframe.validation.json"
+        ],
+        "unavailable": false
+      },
+      "duration_ms": null,
+      "at": "2026-12-16T16:27:00.655Z",
+      "prev": "609e688b9fe4e3768ed86d57d1d80831723ac715531c5f27753d7fe333745b84",
+      "hash": "e211da4f7910d14d851da4ba87ddb31c2f76fcaf8e6e94349882a191a45d78cb"
+    },
+    {
+      "id": "step-10",
+      "name": "accept-clips",
+      "stage": "clip_validation",
+      "model": null,
+      "requestId": null,
+      "inputs": {},
+      "prompt": null,
+      "tool_calls": [],
+      "outputs": {
+        "scenes": [
+          {
+            "sceneId": "s1",
+            "acceptedKeyframe": 1,
+            "keyframeScore": 10,
+            "keyframePassed": false,
+            "acceptedAttempt": null,
+            "score": null,
+            "passed": false,
+            "attempts": 1
+          },
+          {
+            "sceneId": "s2",
+            "acceptedKeyframe": 1,
+            "keyframeScore": 10,
+            "keyframePassed": false,
+            "acceptedAttempt": null,
+            "score": null,
+            "passed": false,
+            "attempts": 1
+          }
+        ]
+      },
+      "duration_ms": null,
+      "at": "2026-12-16T16:27:00.666Z",
+      "decision": "best-scoring attempt per scene",
+      "prev": "e211da4f7910d14d851da4ba87ddb31c2f76fcaf8e6e94349882a191a45d78cb",
+      "hash": "b78b31d65206018aa98577abed2abe7fd1a327c2c423ae9daed9ed271b4acbc6"
+    },
+    {
+      "id": "step-11",
+      "name": "policy:allow",
+      "stage": "clips",
+      "model": null,
+      "requestId": null,
+      "inputs": {
+        "action": "paid-generation",
+        "policyVersion": "production-policy/1"
+      },
+      "prompt": null,
+      "tool_calls": [],
+      "outputs": {
+        "allowed": true,
+        "errors": [],
+        "warnings": []
+      },
+      "duration_ms": null,
+      "at": "2026-12-16T16:27:00.675Z",
+      "prev": "b78b31d65206018aa98577abed2abe7fd1a327c2c423ae9daed9ed271b4acbc6",
+      "hash": "06817308152b37eeb6c6683f05f10ee8f949abe26e71b6ba87504338952f5e63"
+    },
+    {
+      "id": "step-12",
+      "name": "keyframe:s1#2",
+      "stage": "clips",
+      "model": "fal-ai/flux/schnell",
+      "requestId": "mock-mxqcfdw1-awm6",
+      "inputs": {
+        "sceneId": "s1",
+        "attempt": 2,
+        "steering": "centre the product in the first frame",
+        "aspectRatio": "9:16",
+        "seconds": 5,
+        "resolution": "480p",
+        "keyframesOnly": true
+      },
+      "prompt": "centre the product in the first frame. This is the required change from the previous attempt. Slow motion macro shot of freshly roasted coffee beans tumbling out of a copper roaster drum, wisps of smoke, warm sunrise light through a window. Style: cinematic macro photography, warm golden morning light, shallow depth of field, 35mm film grain. Continuity: Warm, slow, tactile. No faces. Let steam and light carry it. Text short and confident. Single cinematic still frame, sharp focus on the subject, professional composition, photoreal. No captions, no garbled or fake text, no watermarks.",
+      "tool_calls": [
+        {
+          "tool": "fal:fal-ai/flux/schnell",
+          "arguments": {
+            "prompt": "centre the product in the first frame. This is the required change from the previous attempt. Slow motion macro shot of freshly roasted coffee beans tumbling out of a copper roaster drum, wisps of smoke, warm sunrise light through a window. Style: cinematic macro photography, warm golden morning light, shallow depth of field, 35mm film grain. Continuity: Warm, slow, tactile. No faces. Let steam and light carry it. Text short and confident. Single cinematic still frame, sharp focus on the subject, professional composition, photoreal. No captions, no garbled or fake text, no watermarks.",
+            "image_size": "portrait_16_9",
+            "num_images": 1,
+            "output_format": "png",
+            "enable_safety_checker": true
+          },
+          "result": {
+            "requestId": "mock-mxqcfdw1-awm6",
+            "status": "ok",
+            "url": "mock://keyframe-1.png",
+            "cost": 0,
+            "metrics": null,
+            "error": null,
+            "duration_ms": 360,
+            "submitOutcomeUnknown": false
+          }
+        }
+      ],
+      "outputs": {
+        "file": "clips/s1/2.keyframe.png",
+        "productImages": null,
+        "error": null,
+        "cost": 0,
+        "costEstimated": 0
+      },
+      "duration_ms": 360,
+      "at": "2026-12-16T16:27:01.431Z",
+      "prev": "06817308152b37eeb6c6683f05f10ee8f949abe26e71b6ba87504338952f5e63",
+      "hash": "9147661144479b774a764f41a7b3dd638b1b2d434f73772f534e3b050e3d699b"
+    },
+    {
+      "id": "step-13",
+      "name": "generate-keyframes:summary",
+      "stage": "clips",
+      "model": "fal-ai/vidu/q3/text-to-video/turbo",
+      "requestId": null,
+      "inputs": {
+        "scene": "s1",
+        "steering": "centre the product in the first frame",
+        "parallelism": 2,
+        "keyframes": true
+      },
+      "prompt": null,
+      "tool_calls": [],
+      "outputs": {
+        "model": "fal-ai/vidu/q3/text-to-video/turbo",
+        "imageModel": "fal-ai/flux/schnell",
+        "productImages": [],
+        "keyframesOnly": true,
+        "scenes": 1,
+        "produced": 1,
+        "failed": 0,
+        "stopped": null,
+        "clipTimeoutSeconds": 240,
+        "balanceBefore": null,
+        "balanceAfter": null,
+        "floor": 90,
+        "spent": null,
+        "seconds": 1,
+        "estimatedSpendUsd": 0,
+        "runCostCapUsd": 2,
+        "note": "spent is the account balance delta: it lags by a few seconds and includes any concurrent fal use on the account; estimatedSpendUsd is the per-call estimate used for the run cost cap"
+      },
+      "duration_ms": 892,
+      "at": "2026-12-16T16:27:01.566Z",
+      "prev": "9147661144479b774a764f41a7b3dd638b1b2d434f73772f534e3b050e3d699b",
+      "hash": "4c51a341477aff1476eaedda01cc3ccf702abb3d3e8566978875b9423eb427ea"
+    },
+    {
+      "id": "step-14",
+      "name": "policy:allow",
+      "stage": "clips",
+      "model": null,
+      "requestId": null,
+      "inputs": {
+        "action": "paid-generation",
+        "policyVersion": "production-policy/1"
+      },
+      "prompt": null,
+      "tool_calls": [],
+      "outputs": {
+        "allowed": true,
+        "errors": [],
+        "warnings": []
+      },
+      "duration_ms": null,
+      "at": "2026-12-16T16:27:01.591Z",
+      "prev": "4c51a341477aff1476eaedda01cc3ccf702abb3d3e8566978875b9423eb427ea",
+      "hash": "7577f0dd2b154ab55f38089d15b0af9e27f3ef49d0496aa5b4abc3e7a7f72fa5"
+    },
+    {
+      "id": "step-15",
+      "name": "keyframe:s2#2",
+      "stage": "clips",
+      "model": "fal-ai/flux/schnell",
+      "requestId": "mock-mxqcfehr-hyh6",
+      "inputs": {
+        "sceneId": "s2",
+        "attempt": 2,
+        "steering": "centre the product in the first frame",
+        "aspectRatio": "9:16",
+        "seconds": 5,
+        "resolution": "480p",
+        "keyframesOnly": true
+      },
+      "prompt": "centre the product in the first frame. This is the required change from the previous attempt. Close-up of hot water poured in a slow spiral onto ground coffee in a ceramic pour-over dripper, the coffee bed blooms and bubbles, steam rising, golden backlight. Style: cinematic macro photography, warm golden morning light, shallow depth of field, 35mm film grain. Continuity: Warm, slow, tactile. No faces. Let steam and light carry it. Text short and confident. Single cinematic still frame, sharp focus on the subject, professional composition, photoreal. No captions, no garbled or fake text, no watermarks.",
+      "tool_calls": [
+        {
+          "tool": "fal:fal-ai/flux/schnell",
+          "arguments": {
+            "prompt": "centre the product in the first frame. This is the required change from the previous attempt. Close-up of hot water poured in a slow spiral onto ground coffee in a ceramic pour-over dripper, the coffee bed blooms and bubbles, steam rising, golden backlight. Style: cinematic macro photography, warm golden morning light, shallow depth of field, 35mm film grain. Continuity: Warm, slow, tactile. No faces. Let steam and light carry it. Text short and confident. Single cinematic still frame, sharp focus on the subject, professional composition, photoreal. No captions, no garbled or fake text, no watermarks.",
+            "image_size": "portrait_16_9",
+            "num_images": 1,
+            "output_format": "png",
+            "enable_safety_checker": true
+          },
+          "result": {
+            "requestId": "mock-mxqcfehr-hyh6",
+            "status": "ok",
+            "url": "mock://keyframe-1.png",
+            "cost": 0,
+            "metrics": null,
+            "error": null,
+            "duration_ms": 423,
+            "submitOutcomeUnknown": false
+          }
+        }
+      ],
+      "outputs": {
+        "file": "clips/s2/2.keyframe.png",
+        "productImages": null,
+        "error": null,
+        "cost": 0,
+        "costEstimated": 0
+      },
+      "duration_ms": 423,
+      "at": "2026-12-16T16:27:02.245Z",
+      "prev": "7577f0dd2b154ab55f38089d15b0af9e27f3ef49d0496aa5b4abc3e7a7f72fa5",
+      "hash": "271791c840cf70a10037bb6d21006149fdbe9660f4f38314406d3f761c31b631"
+    },
+    {
+      "id": "step-16",
+      "name": "generate-keyframes:summary",
+      "stage": "clips",
+      "model": "fal-ai/vidu/q3/text-to-video/turbo",
+      "requestId": null,
+      "inputs": {
+        "scene": "s2",
+        "steering": "centre the product in the first frame",
+        "parallelism": 2,
+        "keyframes": true
+      },
+      "prompt": null,
+      "tool_calls": [],
+      "outputs": {
+        "model": "fal-ai/vidu/q3/text-to-video/turbo",
+        "imageModel": "fal-ai/flux/schnell",
+        "productImages": [],
+        "keyframesOnly": true,
+        "scenes": 1,
+        "produced": 1,
+        "failed": 0,
+        "stopped": null,
+        "clipTimeoutSeconds": 240,
+        "balanceBefore": null,
+        "balanceAfter": null,
+        "floor": 90,
+        "spent": null,
+        "seconds": 1,
+        "estimatedSpendUsd": 0,
+        "runCostCapUsd": 2,
+        "note": "spent is the account balance delta: it lags by a few seconds and includes any concurrent fal use on the account; estimatedSpendUsd is the per-call estimate used for the run cost cap"
+      },
+      "duration_ms": 757,
+      "at": "2026-12-16T16:27:02.345Z",
+      "prev": "271791c840cf70a10037bb6d21006149fdbe9660f4f38314406d3f761c31b631",
+      "hash": "fd6ce29bd386d945bc92d91835a53bfab0209b41a4374962e3c58e1d2ee0bb66"
+    },
+    {
+      "id": "step-17",
+      "name": "clip-validation:keyframe",
+      "stage": "clip_validation",
+      "model": null,
+      "requestId": null,
+      "inputs": {
+        "phase": "keyframe",
+        "commandConfigured": true
+      },
+      "prompt": null,
+      "tool_calls": [],
+      "outputs": {
+        "error": null,
+        "unavailableWritten": [],
+        "workerFilesPresent": [
+          "clips/s1/1.keyframe.validation.json",
+          "clips/s1/2.keyframe.validation.json",
+          "clips/s2/1.keyframe.validation.json",
+          "clips/s2/2.keyframe.validation.json"
+        ],
+        "unavailable": false
+      },
+      "duration_ms": null,
+      "at": "2026-12-16T16:27:02.466Z",
+      "prev": "fd6ce29bd386d945bc92d91835a53bfab0209b41a4374962e3c58e1d2ee0bb66",
+      "hash": "a6fee498b243baa6d0f6ed027016273a08b4ca4a816a743452ff4bf09347193e"
+    },
+    {
+      "id": "step-18",
+      "name": "accept-clips",
+      "stage": "clip_validation",
+      "model": null,
+      "requestId": null,
+      "inputs": {},
+      "prompt": null,
+      "tool_calls": [],
+      "outputs": {
+        "scenes": [
+          {
+            "sceneId": "s1",
+            "acceptedKeyframe": 2,
+            "keyframeScore": 90,
+            "keyframePassed": true,
+            "acceptedAttempt": null,
+            "score": null,
+            "passed": false,
+            "attempts": 2
+          },
+          {
+            "sceneId": "s2",
+            "acceptedKeyframe": 2,
+            "keyframeScore": 90,
+            "keyframePassed": true,
+            "acceptedAttempt": null,
+            "score": null,
+            "passed": false,
+            "attempts": 2
+          }
+        ]
+      },
+      "duration_ms": null,
+      "at": "2026-12-16T16:27:02.472Z",
+      "decision": "best-scoring attempt per scene",
+      "prev": "a6fee498b243baa6d0f6ed027016273a08b4ca4a816a743452ff4bf09347193e",
+      "hash": "3f6d6915d0276b7ad5fec21a076e4c46d5d93df9ab640e7086b74466772a72c1"
+    },
+    {
+      "id": "step-19",
+      "name": "keyframe-validation:repair-round",
+      "stage": "clip_validation",
+      "model": null,
+      "requestId": null,
+      "inputs": {
+        "round": 1,
+        "maxRetries": 1,
+        "budget": {
+          "budgetMinutes": 6,
+          "elapsedMinutes": 0.1,
+          "remainingMinutes": 5.9,
+          "stopRetrying": false
+        }
+      },
+      "prompt": null,
+      "tool_calls": [],
+      "outputs": {
+        "failingBefore": [
+          {
+            "sceneId": "s1",
+            "attempt": 1,
+            "score": 10,
+            "passed": false
+          },
+          {
+            "sceneId": "s2",
+            "attempt": 1,
+            "score": 10,
+            "passed": false
+          }
+        ],
+        "repairs": [
+          {
+            "round": 1,
+            "phase": "keyframe",
+            "sceneId": "s1",
+            "fromAttempt": 1,
+            "steering": "centre the product in the first frame",
+            "beforeScore": 10
+          },
+          {
+            "round": 1,
+            "phase": "keyframe",
+            "sceneId": "s2",
+            "fromAttempt": 1,
+            "steering": "centre the product in the first frame",
+            "beforeScore": 10
+          }
+        ],
+        "acceptAfter": [
+          {
+            "sceneId": "s1",
+            "acceptedKeyframe": 2,
+            "score": 90,
+            "passed": true
+          },
+          {
+            "sceneId": "s2",
+            "acceptedKeyframe": 2,
+            "score": 90,
+            "passed": true
+          }
+        ]
+      },
+      "duration_ms": null,
+      "at": "2026-12-16T16:27:02.474Z",
+      "decision": "validation-driven keyframe retry",
+      "causal_shape": "keyframe validation failure → steering repair → regenerated still before video spend",
+      "prev": "3f6d6915d0276b7ad5fec21a076e4c46d5d93df9ab640e7086b74466772a72c1",
+      "hash": "418ebd32671708fda322c2ed663fad530cccb5f9c002491792ffc04f68c45381"
+    },
+    {
+      "id": "step-20",
+      "name": "runner:step-done",
+      "stage": "clips",
+      "model": null,
+      "requestId": null,
+      "inputs": {
+        "runner": "production",
+        "step": "keyframes"
+      },
+      "prompt": null,
+      "tool_calls": [],
+      "outputs": {
+        "ok": true,
+        "note": "generate and validate one still per scene before paying for video"
+      },
+      "duration_ms": null,
+      "at": "2026-12-16T16:27:02.476Z",
+      "prev": "418ebd32671708fda322c2ed663fad530cccb5f9c002491792ffc04f68c45381",
+      "hash": "16803e8c1482248d11a76ad6b688a84fa52bbf2ba2f8e4014340a11b09fc5f24"
+    },
+    {
+      "id": "step-21",
+      "name": "runner:step-start",
+      "stage": "clips",
+      "model": null,
+      "requestId": null,
+      "inputs": {
+        "runner": "production",
+        "step": "animate-clips"
+      },
+      "prompt": null,
+      "tool_calls": [],
+      "outputs": {
+        "pid": 13957,
+        "stateStatus": "running"
+      },
+      "duration_ms": null,
+      "at": "2026-12-16T16:27:02.479Z",
+      "prev": "16803e8c1482248d11a76ad6b688a84fa52bbf2ba2f8e4014340a11b09fc5f24",
+      "hash": "f3b0bf2e04234b366489b0de5987d264fd45fbc363fd4adabfa36e779940b905"
+    },
+    {
+      "id": "step-22",
+      "name": "policy:allow",
+      "stage": "clips",
+      "model": null,
+      "requestId": null,
+      "inputs": {
+        "action": "paid-generation",
+        "policyVersion": "production-policy/1"
+      },
+      "prompt": null,
+      "tool_calls": [],
+      "outputs": {
+        "allowed": true,
+        "errors": [],
+        "warnings": []
+      },
+      "duration_ms": null,
+      "at": "2026-12-16T16:27:02.486Z",
+      "prev": "f3b0bf2e04234b366489b0de5987d264fd45fbc363fd4adabfa36e779940b905",
+      "hash": "4c2d51a8898444be8c0926e2868ebe768b05a0d92bb62157fa88e07546c97e51"
+    },
+    {
+      "id": "step-23",
+      "name": "audio:music",
+      "stage": "composition",
+      "model": "fal-ai/stable-audio-25/text-to-audio",
+      "requestId": null,
+      "inputs": {
+        "prompt": "warm lo-fi acoustic guitar and soft brushed drums, calm morning mood, 80 bpm, instrumental",
+        "seconds_total": 12
+      },
+      "prompt": "warm lo-fi acoustic guitar and soft brushed drums, calm morning mood, 80 bpm, instrumental",
+      "tool_calls": [
+        {
+          "tool": "fal:fal-ai/stable-audio-25/text-to-audio",
+          "arguments": {
+            "prompt": "warm lo-fi acoustic guitar and soft brushed drums, calm morning mood, 80 bpm, instrumental",
+            "seconds_total": 12
+          },
+          "result": {
+            "requestId": "mock-mxqcff71-cocj",
+            "status": "ok",
+            "url": "mock://music.mp3",
+            "cost": 0,
+            "metrics": null,
+            "error": null,
+            "duration_ms": 450,
+            "submitOutcomeUnknown": false
+          }
+        }
+      ],
+      "outputs": {
+        "status": "ok",
+        "url": "mock://music.mp3",
+        "error": null
+      },
+      "duration_ms": 450,
+      "at": "2026-12-16T16:27:03.242Z",
+      "prev": "4c2d51a8898444be8c0926e2868ebe768b05a0d92bb62157fa88e07546c97e51",
+      "hash": "9904b51ef2582047e757f5aa02b5c5a2c0b2a1751e919cb67623173ee1e0a194"
+    },
+    {
+      "id": "step-24",
+      "name": "generate-clip:s2#2",
+      "stage": "clips",
+      "model": "fal-ai/vidu/q3/image-to-video/turbo",
+      "requestId": "mock-mxqcffbo-4l5x",
+      "inputs": {
+        "sceneId": "s2",
+        "attempt": 2,
+        "steering": null,
+        "aspectRatio": "9:16",
+        "seconds": 5,
+        "resolution": "480p",
+        "keyframesOnly": false
+      },
+      "prompt": "Close-up of hot water poured in a slow spiral onto ground coffee in a ceramic pour-over dripper, the coffee bed blooms and bubbles, steam rising, golden backlight. Style: cinematic macro photography, warm golden morning light, shallow depth of field, 35mm film grain. Continuity: Warm, slow, tactile. No faces. Let steam and light carry it. Text short and confident. Keep the subject, framing and look of the start frame; smooth, natural motion. Single continuous take, no cuts. No captions, no garbled or fake text, no watermarks.",
+      "tool_calls": [
+        {
+          "tool": "fal:fal-ai/vidu/q3/image-to-video/turbo",
+          "arguments": {
+            "prompt": "Close-up of hot water poured in a slow spiral onto ground coffee in a ceramic pour-over dripper, the coffee bed blooms and bubbles, steam rising, golden backlight. Style: cinematic macro photography, warm golden morning light, shallow depth of field, 35mm film grain. Continuity: Warm, slow, tactile. No faces. Let steam and light carry it. Text short and confident. Keep the subject, framing and look of the start frame; smooth, natural motion. Single continuous take, no cuts. No captions, no garbled or fake text, no watermarks.",
+            "duration": 5,
+            "resolution": "540p",
+            "audio": false,
+            "image_url": "mock://keyframe-1.png"
+          },
+          "result": {
+            "requestId": "mock-mxqcffbo-4l5x",
+            "status": "ok",
+            "url": "mock://clip-1.mp4",
+            "cost": 0,
+            "metrics": null,
+            "error": null,
+            "duration_ms": 185,
+            "submitOutcomeUnknown": false
+          }
+        }
+      ],
+      "outputs": {
+        "file": "clips/s2/2.mp4",
+        "status": "generated",
+        "mode": "image-to-video",
+        "keyframe": "clips/s2/2.keyframe.png",
+        "keyframeReused": true,
+        "error": null,
+        "durationSeconds": 5,
+        "cost": 0,
+        "notes": []
+      },
+      "duration_ms": 185,
+      "at": "2026-12-16T16:27:04.385Z",
+      "prev": "9904b51ef2582047e757f5aa02b5c5a2c0b2a1751e919cb67623173ee1e0a194",
+      "hash": "86c95c5b1a300a7147217516643ee3ecd960ea65297d93f13552c00f826ca872"
+    },
+    {
+      "id": "step-25",
+      "name": "generate-clip:s1#2",
+      "stage": "clips",
+      "model": "fal-ai/vidu/q3/image-to-video/turbo",
+      "requestId": "mock-mxqcff9b-h1yy",
+      "inputs": {
+        "sceneId": "s1",
+        "attempt": 2,
+        "steering": null,
+        "aspectRatio": "9:16",
+        "seconds": 5,
+        "resolution": "480p",
+        "keyframesOnly": false
+      },
+      "prompt": "Slow motion macro shot of freshly roasted coffee beans tumbling out of a copper roaster drum, wisps of smoke, warm sunrise light through a window. Style: cinematic macro photography, warm golden morning light, shallow depth of field, 35mm film grain. Continuity: Warm, slow, tactile. No faces. Let steam and light carry it. Text short and confident. Keep the subject, framing and look of the start frame; smooth, natural motion. Single continuous take, no cuts. No captions, no garbled or fake text, no watermarks.",
+      "tool_calls": [
+        {
+          "tool": "fal:fal-ai/vidu/q3/image-to-video/turbo",
+          "arguments": {
+            "prompt": "Slow motion macro shot of freshly roasted coffee beans tumbling out of a copper roaster drum, wisps of smoke, warm sunrise light through a window. Style: cinematic macro photography, warm golden morning light, shallow depth of field, 35mm film grain. Continuity: Warm, slow, tactile. No faces. Let steam and light carry it. Text short and confident. Keep the subject, framing and look of the start frame; smooth, natural motion. Single continuous take, no cuts. No captions, no garbled or fake text, no watermarks.",
+            "duration": 5,
+            "resolution": "540p",
+            "audio": false,
+            "image_url": "mock://keyframe-1.png"
+          },
+          "result": {
+            "requestId": "mock-mxqcff9b-h1yy",
+            "status": "ok",
+            "url": "mock://clip-2.mp4",
+            "cost": 0,
+            "metrics": null,
+            "error": null,
+            "duration_ms": 324,
+            "submitOutcomeUnknown": false
+          }
+        }
+      ],
+      "outputs": {
+        "file": "clips/s1/2.mp4",
+        "status": "generated",
+        "mode": "image-to-video",
+        "keyframe": "clips/s1/2.keyframe.png",
+        "keyframeReused": true,
+        "error": null,
+        "durationSeconds": 5,
+        "cost": 0,
+        "notes": []
+      },
+      "duration_ms": 324,
+      "at": "2026-12-16T16:27:04.390Z",
+      "prev": "86c95c5b1a300a7147217516643ee3ecd960ea65297d93f13552c00f826ca872",
+      "hash": "b4ef68ab0cbf079641ba3df84012752a55b85818459b79ae930bcd7e683b915a"
+    },
+    {
+      "id": "step-26",
+      "name": "generate-clips:summary",
+      "stage": "clips",
+      "model": "fal-ai/vidu/q3/text-to-video/turbo",
+      "requestId": null,
+      "inputs": {
+        "scene": null,
+        "steering": null,
+        "parallelism": 2,
+        "keyframes": true
+      },
+      "prompt": null,
+      "tool_calls": [],
+      "outputs": {
+        "model": "fal-ai/vidu/q3/text-to-video/turbo",
+        "imageModel": "fal-ai/flux/schnell",
+        "productImages": [],
+        "keyframesOnly": false,
+        "scenes": 2,
+        "produced": 2,
+        "failed": 0,
+        "stopped": null,
+        "clipTimeoutSeconds": 240,
+        "balanceBefore": null,
+        "balanceAfter": null,
+        "floor": 90,
+        "spent": null,
+        "seconds": 2,
+        "estimatedSpendUsd": 0,
+        "runCostCapUsd": 2,
+        "note": "spent is the account balance delta: it lags by a few seconds and includes any concurrent fal use on the account; estimatedSpendUsd is the per-call estimate used for the run cost cap"
+      },
+      "duration_ms": 2146,
+      "at": "2026-12-16T16:27:04.632Z",
+      "prev": "b4ef68ab0cbf079641ba3df84012752a55b85818459b79ae930bcd7e683b915a",
+      "hash": "94fa16d8bc190cc3c65d8045531ac1974f63fd06b5ee2ea850bcdf931f6a0a4e"
+    },
+    {
+      "id": "step-27",
+      "name": "clip-validation:clip",
+      "stage": "clip_validation",
+      "model": null,
+      "requestId": null,
+      "inputs": {
+        "phase": "clip",
+        "commandConfigured": true
+      },
+      "prompt": null,
+      "tool_calls": [],
+      "outputs": {
+        "error": null,
+        "unavailableWritten": [],
+        "workerFilesPresent": [
+          "clips/s1/2.validation.json",
+          "clips/s2/2.validation.json"
+        ],
+        "unavailable": false
+      },
+      "duration_ms": null,
+      "at": "2026-12-16T16:27:05.031Z",
+      "prev": "94fa16d8bc190cc3c65d8045531ac1974f63fd06b5ee2ea850bcdf931f6a0a4e",
+      "hash": "743cd09aea6fa95d2bcdf3d3c163ee5600a6aeffab80e64b9f8bdf15bd73d5be"
+    },
+    {
+      "id": "step-28",
+      "name": "accept-clips",
+      "stage": "clip_validation",
+      "model": null,
+      "requestId": null,
+      "inputs": {},
+      "prompt": null,
+      "tool_calls": [],
+      "outputs": {
+        "scenes": [
+          {
+            "sceneId": "s1",
+            "acceptedKeyframe": 2,
+            "keyframeScore": 90,
+            "keyframePassed": true,
+            "acceptedAttempt": 2,
+            "score": 10,
+            "passed": false,
+            "attempts": 2
+          },
+          {
+            "sceneId": "s2",
+            "acceptedKeyframe": 2,
+            "keyframeScore": 90,
+            "keyframePassed": true,
+            "acceptedAttempt": 2,
+            "score": 10,
+            "passed": false,
+            "attempts": 2
+          }
+        ]
+      },
+      "duration_ms": null,
+      "at": "2026-12-16T16:27:05.046Z",
+      "decision": "best-scoring attempt per scene",
+      "prev": "743cd09aea6fa95d2bcdf3d3c163ee5600a6aeffab80e64b9f8bdf15bd73d5be",
+      "hash": "7f8251385d530b6865d2693c652e0f4c75a4bd32ab4b204e26faf2479201f985"
+    },
+    {
+      "id": "step-29",
+      "name": "policy:allow",
+      "stage": "clips",
+      "model": null,
+      "requestId": null,
+      "inputs": {
+        "action": "paid-generation",
+        "policyVersion": "production-policy/1"
+      },
+      "prompt": null,
+      "tool_calls": [],
+      "outputs": {
+        "allowed": true,
+        "errors": [],
+        "warnings": []
+      },
+      "duration_ms": null,
+      "at": "2026-12-16T16:27:05.078Z",
+      "prev": "7f8251385d530b6865d2693c652e0f4c75a4bd32ab4b204e26faf2479201f985",
+      "hash": "a7c0049adfc5576ee95cf75a80de4f2d9e17c64a975d46fc2627649451c640fc"
+    },
+    {
+      "id": "step-30",
+      "name": "generate-clip:s1#3",
+      "stage": "clips",
+      "model": "fal-ai/vidu/q3/image-to-video/turbo",
+      "requestId": "mock-mxqcfh9h-1rqf",
+      "inputs": {
+        "sceneId": "s1",
+        "attempt": 3,
+        "steering": "hold the product larger and steadier",
+        "aspectRatio": "9:16",
+        "seconds": 5,
+        "resolution": "480p",
+        "keyframesOnly": false
+      },
+      "prompt": "hold the product larger and steadier. This is the required change from the previous attempt. Slow motion macro shot of freshly roasted coffee beans tumbling out of a copper roaster drum, wisps of smoke, warm sunrise light through a window. Style: cinematic macro photography, warm golden morning light, shallow depth of field, 35mm film grain. Continuity: Warm, slow, tactile. No faces. Let steam and light carry it. Text short and confident. Keep the subject, framing and look of the start frame; smooth, natural motion. Single continuous take, no cuts. No captions, no garbled or fake text, no watermarks.",
+      "tool_calls": [
+        {
+          "tool": "fal:fal-ai/vidu/q3/image-to-video/turbo",
+          "arguments": {
+            "prompt": "hold the product larger and steadier. This is the required change from the previous attempt. Slow motion macro shot of freshly roasted coffee beans tumbling out of a copper roaster drum, wisps of smoke, warm sunrise light through a window. Style: cinematic macro photography, warm golden morning light, shallow depth of field, 35mm film grain. Continuity: Warm, slow, tactile. No faces. Let steam and light carry it. Text short and confident. Keep the subject, framing and look of the start frame; smooth, natural motion. Single continuous take, no cuts. No captions, no garbled or fake text, no watermarks.",
+            "duration": 5,
+            "resolution": "540p",
+            "audio": false,
+            "image_url": "mock://keyframe-1.png"
+          },
+          "result": {
+            "requestId": "mock-mxqcfh9h-1rqf",
+            "status": "ok",
+            "url": "mock://clip-1.mp4",
+            "cost": 0,
+            "metrics": null,
+            "error": null,
+            "duration_ms": 319,
+            "submitOutcomeUnknown": false
+          }
+        }
+      ],
+      "outputs": {
+        "file": "clips/s1/3.mp4",
+        "status": "generated",
+        "mode": "image-to-video",
+        "keyframe": "clips/s1/2.keyframe.png",
+        "keyframeReused": true,
+        "error": null,
+        "durationSeconds": 5,
+        "cost": 0,
+        "notes": []
+      },
+      "duration_ms": 319,
+      "at": "2026-12-16T16:27:06.639Z",
+      "prev": "a7c0049adfc5576ee95cf75a80de4f2d9e17c64a975d46fc2627649451c640fc",
+      "hash": "5c35a90253cfd71f0d226e0d6a7c4d6fd4901e20ae6266562cf2a808893ff17e"
+    },
+    {
+      "id": "step-31",
+      "name": "generate-clips:summary",
+      "stage": "clips",
+      "model": "fal-ai/vidu/q3/text-to-video/turbo",
+      "requestId": null,
+      "inputs": {
+        "scene": "s1",
+        "steering": "hold the product larger and steadier",
+        "parallelism": 2,
+        "keyframes": true
+      },
+      "prompt": null,
+      "tool_calls": [],
+      "outputs": {
+        "model": "fal-ai/vidu/q3/text-to-video/turbo",
+        "imageModel": "fal-ai/flux/schnell",
+        "productImages": [],
+        "keyframesOnly": false,
+        "scenes": 1,
+        "produced": 1,
+        "failed": 0,
+        "stopped": null,
+        "clipTimeoutSeconds": 240,
+        "balanceBefore": null,
+        "balanceAfter": null,
+        "floor": 90,
+        "spent": null,
+        "seconds": 2,
+        "estimatedSpendUsd": 0,
+        "runCostCapUsd": 2,
+        "note": "spent is the account balance delta: it lags by a few seconds and includes any concurrent fal use on the account; estimatedSpendUsd is the per-call estimate used for the run cost cap"
+      },
+      "duration_ms": 1697,
+      "at": "2026-12-16T16:27:06.774Z",
+      "prev": "5c35a90253cfd71f0d226e0d6a7c4d6fd4901e20ae6266562cf2a808893ff17e",
+      "hash": "6240d77e9ec5330cac15d6537a93d168ebcb7fdf4fdb5aec76a5b4982a01c2bd"
+    },
+    {
+      "id": "step-32",
+      "name": "policy:allow",
+      "stage": "clips",
+      "model": null,
+      "requestId": null,
+      "inputs": {
+        "action": "paid-generation",
+        "policyVersion": "production-policy/1"
+      },
+      "prompt": null,
+      "tool_calls": [],
+      "outputs": {
+        "allowed": true,
+        "errors": [],
+        "warnings": []
+      },
+      "duration_ms": null,
+      "at": "2026-12-16T16:27:06.778Z",
+      "prev": "6240d77e9ec5330cac15d6537a93d168ebcb7fdf4fdb5aec76a5b4982a01c2bd",
+      "hash": "f9abe776cc5bb75a5ef522bcff68bb92c192b3f3224633a21d6861f1f3a26d4c"
+    },
+    {
+      "id": "step-33",
+      "name": "generate-clip:s2#3",
+      "stage": "clips",
+      "model": "fal-ai/vidu/q3/image-to-video/turbo",
+      "requestId": "mock-mxqcfiki-996x",
+      "inputs": {
+        "sceneId": "s2",
+        "attempt": 3,
+        "steering": "hold the product larger and steadier",
+        "aspectRatio": "9:16",
+        "seconds": 5,
+        "resolution": "480p",
+        "keyframesOnly": false
+      },
+      "prompt": "hold the product larger and steadier. This is the required change from the previous attempt. Close-up of hot water poured in a slow spiral onto ground coffee in a ceramic pour-over dripper, the coffee bed blooms and bubbles, steam rising, golden backlight. Style: cinematic macro photography, warm golden morning light, shallow depth of field, 35mm film grain. Continuity: Warm, slow, tactile. No faces. Let steam and light carry it. Text short and confident. Keep the subject, framing and look of the start frame; smooth, natural motion. Single continuous take, no cuts. No captions, no garbled or fake text, no watermarks.",
+      "tool_calls": [
+        {
+          "tool": "fal:fal-ai/vidu/q3/image-to-video/turbo",
+          "arguments": {
+            "prompt": "hold the product larger and steadier. This is the required change from the previous attempt. Close-up of hot water poured in a slow spiral onto ground coffee in a ceramic pour-over dripper, the coffee bed blooms and bubbles, steam rising, golden backlight. Style: cinematic macro photography, warm golden morning light, shallow depth of field, 35mm film grain. Continuity: Warm, slow, tactile. No faces. Let steam and light carry it. Text short and confident. Keep the subject, framing and look of the start frame; smooth, natural motion. Single continuous take, no cuts. No captions, no garbled or fake text, no watermarks.",
+            "duration": 5,
+            "resolution": "540p",
+            "audio": false,
+            "image_url": "mock://keyframe-1.png"
+          },
+          "result": {
+            "requestId": "mock-mxqcfiki-996x",
+            "status": "ok",
+            "url": "mock://clip-2.mp4",
+            "cost": 0,
+            "metrics": null,
+            "error": null,
+            "duration_ms": 480,
+            "submitOutcomeUnknown": false
+          }
+        }
+      ],
+      "outputs": {
+        "file": "clips/s2/3.mp4",
+        "status": "generated",
+        "mode": "image-to-video",
+        "keyframe": "clips/s2/2.keyframe.png",
+        "keyframeReused": true,
+        "error": null,
+        "durationSeconds": 5,
+        "cost": 0,
+        "notes": []
+      },
+      "duration_ms": 480,
+      "at": "2026-12-16T16:27:08.336Z",
+      "prev": "f9abe776cc5bb75a5ef522bcff68bb92c192b3f3224633a21d6861f1f3a26d4c",
+      "hash": "8db220104df7c8ec356fcb2ce2b4636567e1a4f343c14a78269c059790bbbdf7"
+    },
+    {
+      "id": "step-34",
+      "name": "generate-clips:summary",
+      "stage": "clips",
+      "model": "fal-ai/vidu/q3/text-to-video/turbo",
+      "requestId": null,
+      "inputs": {
+        "scene": "s2",
+        "steering": "hold the product larger and steadier",
+        "parallelism": 2,
+        "keyframes": true
+      },
+      "prompt": null,
+      "tool_calls": [],
+      "outputs": {
+        "model": "fal-ai/vidu/q3/text-to-video/turbo",
+        "imageModel": "fal-ai/flux/schnell",
+        "productImages": [],
+        "keyframesOnly": false,
+        "scenes": 1,
+        "produced": 1,
+        "failed": 0,
+        "stopped": null,
+        "clipTimeoutSeconds": 240,
+        "balanceBefore": null,
+        "balanceAfter": null,
+        "floor": 90,
+        "spent": null,
+        "seconds": 2,
+        "estimatedSpendUsd": 0,
+        "runCostCapUsd": 2,
+        "note": "spent is the account balance delta: it lags by a few seconds and includes any concurrent fal use on the account; estimatedSpendUsd is the per-call estimate used for the run cost cap"
+      },
+      "duration_ms": 1660,
+      "at": "2026-12-16T16:27:08.438Z",
+      "prev": "8db220104df7c8ec356fcb2ce2b4636567e1a4f343c14a78269c059790bbbdf7",
+      "hash": "a3306874248a3fcdc30ed116bc2cb684355c1d3524c98a27a6fd256e5a350552"
+    },
+    {
+      "id": "step-35",
+      "name": "clip-validation:clip",
+      "stage": "clip_validation",
+      "model": null,
+      "requestId": null,
+      "inputs": {
+        "phase": "clip",
+        "commandConfigured": true
+      },
+      "prompt": null,
+      "tool_calls": [],
+      "outputs": {
+        "error": null,
+        "unavailableWritten": [],
+        "workerFilesPresent": [
+          "clips/s1/2.validation.json",
+          "clips/s1/3.validation.json",
+          "clips/s2/2.validation.json",
+          "clips/s2/3.validation.json"
+        ],
+        "unavailable": false
+      },
+      "duration_ms": null,
+      "at": "2026-12-16T16:27:08.568Z",
+      "prev": "a3306874248a3fcdc30ed116bc2cb684355c1d3524c98a27a6fd256e5a350552",
+      "hash": "715a047d32b8a10cc5f06b5ccc1c72fb6dc7e8d92e90a8112a87857a39b5cf2f"
+    },
+    {
+      "id": "step-36",
+      "name": "accept-clips",
+      "stage": "clip_validation",
+      "model": null,
+      "requestId": null,
+      "inputs": {},
+      "prompt": null,
+      "tool_calls": [],
+      "outputs": {
+        "scenes": [
+          {
+            "sceneId": "s1",
+            "acceptedKeyframe": 3,
+            "keyframeScore": 90,
+            "keyframePassed": true,
+            "acceptedAttempt": 3,
+            "score": 90,
+            "passed": true,
+            "attempts": 3
+          },
+          {
+            "sceneId": "s2",
+            "acceptedKeyframe": 3,
+            "keyframeScore": 90,
+            "keyframePassed": true,
+            "acceptedAttempt": 3,
+            "score": 90,
+            "passed": true,
+            "attempts": 3
+          }
+        ]
+      },
+      "duration_ms": null,
+      "at": "2026-12-16T16:27:08.573Z",
+      "decision": "best-scoring attempt per scene",
+      "prev": "715a047d32b8a10cc5f06b5ccc1c72fb6dc7e8d92e90a8112a87857a39b5cf2f",
+      "hash": "7c0a556943eeec13cc3601b0d95ff022acb8bb766f03dd079c731a822fcc33b7"
+    },
+    {
+      "id": "step-37",
+      "name": "clip-validation:repair-round",
+      "stage": "clip_validation",
+      "model": null,
+      "requestId": null,
+      "inputs": {
+        "round": 1,
+        "maxRetries": 1,
+        "budget": {
+          "budgetMinutes": 6,
+          "elapsedMinutes": 0.2,
+          "remainingMinutes": 5.8,
+          "stopRetrying": false
+        }
+      },
+      "prompt": null,
+      "tool_calls": [],
+      "outputs": {
+        "failingBefore": [
+          {
+            "sceneId": "s1",
+            "attempt": 2,
+            "score": 10,
+            "passed": false
+          },
+          {
+            "sceneId": "s2",
+            "attempt": 2,
+            "score": 10,
+            "passed": false
+          }
+        ],
+        "repairs": [
+          {
+            "round": 1,
+            "sceneId": "s1",
+            "fromAttempt": 2,
+            "steering": "hold the product larger and steadier",
+            "beforeScore": 10
+          },
+          {
+            "round": 1,
+            "sceneId": "s2",
+            "fromAttempt": 2,
+            "steering": "hold the product larger and steadier",
+            "beforeScore": 10
+          }
+        ],
+        "acceptAfter": [
+          {
+            "sceneId": "s1",
+            "acceptedAttempt": 3,
+            "score": 90,
+            "passed": true
+          },
+          {
+            "sceneId": "s2",
+            "acceptedAttempt": 3,
+            "score": 90,
+            "passed": true
+          }
+        ]
+      },
+      "duration_ms": null,
+      "at": "2026-12-16T16:27:08.578Z",
+      "decision": "validation-driven clip retry",
+      "causal_shape": "validation failure → steering repair → regenerated attempt",
+      "prev": "7c0a556943eeec13cc3601b0d95ff022acb8bb766f03dd079c731a822fcc33b7",
+      "hash": "563d24ecc486edf3e250113a83a53a60e411cba75c38c09e87cc8ad2d69d0a03"
+    },
+    {
+      "id": "step-38",
+      "name": "runner:step-done",
+      "stage": "clips",
+      "model": null,
+      "requestId": null,
+      "inputs": {
+        "runner": "production",
+        "step": "animate-clips"
+      },
+      "prompt": null,
+      "tool_calls": [],
+      "outputs": {
+        "ok": true,
+        "note": "animate accepted keyframes into scene clips"
+      },
+      "duration_ms": null,
+      "at": "2026-12-16T16:27:08.597Z",
+      "prev": "563d24ecc486edf3e250113a83a53a60e411cba75c38c09e87cc8ad2d69d0a03",
+      "hash": "4fff6a2924d1a7cb58129fa53716ccebfc0555c6e52d11254ed03c7828f8156c"
+    },
+    {
+      "id": "step-39",
+      "name": "runner:step-start",
+      "stage": "composition",
+      "model": null,
+      "requestId": null,
+      "inputs": {
+        "runner": "production",
+        "step": "compose"
+      },
+      "prompt": null,
+      "tool_calls": [],
+      "outputs": {
+        "pid": 13957,
+        "stateStatus": "running"
+      },
+      "duration_ms": null,
+      "at": "2026-12-16T16:27:08.600Z",
+      "prev": "4fff6a2924d1a7cb58129fa53716ccebfc0555c6e52d11254ed03c7828f8156c",
+      "hash": "77f23474f12e571a0526940bf394e7ab7b0bbfef8d6710d6a0f4bd6441049d4a"
+    },
+    {
+      "id": "step-40",
+      "name": "compose:comp-1",
+      "stage": "composition",
+      "model": null,
+      "requestId": null,
+      "inputs": {
+        "clips": [
+          {
+            "sceneId": "s1",
+            "attempt": 3,
+            "file": "clips/s1/3.mp4"
+          },
+          {
+            "sceneId": "s2",
+            "attempt": 3,
+            "file": "clips/s2/3.mp4"
+          }
+        ],
+        "aspectRatio": "9:16",
+        "width": 720,
+        "height": 1280,
+        "fps": 30,
+        "transitions": "cut",
+        "endCardDissolve": 0.4,
+        "onScreenText": [
+          "Roasted at dawn",
+          "Brewed slow",
+          ""
+        ],
+        "audienceObjective": "remember_brand",
+        "creativeMode": "brandcraft",
+        "structuralRules": {
+          "brandCueBySeconds": 2,
+          "hookBySeconds": 2,
+          "changeEverySeconds": [
+            2,
+            5
+          ],
+          "payoffBeforePercent": 85,
+          "ctaRequired": false
+        }
+      },
+      "prompt": null,
+      "tool_calls": [
+        {
+          "tool": "ffmpeg",
+          "arguments": {
+            "command": "ffmpeg -i /var/folders/70/0d2zqmt917ng4z2hc30v8hvc0000gn/T/recliner-judge-mYBWGs/runs/judge-smoke/compositions/1/work/seg_0.mp4 -i /var/folders/70/0d2zqmt917ng4z2hc30v8hvc0000gn/T/recliner-judge-mYBWGs/runs/judge-smoke/compositions/1/work/seg_1.mp4 -i /var/folders/70/0d2zqmt917ng4z2hc30v8hvc0000gn/T/recliner-judge-mYBWGs/runs/judge-smoke/compositions/1/work/seg_2.mp4 -i /var/folders/70/0d2zqmt917ng4z2hc30v8hvc0000gn/T/recliner-judge-mYBWGs/runs/judge-smoke/compositions/1/bed.wav -filter_complex [0:v]settb=1/30000,setpts=PTS-STARTPTS,fps=30[s0];[1:v]settb=1/30000,setpts=PTS-STARTPTS,fps=30[s1];[2:v]settb=1/30000,setpts=PTS-STARTPTS,fps=30[s2];[s0][s1]concat=n=2:v=1:a=0,settb=1/30000,fps=30[x1];[x1][s2]xfade=transition=fade:duration=0.4:offset=9.967,settb=1/30000,fps=30[x2];[x2]fade=in:st=0:d=0.25,fade=out:st=11.400:d=0.5,format=yuv420p[v];[3:a]atrim=0:11.900,apad=whole_dur=11.900,aresample=48000[a] -map [v] -map [a] -c:a aac -b:a 192k -ar 48000 -ac 2 -c:v libx264 -preset medium -crf 19 -profile:v high -level 4.1 -pix_fmt yuv420p -r 30 -movflags +faststart -t 11.900 /var/folders/70/0d2zqmt917ng4z2hc30v8hvc0000gn/T/recliner-judge-mYBWGs/runs/judge-smoke/compositions/1/final.mp4"
+          },
+          "result": {
+            "file": "compositions/1/final.mp4"
+          }
+        }
+      ],
+      "outputs": {
+        "file": "compositions/1/final.mp4",
+        "thumbnail": "compositions/1/thumb.jpg",
+        "durationSeconds": 11.9,
+        "compositor": "ffmpeg",
+        "endCard": {
+          "headline": "Dawn Roasters",
+          "subline": "Small-batch coffee, roasted at first light",
+          "seconds": 1.5,
+          "visualMode": "final-frame",
+          "typography": "editorial",
+          "palette": [],
+          "background": {
+            "mode": "final-frame",
+            "source": "clips/s2/3.mp4",
+            "at": 4.82
+          }
+        },
+        "audio": {
+          "present": true,
+          "bed": "compositions/1/bed.wav",
+          "lufs": -14.2,
+          "truePeak": -1.4,
+          "audible": true
+        },
+        "notes": [],
+        "audio_ms": 1665
+      },
+      "duration_ms": 19576,
+      "at": "2026-12-16T16:27:28.184Z",
+      "prev": "77f23474f12e571a0526940bf394e7ab7b0bbfef8d6710d6a0f4bd6441049d4a",
+      "hash": "4557e3d86e9891f26ce77d410ce13a53dca6ff791927892cbdc82bba9dcbda48"
+    },
+    {
+      "id": "step-41",
+      "name": "runner:step-done",
+      "stage": "composition",
+      "model": null,
+      "requestId": null,
+      "inputs": {
+        "runner": "production",
+        "step": "compose"
+      },
+      "prompt": null,
+      "tool_calls": [],
+      "outputs": {
+        "ok": true,
+        "note": "compose accepted clips into a deliverable"
+      },
+      "duration_ms": null,
+      "at": "2026-12-16T16:27:28.188Z",
+      "prev": "4557e3d86e9891f26ce77d410ce13a53dca6ff791927892cbdc82bba9dcbda48",
+      "hash": "7ba51e5b803d0e7b04a92438cb1cbc7639290c8f463be19c4c5fa922c407ada9"
+    },
+    {
+      "id": "step-42",
+      "name": "runner:step-start",
+      "stage": "final_validation",
+      "model": null,
+      "requestId": null,
+      "inputs": {
+        "runner": "production",
+        "step": "technical-validation"
+      },
+      "prompt": null,
+      "tool_calls": [],
+      "outputs": {
+        "pid": 13957,
+        "stateStatus": "running"
+      },
+      "duration_ms": null,
+      "at": "2026-12-16T16:27:28.191Z",
+      "prev": "7ba51e5b803d0e7b04a92438cb1cbc7639290c8f463be19c4c5fa922c407ada9",
+      "hash": "dfc4a76dfced8e0e53362ca238e68ed75ee058baec5ba5dc15ff049823eb9476"
+    },
+    {
+      "id": "step-43",
+      "name": "validate-output:comp-1",
+      "stage": "final_validation",
+      "model": null,
+      "requestId": null,
+      "inputs": {
+        "file": "compositions/1/final.mp4",
+        "mode": "video-only",
+        "sourceBrief": "/var/folders/70/0d2zqmt917ng4z2hc30v8hvc0000gn/T/recliner-judge-mYBWGs/runs/judge-smoke/brief.json",
+        "targetDurationSeconds": 10
+      },
+      "prompt": null,
+      "tool_calls": [
+        {
+          "tool": "validation.run",
+          "arguments": {
+            "command": "python3 -m validation.run /var/folders/70/0d2zqmt917ng4z2hc30v8hvc0000gn/T/recliner-judge-mYBWGs/runs/judge-smoke/compositions/1 --video /var/folders/70/0d2zqmt917ng4z2hc30v8hvc0000gn/T/recliner-judge-mYBWGs/runs/judge-smoke/compositions/1/final.mp4 --write /var/folders/70/0d2zqmt917ng4z2hc30v8hvc0000gn/T/recliner-judge-mYBWGs/runs/judge-smoke/compositions/1/validation_report.json --repair-write /var/folders/70/0d2zqmt917ng4z2hc30v8hvc0000gn/T/recliner-judge-mYBWGs/runs/judge-smoke/compositions/1/repair_plan.json --contact-sheet /var/folders/70/0d2zqmt917ng4z2hc30v8hvc0000gn/T/recliner-judge-mYBWGs/runs/judge-smoke/compositions/1/contact-sheet.png --video-only --source-brief /var/folders/70/0d2zqmt917ng4z2hc30v8hvc0000gn/T/recliner-judge-mYBWGs/runs/judge-smoke/brief.json --duration-min 9 --duration-max 12.5"
+          },
+          "result": {
+            "ok": true,
+            "status": "pass"
+          }
+        }
+      ],
+      "outputs": {
+        "status": "pass",
+        "validationReport": "compositions/1/validation_report.json",
+        "repairPlan": "compositions/1/repair_plan.json",
+        "contactSheet": "compositions/1/contact-sheet.png",
+        "counts": {
+          "blockers": 0,
+          "major": 0,
+          "minor": 0
+        },
+        "warnings": [
+          "scene validation skipped: video-only mode"
+        ]
+      },
+      "duration_ms": 2219,
+      "at": "2026-12-16T16:27:30.412Z",
+      "prev": "dfc4a76dfced8e0e53362ca238e68ed75ee058baec5ba5dc15ff049823eb9476",
+      "hash": "1ac88d438f4d58b82a90f2c11ae4116191cfb34c998014cddad7e4a8c6bc194c"
+    },
+    {
+      "id": "step-44",
+      "name": "runner:step-done",
+      "stage": "final_validation",
+      "model": null,
+      "requestId": null,
+      "inputs": {
+        "runner": "production",
+        "step": "technical-validation"
+      },
+      "prompt": null,
+      "tool_calls": [],
+      "outputs": {
+        "ok": true,
+        "note": "deterministic ffmpeg/audio QA"
+      },
+      "duration_ms": null,
+      "at": "2026-12-16T16:27:30.416Z",
+      "prev": "1ac88d438f4d58b82a90f2c11ae4116191cfb34c998014cddad7e4a8c6bc194c",
+      "hash": "8a9728d447b324d4ccd1bc05fca9c834ff26f630774b44bca871fa9e04eb37ac"
+    },
+    {
+      "id": "step-45",
+      "name": "runner:step-start",
+      "stage": "final_validation",
+      "model": null,
+      "requestId": null,
+      "inputs": {
+        "runner": "production",
+        "step": "creative-validation"
+      },
+      "prompt": null,
+      "tool_calls": [],
+      "outputs": {
+        "pid": 13957,
+        "stateStatus": "running"
+      },
+      "duration_ms": null,
+      "at": "2026-12-16T16:27:30.418Z",
+      "prev": "8a9728d447b324d4ccd1bc05fca9c834ff26f630774b44bca871fa9e04eb37ac",
+      "hash": "b743116edd6974d45a007efadd368a80c3d3362cf5a670e1107924c9946c64e2"
+    },
+    {
+      "id": "step-46",
+      "name": "runner:step-done",
+      "stage": "final_validation",
+      "model": null,
+      "requestId": null,
+      "inputs": {
+        "runner": "production",
+        "step": "creative-validation"
+      },
+      "prompt": null,
+      "tool_calls": [],
+      "outputs": {
+        "ok": true,
+        "note": "creative final review or an explicitly labelled unavailable fallback"
+      },
+      "duration_ms": null,
+      "at": "2026-12-16T16:27:30.515Z",
+      "prev": "b743116edd6974d45a007efadd368a80c3d3362cf5a670e1107924c9946c64e2",
+      "hash": "3c01a0a69e91c70765daccceb915063a335ff515387056c4c85fc5035bea906b"
+    },
+    {
+      "id": "step-47",
+      "name": "runner:step-start",
+      "stage": "final_validation",
+      "model": null,
+      "requestId": null,
+      "inputs": {
+        "runner": "production",
+        "step": "final-repair"
+      },
+      "prompt": null,
+      "tool_calls": [],
+      "outputs": {
+        "pid": 13957,
+        "stateStatus": "running"
+      },
+      "duration_ms": null,
+      "at": "2026-12-16T16:27:30.517Z",
+      "prev": "3c01a0a69e91c70765daccceb915063a335ff515387056c4c85fc5035bea906b",
+      "hash": "0546520233b86edc1835d315d97fe02294e3084e76c4c30feba69de65ce9f3c9"
+    },
+    {
+      "id": "step-48",
+      "name": "policy:allow",
+      "stage": "clips",
+      "model": null,
+      "requestId": null,
+      "inputs": {
+        "action": "paid-generation",
+        "policyVersion": "production-policy/1"
+      },
+      "prompt": null,
+      "tool_calls": [],
+      "outputs": {
+        "allowed": true,
+        "errors": [],
+        "warnings": []
+      },
+      "duration_ms": null,
+      "at": "2026-12-16T16:27:30.522Z",
+      "prev": "0546520233b86edc1835d315d97fe02294e3084e76c4c30feba69de65ce9f3c9",
+      "hash": "04e720e03dc04cbfe1c2f94e7147b12b71e6bffedf56994d44bdf2e019526403"
+    },
+    {
+      "id": "step-49",
+      "name": "generate-clip:s1#4",
+      "stage": "clips",
+      "model": "fal-ai/vidu/q3/image-to-video/turbo",
+      "requestId": "mock-mxqcg0r5-jb10",
+      "inputs": {
+        "sceneId": "s1",
+        "attempt": 4,
+        "steering": "hold the product visibly through the final frame",
+        "aspectRatio": "9:16",
+        "seconds": 5,
+        "resolution": "480p",
+        "keyframesOnly": false
+      },
+      "prompt": "hold the product visibly through the final frame. This is the required change from the previous attempt. Slow motion macro shot of freshly roasted coffee beans tumbling out of a copper roaster drum, wisps of smoke, warm sunrise light through a window. Style: cinematic macro photography, warm golden morning light, shallow depth of field, 35mm film grain. Continuity: Warm, slow, tactile. No faces. Let steam and light carry it. Text short and confident. Keep the subject, framing and look of the start frame; smooth, natural motion. Single continuous take, no cuts. No captions, no garbled or fake text, no watermarks.",
+      "tool_calls": [
+        {
+          "tool": "fal:fal-ai/vidu/q3/image-to-video/turbo",
+          "arguments": {
+            "prompt": "hold the product visibly through the final frame. This is the required change from the previous attempt. Slow motion macro shot of freshly roasted coffee beans tumbling out of a copper roaster drum, wisps of smoke, warm sunrise light through a window. Style: cinematic macro photography, warm golden morning light, shallow depth of field, 35mm film grain. Continuity: Warm, slow, tactile. No faces. Let steam and light carry it. Text short and confident. Keep the subject, framing and look of the start frame; smooth, natural motion. Single continuous take, no cuts. No captions, no garbled or fake text, no watermarks.",
+            "duration": 5,
+            "resolution": "540p",
+            "audio": false,
+            "image_url": "mock://keyframe-1.png"
+          },
+          "result": {
+            "requestId": "mock-mxqcg0r5-jb10",
+            "status": "ok",
+            "url": "mock://clip-3.mp4",
+            "cost": 0,
+            "metrics": null,
+            "error": null,
+            "duration_ms": 508,
+            "submitOutcomeUnknown": false
+          }
+        }
+      ],
+      "outputs": {
+        "file": "clips/s1/4.mp4",
+        "status": "generated",
+        "mode": "image-to-video",
+        "keyframe": "clips/s1/2.keyframe.png",
+        "keyframeReused": true,
+        "error": null,
+        "durationSeconds": 5,
+        "cost": 0,
+        "notes": []
+      },
+      "duration_ms": 508,
+      "at": "2026-12-16T16:27:31.428Z",
+      "prev": "04e720e03dc04cbfe1c2f94e7147b12b71e6bffedf56994d44bdf2e019526403",
+      "hash": "1b07035604fd1fd2effa5f14e6971015267fbc2ac59625ab50d8c2c9b1e6a4c2"
+    },
+    {
+      "id": "step-50",
+      "name": "generate-clips:summary",
+      "stage": "clips",
+      "model": "fal-ai/vidu/q3/text-to-video/turbo",
+      "requestId": null,
+      "inputs": {
+        "scene": "s1",
+        "steering": "hold the product visibly through the final frame",
+        "parallelism": 2,
+        "keyframes": true
+      },
+      "prompt": null,
+      "tool_calls": [],
+      "outputs": {
+        "model": "fal-ai/vidu/q3/text-to-video/turbo",
+        "imageModel": "fal-ai/flux/schnell",
+        "productImages": [],
+        "keyframesOnly": false,
+        "scenes": 1,
+        "produced": 1,
+        "failed": 0,
+        "stopped": null,
+        "clipTimeoutSeconds": 240,
+        "balanceBefore": null,
+        "balanceAfter": null,
+        "floor": 90,
+        "spent": null,
+        "seconds": 1,
+        "estimatedSpendUsd": 0,
+        "runCostCapUsd": 2,
+        "note": "spent is the account balance delta: it lags by a few seconds and includes any concurrent fal use on the account; estimatedSpendUsd is the per-call estimate used for the run cost cap"
+      },
+      "duration_ms": 953,
+      "at": "2026-12-16T16:27:31.475Z",
+      "prev": "1b07035604fd1fd2effa5f14e6971015267fbc2ac59625ab50d8c2c9b1e6a4c2",
+      "hash": "3dedeaaad8f5975808a18d24abfe3b93973a195aaa4a368aa7bf54373db64b8e"
+    },
+    {
+      "id": "step-51",
+      "name": "clip-validation:clip",
+      "stage": "clip_validation",
+      "model": null,
+      "requestId": null,
+      "inputs": {
+        "phase": "clip",
+        "commandConfigured": true
+      },
+      "prompt": null,
+      "tool_calls": [],
+      "outputs": {
+        "error": null,
+        "unavailableWritten": [],
+        "workerFilesPresent": [
+          "clips/s1/2.validation.json",
+          "clips/s1/3.validation.json",
+          "clips/s1/4.validation.json",
+          "clips/s2/2.validation.json",
+          "clips/s2/3.validation.json"
+        ],
+        "unavailable": false
+      },
+      "duration_ms": null,
+      "at": "2026-12-16T16:27:31.533Z",
+      "prev": "3dedeaaad8f5975808a18d24abfe3b93973a195aaa4a368aa7bf54373db64b8e",
+      "hash": "18f60f3001bef907687002b7e109064e7d79bcb412cc7709cc5b1914cd7f22f6"
+    },
+    {
+      "id": "step-52",
+      "name": "accept-clips",
+      "stage": "clip_validation",
+      "model": null,
+      "requestId": null,
+      "inputs": {},
+      "prompt": null,
+      "tool_calls": [],
+      "outputs": {
+        "scenes": [
+          {
+            "sceneId": "s1",
+            "acceptedKeyframe": 4,
+            "keyframeScore": 90,
+            "keyframePassed": true,
+            "acceptedAttempt": 4,
+            "score": 90,
+            "passed": true,
+            "attempts": 4
+          },
+          {
+            "sceneId": "s2",
+            "acceptedKeyframe": 3,
+            "keyframeScore": 90,
+            "keyframePassed": true,
+            "acceptedAttempt": 3,
+            "score": 90,
+            "passed": true,
+            "attempts": 3
+          }
+        ]
+      },
+      "duration_ms": null,
+      "at": "2026-12-16T16:27:31.537Z",
+      "decision": "best-scoring attempt per scene",
+      "prev": "18f60f3001bef907687002b7e109064e7d79bcb412cc7709cc5b1914cd7f22f6",
+      "hash": "daf4472b903303b0fe8bd7d274d140501776e0ffd5d1fbc4c9fff2dcddd09a66"
+    },
+    {
+      "id": "step-53",
+      "name": "compose:comp-2",
+      "stage": "composition",
+      "model": null,
+      "requestId": null,
+      "inputs": {
+        "clips": [
+          {
+            "sceneId": "s1",
+            "attempt": 4,
+            "file": "clips/s1/4.mp4"
+          },
+          {
+            "sceneId": "s2",
+            "attempt": 3,
+            "file": "clips/s2/3.mp4"
+          }
+        ],
+        "aspectRatio": "9:16",
+        "width": 720,
+        "height": 1280,
+        "fps": 30,
+        "transitions": "cut",
+        "endCardDissolve": 0.4,
+        "onScreenText": [
+          "Roasted at dawn",
+          "Brewed slow",
+          ""
+        ],
+        "audienceObjective": "remember_brand",
+        "creativeMode": "brandcraft",
+        "structuralRules": {
+          "brandCueBySeconds": 2,
+          "hookBySeconds": 2,
+          "changeEverySeconds": [
+            2,
+            5
+          ],
+          "payoffBeforePercent": 85,
+          "ctaRequired": false
+        }
+      },
+      "prompt": null,
+      "tool_calls": [
+        {
+          "tool": "ffmpeg",
+          "arguments": {
+            "command": "ffmpeg -i /var/folders/70/0d2zqmt917ng4z2hc30v8hvc0000gn/T/recliner-judge-mYBWGs/runs/judge-smoke/compositions/2/work/seg_0.mp4 -i /var/folders/70/0d2zqmt917ng4z2hc30v8hvc0000gn/T/recliner-judge-mYBWGs/runs/judge-smoke/compositions/2/work/seg_1.mp4 -i /var/folders/70/0d2zqmt917ng4z2hc30v8hvc0000gn/T/recliner-judge-mYBWGs/runs/judge-smoke/compositions/2/work/seg_2.mp4 -i /var/folders/70/0d2zqmt917ng4z2hc30v8hvc0000gn/T/recliner-judge-mYBWGs/runs/judge-smoke/compositions/2/bed.wav -filter_complex [0:v]settb=1/30000,setpts=PTS-STARTPTS,fps=30[s0];[1:v]settb=1/30000,setpts=PTS-STARTPTS,fps=30[s1];[2:v]settb=1/30000,setpts=PTS-STARTPTS,fps=30[s2];[s0][s1]concat=n=2:v=1:a=0,settb=1/30000,fps=30[x1];[x1][s2]xfade=transition=fade:duration=0.4:offset=9.967,settb=1/30000,fps=30[x2];[x2]fade=in:st=0:d=0.25,fade=out:st=11.400:d=0.5,format=yuv420p[v];[3:a]atrim=0:11.900,apad=whole_dur=11.900,aresample=48000[a] -map [v] -map [a] -c:a aac -b:a 192k -ar 48000 -ac 2 -c:v libx264 -preset medium -crf 19 -profile:v high -level 4.1 -pix_fmt yuv420p -r 30 -movflags +faststart -t 11.900 /var/folders/70/0d2zqmt917ng4z2hc30v8hvc0000gn/T/recliner-judge-mYBWGs/runs/judge-smoke/compositions/2/final.mp4"
+          },
+          "result": {
+            "file": "compositions/2/final.mp4"
+          }
+        }
+      ],
+      "outputs": {
+        "file": "compositions/2/final.mp4",
+        "thumbnail": "compositions/2/thumb.jpg",
+        "durationSeconds": 11.9,
+        "compositor": "ffmpeg",
+        "endCard": {
+          "headline": "Dawn Roasters",
+          "subline": "Small-batch coffee, roasted at first light",
+          "seconds": 1.5,
+          "visualMode": "final-frame",
+          "typography": "editorial",
+          "palette": [],
+          "background": {
+            "mode": "final-frame",
+            "source": "clips/s2/3.mp4",
+            "at": 4.82
+          }
+        },
+        "audio": {
+          "present": true,
+          "bed": "compositions/2/bed.wav",
+          "lufs": -14.2,
+          "truePeak": -1.4,
+          "audible": true
+        },
+        "notes": [],
+        "audio_ms": 1037
+      },
+      "duration_ms": 11936,
+      "at": "2026-12-16T16:27:43.477Z",
+      "prev": "daf4472b903303b0fe8bd7d274d140501776e0ffd5d1fbc4c9fff2dcddd09a66",
+      "hash": "9942950425b2145970aedbfacc3a94e8c2d54f7783d3220e164c71f26f8baadb"
+    },
+    {
+      "id": "step-54",
+      "name": "validate-output:comp-2",
+      "stage": "final_validation",
+      "model": null,
+      "requestId": null,
+      "inputs": {
+        "file": "compositions/2/final.mp4",
+        "mode": "video-only",
+        "sourceBrief": "/var/folders/70/0d2zqmt917ng4z2hc30v8hvc0000gn/T/recliner-judge-mYBWGs/runs/judge-smoke/brief.json",
+        "targetDurationSeconds": 10
+      },
+      "prompt": null,
+      "tool_calls": [
+        {
+          "tool": "validation.run",
+          "arguments": {
+            "command": "python3 -m validation.run /var/folders/70/0d2zqmt917ng4z2hc30v8hvc0000gn/T/recliner-judge-mYBWGs/runs/judge-smoke/compositions/2 --video /var/folders/70/0d2zqmt917ng4z2hc30v8hvc0000gn/T/recliner-judge-mYBWGs/runs/judge-smoke/compositions/2/final.mp4 --write /var/folders/70/0d2zqmt917ng4z2hc30v8hvc0000gn/T/recliner-judge-mYBWGs/runs/judge-smoke/compositions/2/validation_report.json --repair-write /var/folders/70/0d2zqmt917ng4z2hc30v8hvc0000gn/T/recliner-judge-mYBWGs/runs/judge-smoke/compositions/2/repair_plan.json --contact-sheet /var/folders/70/0d2zqmt917ng4z2hc30v8hvc0000gn/T/recliner-judge-mYBWGs/runs/judge-smoke/compositions/2/contact-sheet.png --video-only --source-brief /var/folders/70/0d2zqmt917ng4z2hc30v8hvc0000gn/T/recliner-judge-mYBWGs/runs/judge-smoke/brief.json --duration-min 9 --duration-max 12.5"
+          },
+          "result": {
+            "ok": true,
+            "status": "pass"
+          }
+        }
+      ],
+      "outputs": {
+        "status": "pass",
+        "validationReport": "compositions/2/validation_report.json",
+        "repairPlan": "compositions/2/repair_plan.json",
+        "contactSheet": "compositions/2/contact-sheet.png",
+        "counts": {
+          "blockers": 0,
+          "major": 0,
+          "minor": 0
+        },
+        "warnings": [
+          "scene validation skipped: video-only mode"
+        ]
+      },
+      "duration_ms": 2064,
+      "at": "2026-12-16T16:27:45.548Z",
+      "prev": "9942950425b2145970aedbfacc3a94e8c2d54f7783d3220e164c71f26f8baadb",
+      "hash": "9240517d9722d73aea2e03c39b89eca924c40d9910cf6f542c59d015879acd85"
+    },
+    {
+      "id": "step-55",
+      "name": "final-validation:repair-round",
+      "stage": "final_validation",
+      "model": null,
+      "requestId": null,
+      "inputs": {
+        "round": 1,
+        "maxRetries": 1,
+        "budget": {
+          "budgetMinutes": 6,
+          "elapsedMinutes": 0.8,
+          "remainingMinutes": 5.2,
+          "stopRetrying": false
+        }
+      },
+      "prompt": null,
+      "tool_calls": [],
+      "outputs": {
+        "round": 1,
+        "beforeAttempt": 1,
+        "beforeScore": 20,
+        "actions": [
+          {
+            "sceneId": "s1",
+            "steering": "hold the product visibly through the final frame"
+          }
+        ],
+        "errors": [],
+        "afterAttempt": 2,
+        "afterScore": 90,
+        "afterPassed": true,
+        "technicalStatus": "pass",
+        "pinned": [],
+        "accept": [
+          {
+            "sceneId": "s1",
+            "acceptedAttempt": 4,
+            "score": 90,
+            "passed": true
+          },
+          {
+            "sceneId": "s2",
+            "acceptedAttempt": 3,
+            "score": 90,
+            "passed": true
+          }
+        ]
+      },
+      "duration_ms": null,
+      "at": "2026-12-16T16:27:45.613Z",
+      "decision": "validation-driven final repair",
+      "causal_shape": "final validation failure → scene steering repair → recomposed and revalidated attempt",
+      "prev": "9240517d9722d73aea2e03c39b89eca924c40d9910cf6f542c59d015879acd85",
+      "hash": "217a0cca9177e9b242e8a04deb664923988652c24f339f374e74dbbe909cfc71"
+    },
+    {
+      "id": "step-56",
+      "name": "runner:step-done",
+      "stage": "final_validation",
+      "model": null,
+      "requestId": null,
+      "inputs": {
+        "runner": "production",
+        "step": "final-repair"
+      },
+      "prompt": null,
+      "tool_calls": [],
+      "outputs": {
+        "ok": true,
+        "note": "apply at most config.finalRetries validation-driven recomposition loops"
+      },
+      "duration_ms": null,
+      "at": "2026-12-16T16:27:45.616Z",
+      "prev": "217a0cca9177e9b242e8a04deb664923988652c24f339f374e74dbbe909cfc71",
+      "hash": "722fea14b6b8f6a4095cc0a9d60360a8e72c388fee7d4dd64cc534926543cde4"
+    },
+    {
+      "id": "step-57",
+      "name": "runner:step-start",
+      "stage": "final_validation",
+      "model": null,
+      "requestId": null,
+      "inputs": {
+        "runner": "production",
+        "step": "rank"
+      },
+      "prompt": null,
+      "tool_calls": [],
+      "outputs": {
+        "pid": 13957,
+        "stateStatus": "running"
+      },
+      "duration_ms": null,
+      "at": "2026-12-16T16:27:45.618Z",
+      "prev": "722fea14b6b8f6a4095cc0a9d60360a8e72c388fee7d4dd64cc534926543cde4",
+      "hash": "762f46317e3efdf1bf25a4b41def89847f7200e79db7d3e23ee1d06ff84fd538"
+    },
+    {
+      "id": "step-58",
+      "name": "rank",
+      "stage": "final_validation",
+      "model": null,
+      "requestId": null,
+      "inputs": {},
+      "prompt": null,
+      "tool_calls": [],
+      "outputs": {
+        "selectedId": "comp-2",
+        "score": 90,
+        "passed": true,
+        "ranking": [
+          [
+            "comp-1",
+            20
+          ],
+          [
+            "comp-2",
+            90
+          ]
+        ]
+      },
+      "duration_ms": null,
+      "at": "2026-12-16T16:27:45.621Z",
+      "causal_shape": "evidence → decision → consequence",
+      "evidence": [
+        "comp-1: final score 20",
+        "comp-2: final score 90"
+      ],
+      "decision": "selected comp-2",
+      "consequence": "comp-2 becomes the export candidate; lower-scoring compositions remain inspectable alternates",
+      "rationale": "highest final validation score",
+      "prev": "762f46317e3efdf1bf25a4b41def89847f7200e79db7d3e23ee1d06ff84fd538",
+      "hash": "8b2dd3043ff454f453d7ae72dabcf88fbbe8c2f3dd2e95946a99843aa705d7eb"
+    },
+    {
+      "id": "step-59",
+      "name": "runner:step-done",
+      "stage": "final_validation",
+      "model": null,
+      "requestId": null,
+      "inputs": {
+        "runner": "production",
+        "step": "rank"
+      },
+      "prompt": null,
+      "tool_calls": [],
+      "outputs": {
+        "ok": true,
+        "note": "select the highest-scoring composition"
+      },
+      "duration_ms": null,
+      "at": "2026-12-16T16:27:45.624Z",
+      "prev": "8b2dd3043ff454f453d7ae72dabcf88fbbe8c2f3dd2e95946a99843aa705d7eb",
+      "hash": "16ca876b87c48e2700e95d46abeecbb9b04c4fa1ce115549d42329786b863c60"
+    },
+    {
+      "id": "step-60",
+      "name": "runner:step-start",
+      "stage": "output",
+      "model": null,
+      "requestId": null,
+      "inputs": {
+        "runner": "production",
+        "step": "export"
+      },
+      "prompt": null,
+      "tool_calls": [],
+      "outputs": {
+        "pid": 13957,
+        "stateStatus": "running"
+      },
+      "duration_ms": null,
+      "at": "2026-12-16T16:27:45.626Z",
+      "prev": "16ca876b87c48e2700e95d46abeecbb9b04c4fa1ce115549d42329786b863c60",
+      "hash": "ba2a8917d33c9885c6049335361d888a7d1b7999d570eaafdc4898a73253fbbb"
+    },
+    {
+      "id": "step-61",
+      "name": "export",
+      "stage": "output",
+      "model": null,
+      "requestId": null,
+      "inputs": {
+        "selectedId": "comp-2",
+        "file": "compositions/2/final.mp4",
+        "score": 90
+      },
+      "prompt": null,
+      "tool_calls": [
+        {
+          "tool": "copy",
+          "arguments": {
+            "from": "compositions/2/final.mp4",
+            "to": "outputs/judge-smoke/final.mp4"
+          },
+          "result": {
+            "ok": true
+          }
+        }
+      ],
+      "outputs": {
+        "video": "outputs/judge-smoke/final.mp4",
+        "traces": "outputs/judge-smoke/traces.json",
+        "creativeRationale": "outputs/judge-smoke/creative_rationale.json",
+        "modeContext": "outputs/judge-smoke/mode_context.json",
+        "tasteMemory": {
+          "runId": "judge-smoke",
+          "briefSlug": "judge-smoke-artifact",
+          "goalId": "goal-2",
+          "title": "Judge smoke proof",
+          "creativeThesis": null,
+          "audienceObjective": "remember_brand",
+          "creativeMode": "brandcraft",
+          "assuranceMode": "standard",
+          "styleTags": {},
+          "referenceEvidence": [],
+          "outcome": {
+            "score": 90,
+            "passed": true,
+            "technicalStatus": "pass",
+            "blockerCount": 0
+          },
+          "failureTags": [],
+          "lessons": [],
+          "at": "2026-12-16T16:27:45.637Z"
+        }
+      },
+      "duration_ms": null,
+      "at": "2026-12-16T16:27:45.638Z",
+      "prev": "ba2a8917d33c9885c6049335361d888a7d1b7999d570eaafdc4898a73253fbbb",
+      "hash": "fcb49cf24019d3652f3248818676d55ca26ccfc23f0d0be8e1bd77f272d46ad6"
+    },
+    {
+      "id": "step-62",
+      "name": "runner:step-done",
+      "stage": "output",
+      "model": null,
+      "requestId": null,
+      "inputs": {
+        "runner": "production",
+        "step": "export"
+      },
+      "prompt": null,
+      "tool_calls": [],
+      "outputs": {
+        "ok": true,
+        "note": "copy final artifacts to outputs/"
+      },
+      "duration_ms": null,
+      "at": "2026-12-16T16:27:45.643Z",
+      "prev": "fcb49cf24019d3652f3248818676d55ca26ccfc23f0d0be8e1bd77f272d46ad6",
+      "hash": "dde8aa31b57b28b0fc3dec8e85110119e1b6e78c032837d01bcf1f30db6ce140"
+    },
+    {
+      "id": "step-63",
+      "name": "run:finished",
+      "stage": "output",
+      "model": null,
+      "requestId": null,
+      "inputs": {
+        "runner": "production"
+      },
+      "prompt": null,
+      "tool_calls": [],
+      "outputs": {
+        "status": "done",
+        "export": {
+          "runId": "judge-smoke",
+          "selectedId": "comp-2",
+          "video": "outputs/judge-smoke/final.mp4",
+          "traces": "outputs/judge-smoke/traces.json",
+          "creativeRationale": "outputs/judge-smoke/creative_rationale.json"
+        },
+        "duration_ms": 47214
+      },
+      "duration_ms": null,
+      "at": "2026-12-16T16:27:45.646Z",
+      "prev": "dde8aa31b57b28b0fc3dec8e85110119e1b6e78c032837d01bcf1f30db6ce140",
+      "hash": "5ebca388d060b21412e7820aa531dc02f21cedb3dcebfd00e7cc812cef370099"
+    }
+  ],
+  "run_id": "judge-smoke",
+  "selected_result": {
+    "id": "comp-2",
+    "file": "compositions/2/final.mp4",
+    "compositor": "ffmpeg",
+    "validation": {
+      "score": 90,
+      "passed": true,
+      "reason": "repaired film passes",
+      "biggestProblem": null,
+      "repairs": [],
+      "breakdown": {},
+      "gateResults": [],
+      "slopHits": []
+    },
+    "technicalValidation": {
+      "status": "pass",
+      "report": "compositions/2/validation_report.json",
+      "repairPlan": "compositions/2/repair_plan.json",
+      "contactSheet": "compositions/2/contact-sheet.png",
+      "blockerCount": 0,
+      "majorCount": 0,
+      "minorCount": 0,
+      "wallTimeMs": 1927,
+      "mode": "video-only"
+    }
+  }
+}

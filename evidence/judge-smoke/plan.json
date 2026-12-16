@@ -1,0 +1,41 @@
+{
+  "id": "goal-2",
+  "goalId": "goal-2",
+  "confidence": 0.82,
+  "title": "Judge smoke proof",
+  "description": "A 15 second vertical teaser for a small-batch coffee roaster: dawn mood, tactile close-ups, one clear call to action.",
+  "creativeGuidance": "Warm, slow, tactile. No faces. Let steam and light carry it. Text short and confident.",
+  "durationSeconds": 10,
+  "aspectRatio": "9:16",
+  "style": "cinematic macro photography, warm golden morning light, shallow depth of field, 35mm film grain",
+  "referenceIds": [
+    "ref-1"
+  ],
+  "endCard": {
+    "headline": "Dawn Roasters",
+    "subline": "Small-batch coffee, roasted at first light",
+    "durationSeconds": 1.5
+  },
+  "audio": {
+    "musicPrompt": "warm lo-fi acoustic guitar and soft brushed drums, calm morning mood, 80 bpm, instrumental",
+    "voiceover": null
+  },
+  "scenes": [
+    {
+      "id": "s1",
+      "index": 0,
+      "durationSeconds": 5,
+      "description": "Coffee beans tumbling out of a roaster drum in slow motion",
+      "prompt": "Slow motion macro shot of freshly roasted coffee beans tumbling out of a copper roaster drum, wisps of smoke, warm sunrise light through a window",
+      "onScreenText": "Roasted at dawn"
+    },
+    {
+      "id": "s2",
+      "index": 1,
+      "durationSeconds": 5,
+      "description": "Pour-over: hot water spirals onto ground coffee, bloom rises",
+      "prompt": "Close-up of hot water poured in a slow spiral onto ground coffee in a ceramic pour-over dripper, the coffee bed blooms and bubbles, steam rising, golden backlight",
+      "onScreenText": "Brewed slow"
+    }
+  ]
+}

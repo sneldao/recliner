@@ -1,0 +1,12 @@
+{
+  "artifact_type": "trace_anchor",
+  "version": 1,
+  "runId": "judge-smoke",
+  "head": "5ebca388d060b21412e7820aa531dc02f21cedb3dcebfd00e7cc812cef370099",
+  "terminal": "run:finished",
+  "events": 63,
+  "at": "2026-12-16T16:27:45.650Z",
+  "prev": "0474886cc3422818215783d594c8758fbf8d714fdbe2e94cf90b8599eee8bc49",
+  "hash": "d2a62cc853c9e656c047c2ceb65164ead5fc389da42e567742fb60f99fa32db8",
+  "alreadyAnchored": false
+}

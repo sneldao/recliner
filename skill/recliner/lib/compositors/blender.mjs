@@ -32,7 +32,7 @@ async function cleanupRemote(host, remoteDir) {
   } catch {}
 }
 
-async function composeRemote({ job, raw, workDir, notes }) {
+async function composeRemote({ job, raw, workDir, notes, shouldStop }) {
   const host = remoteBlenderHost();
   const bin = process.env.RECLINER_REMOTE_BLENDER_BIN || DEFAULT_REMOTE_BIN;
   const key = crypto.createHash('sha1').update(`${workDir}:${Date.now()}:${process.pid}`).digest('hex').slice(0, 12);
@@ -83,7 +83,7 @@ async function composeRemote({ job, raw, workDir, notes }) {
       '-P', q(`${remoteDir}/blender_compose.py`),
       '--', q(`${remoteDir}/blender_job.json`),
     ].join(' ')}`;
-    const { out } = await sh('ssh', [host, command], { timeoutMs: 8 * 60000 });
+    const { out } = await sh('ssh', [host, command], { timeoutMs: 8 * 60000, shouldStop });
     try {
       await sh('scp', [`${host}:${remoteOut}`, raw], { timeoutMs: 120000 });
     } catch (err) {
@@ -101,7 +101,7 @@ async function composeRemote({ job, raw, workDir, notes }) {
   }
 }
 
-export async function compose({ segments, width, height, fps = 30, transition = 0.4, bed = null, outFile, workDir }) {
+export async function compose({ segments, width, height, fps = 30, transition = 0.4, bed = null, outFile, workDir, shouldStop }) {
   const remoteHost = remoteBlenderHost();
   const bin = remoteHost ? null : findBlender();
   if (!remoteHost && !bin) throw new Error('Blender not found locally and RECLINER_REMOTE_BLENDER_HOST is not set');
@@ -116,10 +116,15 @@ export async function compose({ segments, width, height, fps = 30, transition = 
   const sceneFps = common || fps;
   const notes = [];
   const files = await Promise.all(segments.map(async (s, i) => {
-    if (rates[i] === sceneFps) return s.file;
+    const short = s.available && s.available < s.seconds - 0.05;
+    if (rates[i] === sceneFps && !short) return s.file;
     const out = path.join(workDir, `conform_${i}.mp4`);
-    await ff(['-i', s.file, '-an', '-vf', `fps=${sceneFps}`, '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '16', '-pix_fmt', 'yuv420p', out]);
-    notes.push(`clip ${i + 1} conformed from ${rates[i]} to ${sceneFps} fps`);
+    // Blender movie strips do not freeze-frame beyond their source length. Pre-conform exact-length
+    // intermediates with ffmpeg: constant rate, clone the final frame into any shortfall, then trim.
+    const vf = `fps=${sceneFps},tpad=stop_mode=clone:stop_duration=${s.seconds},trim=0:${s.seconds},setpts=PTS-STARTPTS`;
+    await ff(['-i', s.file, '-an', '-vf', vf, '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '16', '-pix_fmt', 'yuv420p', out], { shouldStop });
+    if (rates[i] !== sceneFps) notes.push(`clip ${i + 1} conformed from ${rates[i]} to ${sceneFps} fps`);
+    if (short) notes.push(`clip ${i + 1} padded from ${s.available.toFixed(2)}s to its ${s.seconds.toFixed(2)}s scene slot`);
     return out;
   }));
   const job = {
@@ -132,15 +137,15 @@ export async function compose({ segments, width, height, fps = 30, transition = 
 
   let render;
   if (remoteHost) {
-    render = await composeRemote({ job, raw, workDir, notes });
+    render = await composeRemote({ job, raw, workDir, notes, shouldStop });
   } else {
     const args = ['-b', '--factory-startup', '-noaudio', '-P', SCRIPT, '--', jobFile];
-    const { out } = await sh(bin, args, { timeoutMs: 5 * 60000 });
+    const { out } = await sh(bin, args, { timeoutMs: 5 * 60000, shouldStop });
     render = { output: out, command: `${bin} ${args.join(' ')}` };
   }
   if (!fs.existsSync(raw) || !(await probeDuration(raw))) throw new Error(`Blender produced no video: ${String(render.output).split('\n').slice(-5).join(' | ')}`);
   // Re-mux with the exact bed and +faststart so the file plays everywhere.
-  await finalize(raw, outFile, { bed, copyVideo: true });
+  await finalize(raw, outFile, { bed, copyVideo: true, shouldStop });
   return { file: outFile, durationSeconds: await probeDuration(outFile), notes, commands: [render.command] };
 }
 

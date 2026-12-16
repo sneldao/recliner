@@ -4,7 +4,7 @@
 import { VIDEO_MODELS } from './fal.mjs';
 export const VIDEO_MODEL_OPTIONS = [...new Set(Object.values(VIDEO_MODELS))];
 export const PRESETS = {
-  1: { effort: 1, label: 'Quick', scenes: 2, clipSeconds: 5, parallelism: 2, videoModel: VIDEO_MODELS[1], imageModel: 'fal-ai/flux/schnell', resolution: '480p', referencesCount: 2, goalsCount: 3, clipRetries: 1, finalRetries: 0, passScore: 50, timeBudgetMinutes: 6, scorer: 'haiku', compositor: 'blender', audio: true, keyframes: true },
+  1: { effort: 1, label: 'Quick', scenes: 2, clipSeconds: 5, parallelism: 2, videoModel: VIDEO_MODELS[1], imageModel: 'fal-ai/flux/schnell', resolution: '480p', referencesCount: 2, goalsCount: 3, clipRetries: 0, finalRetries: 0, passScore: 50, timeBudgetMinutes: 6, scorer: 'haiku', compositor: 'blender', audio: true, keyframes: true },
   2: { effort: 2, label: 'Light', scenes: 3, clipSeconds: 5, parallelism: 3, videoModel: VIDEO_MODELS[2], imageModel: 'fal-ai/flux/schnell', resolution: '720p', referencesCount: 3, goalsCount: 5, clipRetries: 1, finalRetries: 0, passScore: 60, timeBudgetMinutes: 12, scorer: 'haiku', compositor: 'blender', audio: true, keyframes: true },
   3: { effort: 3, label: 'Standard', scenes: 4, clipSeconds: 5, parallelism: 4, videoModel: VIDEO_MODELS[3], imageModel: 'fal-ai/flux/dev', resolution: '720p', referencesCount: 5, goalsCount: 5, clipRetries: 1, finalRetries: 1, passScore: 70, timeBudgetMinutes: 15, scorer: 'jev', compositor: 'blender', audio: true, keyframes: true },
   4: { effort: 4, label: 'High', scenes: 5, clipSeconds: 5, parallelism: 5, videoModel: VIDEO_MODELS[4], imageModel: 'fal-ai/flux-pro/v1.1', resolution: '1080p', referencesCount: 6, goalsCount: 5, clipRetries: 2, finalRetries: 1, passScore: 75, timeBudgetMinutes: 20, scorer: 'jev', compositor: 'blender', audio: true, keyframes: true },
@@ -13,9 +13,9 @@ export const PRESETS = {
 
 for (const preset of Object.values(PRESETS)) Object.assign(preset, { audienceObjective: 'auto', creativeMode: 'auto', assuranceMode: 'standard' });
 
-export const CONFIG_FIELDS = ['effort', 'scenes', 'clipSeconds', 'parallelism', 'videoModel', 'imageModel', 'resolution', 'referencesCount', 'goalsCount', 'clipRetries', 'finalRetries', 'passScore', 'timeBudgetMinutes', 'scorer', 'compositor', 'audio', 'keyframes', 'audienceObjective', 'creativeMode', 'assuranceMode'];
+export const CONFIG_FIELDS = ['effort', 'scenes', 'clipSeconds', 'parallelism', 'videoModel', 'imageModel', 'resolution', 'referencesCount', 'goalsCount', 'clipRetries', 'finalRetries', 'passScore', 'timeBudgetMinutes', 'scorer', 'compositor', 'audio', 'keyframes', 'audienceObjective', 'creativeMode', 'assuranceMode', 'outputLongEdge'];
 
-const NUMERIC = new Set(['effort', 'scenes', 'clipSeconds', 'parallelism', 'referencesCount', 'goalsCount', 'clipRetries', 'finalRetries', 'passScore', 'timeBudgetMinutes']);
+const NUMERIC = new Set(['effort', 'scenes', 'clipSeconds', 'parallelism', 'referencesCount', 'goalsCount', 'clipRetries', 'finalRetries', 'passScore', 'timeBudgetMinutes', 'outputLongEdge']);
 
 // Preset for `effort`, with any overrides applied and coerced to the contract types.
 export function resolveConfig(effort = 1, overrides = {}) {
@@ -42,6 +42,7 @@ import path from 'node:path';
 import { readJson, writeJson, setStage, appendTrace, runPath } from './store.mjs';
 import { envFiles } from './env.mjs';
 import { writeModeContext, compactModeContext } from './modes.mjs';
+import { writeBudgetAuthorization, envSpendAuthorization } from './spend.mjs';
 
 const BRIEF_FIELDS = ['promote', 'objective', 'url', 'platform', 'videoType', 'domain', 'aspectRatio', 'notes', 'raw'];
 
@@ -54,7 +55,7 @@ export function parseBriefMarkdown(text) {
   return { promote: title, url, objective: body, raw: text };
 }
 
-export function submitBrief(runId, { brief = {}, config = {} } = {}, source = 'page') {
+export function submitBrief(runId, { brief = {}, config = {} } = {}, source = 'page', options = {}) {
   if (!fs.existsSync(runPath(runId, 'state.json'))) throw Object.assign(new Error(`No run ${runId}`), { code: 404 });
   if (fs.existsSync(runPath(runId, 'brief.json'))) throw Object.assign(new Error('A brief was already submitted for this run'), { code: 409 });
   const clean = { runId, source, file: source === 'file' && typeof brief.file === 'string' ? brief.file : null };
@@ -64,6 +65,13 @@ export function submitBrief(runId, { brief = {}, config = {} } = {}, source = 'p
   if (!clean.promote && !clean.objective && !clean.raw) throw Object.assign(new Error('The brief needs at least what to promote or an objective'), { code: 400 });
   clean.submittedAt = new Date().toISOString();
   const cfg = resolveConfig(config.effort ?? 1, config);
+  const envAuthorized = envSpendAuthorization();
+  const authorized = source === 'page' || options.authorizeSpend === true || envAuthorized;
+  writeBudgetAuthorization(runId, {
+    source: source === 'page' ? 'brief-page-submit' : options.authorizeSpend === true ? 'cli-authorize-spend' : envAuthorized ? 'RECLINER_AUTHORIZE_SPEND' : source,
+    authorized,
+    note: authorized ? null : 'no affirmative paid-generation budget authorization was recorded',
+  });
   // config first, brief last: brief.json existing is the signal wait-brief watches for.
   writeJson(runId, 'config.json', cfg);
   writeJson(runId, 'brief.json', clean);

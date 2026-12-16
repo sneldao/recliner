@@ -1,0 +1,23 @@
+{
+  "effort": 1,
+  "scenes": 2,
+  "clipSeconds": 5,
+  "parallelism": 2,
+  "videoModel": "fal-ai/vidu/q3/text-to-video/turbo",
+  "imageModel": "fal-ai/flux/schnell",
+  "resolution": "480p",
+  "referencesCount": 2,
+  "goalsCount": 3,
+  "clipRetries": 1,
+  "finalRetries": 1,
+  "passScore": 50,
+  "timeBudgetMinutes": 6,
+  "scorer": "haiku",
+  "compositor": "ffmpeg",
+  "audio": true,
+  "keyframes": true,
+  "audienceObjective": "auto",
+  "creativeMode": "auto",
+  "assuranceMode": "standard",
+  "outputLongEdge": 1280
+}

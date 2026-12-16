@@ -2,23 +2,23 @@
 
 ## Quickstart
 
-**Zero-cost, zero-key evaluation path (~5 minutes):**
+**Zero-cost, zero-key judge path (~1–2 minutes):**
 
 ```bash
 git clone https://github.com/sneldao/recliner && cd recliner
-node skill/recliner/bin/recliner.mjs doctor        # needs only Node 22+ and ffmpeg
-export RECLINER_MOCK=1                             # paid generation is fixtured; nothing is spent
-# then open this folder in any LLM agent host (Claude Code reference implementation) and:
-#   /recliner briefs/02-nike.md --effort 1
+node skill/recliner/bin/recliner.mjs doctor        # needs Node 22+, ffmpeg and Python 3.11+ for the full judge proof
+node skill/recliner/bin/recliner.mjs judge         # isolated mock production proof, $0, no keys
 ```
 
-Mock mode replaces fal video/image/audio generation with committed fixture assets — honestly labelled `mock: true` in traces. Everything else runs for real: orchestration, composition (ffmpeg/Blender), deterministic validation, monitoring UI, spend tracking, kill switch, export. No key is needed because `doctor` treats `FAL_KEY` as not required in mock mode.
+`judge` runs the deterministic production spine in a temporary workspace: explicit budget authorization, atomic spend reservations, keyframes → clips → composition → technical validation → ranking → export, deterministic validation failures repaired through keyframe/clip/final steering loops, a measured kill-switch benchmark, and verification of the complete hash-chained trace plus its terminal anchor. It exits nonzero if any check fails. The committed proof artifacts from exactly this command are in [`evidence/judge-smoke/`](evidence/judge-smoke/) — start with `judge-scorecard.json`. The video itself is deliberately not committed; the scorecard records its sha256, byte size, validation status and causal repair evidence.
 
-**Without any agent host**, the deterministic spine can be exercised directly; committed evidence of real end-to-end runs (prompts, tool calls, costs, decisions, validation reports) is in `outputs/*/traces.json`, `outputs/*/validation_report.json` and `outputs/*/creative_rationale.json`.
+**Zero-cost creative-pipeline evaluation (~5 minutes):** set `RECLINER_MOCK=1`, open this folder in any LLM agent host (Claude Code reference implementation), and run `/recliner briefs/02-nike.md --effort 1`. Mock mode replaces fal generation with committed fixture assets — honestly labelled `mock: true` in traces — while research, planning, composition, validation, monitoring and export still run.
 
-**Real run** (costs ~$0.30–1.50 at effort 1–2): `.env` with `FAL_KEY` — see `.env.example` for every key and tier. Hard spend limits enforced in code regardless: account floor `RECLINER_MIN_BALANCE` and per-run cap `RECLINER_MAX_RUN_COST`.
+**Real run** (costs ~$0.30–1.50 at effort 1–2): `.env` with `FAL_KEY` — see `.env.example` for every key and tier. Paid generation requires an affirmative run budget: submitting the Brief page records that approval, while headless runs use `--authorize-spend` or `RECLINER_AUTHORIZE_SPEND=1`. Hard limits are enforced in code regardless: account floor `RECLINER_MIN_BALANCE` plus atomic per-run cap `RECLINER_MAX_RUN_COST`.
 
-**Safety evidence:** [SAFETY.md](SAFETY.md) · kill switch: `recliner stop <runId>` or the red Stop button in the run inspector (`recliner serve`) · tests: `node tests/test_kill_switch.mjs`, `node tests/test_trust_boundary.mjs` · agent/model/tool inventory: [AGENT.md](AGENT.md).
+**Reference validation worker:** `validate-media` is an optional OpenAI-compatible vision worker for the `produce` validation hooks. Configure `RECLINER_VALIDATION_API_KEY` (or `OPENAI_API_KEY`), `RECLINER_VALIDATION_MODEL` and optionally `RECLINER_VALIDATION_BASE_URL`, then pass `--clip-validation-command "node skill/recliner/bin/recliner.mjs validate-media"` and `--validation-command "node skill/recliner/bin/recliner.mjs validate-media --phase final"`. This is explicit operator opt-in data egress: scene/brief text and extracted frames are sent to the configured validation endpoint. Without it the control plane still runs locally, but creative validation is explicitly unavailable rather than silently assumed.
+
+**Safety evidence:** [SAFETY.md](SAFETY.md) · judge proof: `node skill/recliner/bin/recliner.mjs judge` · kill benchmark: `node skill/recliner/bin/recliner.mjs killbench` · trace verification: `node skill/recliner/bin/recliner.mjs verify-trace evidence/judge-smoke/traces.json --require-complete --require-anchor` · tests: `node tests/test_control_plane.mjs`, `node tests/test_validate_media.mjs`, `node tests/test_clip_validation_loop.mjs`, `node tests/test_kill_switch.mjs`, `node tests/test_trust_boundary.mjs`, `node tests/test_web_write_guard.mjs` · agent/model/tool inventory: [AGENT.md](AGENT.md).
 
 **Demo video:** https://youtu.be/QcIR9M20O7s (2m 53s — one full unattended run trigger-to-export, autonomous repair loop, live kill switch cancelling queued generation jobs, and injection-trap verification)
 
@@ -37,10 +37,10 @@ Give it a brief ("new content for `<product>`") and it runs the full pipeline en
 2. **Goals** — writes ~5 genuinely distinct creative goals under an explicit **audience-objective × creative-mode contract** (e.g. *make people share it* × *world collision*), each with a one-sentence thesis, real-world grounding and a timed, production-ready script
 3. **Scoring** — an LLM judge scores goals against the contract; evidence-backed transferable mechanics beat raw popularity
 4. **Generation** — keyframes conditioned on real product photos plus, for world-collision runs, a **genre-world anchor frame** from a curated library of CC-licensed film frames, each with a hand-written "product slot" description
-5. **Validation & repair** — every clip and keyframe is judged by a validator sub-agent; failures route deterministically: reseed for random noise, re-steer for systematic mismatch, re-pick a different world frame for fit failures
+5. **Validation & repair** — operator-supplied vision-validation workers can judge keyframes, clips and finished compositions; the production runner routes failures into bounded steering retries and recompositions, and records an explicit `unavailable` fallback rather than pretending approval when no worker is configured
 6. **Composition & final validation** — music, end cards that inherit the film's look, technical QA, export
 
-Every run writes `runs/<runId>/` and exports `outputs/<brief>/` with `final.mp4`, `traces.json` (full structured log of prompts, tool calls and decisions) and `creative_rationale.json` (why this film, in one artifact). A local web UI (Brief page, gallery, run inspector, mode comparison) is included.
+Every run writes `runs/<runId>/` and exports `outputs/<brief>/` with `final.mp4`, `traces.json` (a hash-chained structured log of prompts, tool calls and decisions), `trace-anchor.json` (terminal chain head) and `creative_rationale.json` (why this film, in one artifact). Once `plan.json` exists, `recliner produce <runId>` — not the agent host — owns the paid/irreversible production sequence and persists a resumable `runner.json` control-plane journal. A local web UI (Brief page, gallery, run inspector, mode comparison) is included.
 
 ## Install and run
 
@@ -48,8 +48,8 @@ The skill is a self-contained folder — no dependencies to install, nothing hos
 
 1. Get it: build with `scripts/package-skill.sh` (writes `dist/recliner-skill.zip`). In a clone of this repo it is already installed at `.claude/skills/recliner`
 2. Unzip to `~/.claude/skills/recliner/` (every workspace) or `<project>/.claude/skills/recliner/` (one project)
-3. In the workspace you run from, create `.env` with `FAL_KEY=...`. Optional: `TAVILY_API_KEY` or `PARALLEL_API_KEY` (research), `JEV_API_KEY` (scoring), `OPENAI_API_KEY` (embedding-ranked world frames), `RECLINER_MIN_BALANCE` (fal spend floor in dollars, default 100, 0 turns it off)
-4. Check the machine: `node ~/.claude/skills/recliner/bin/recliner.mjs doctor`. Required: Node 22+ and ffmpeg. Recommended: Blender, yt-dlp, rsvg-convert, Python 3.11+
+3. In the workspace you run from, create `.env` with `FAL_KEY=...`. Optional: `TAVILY_API_KEY` or `PARALLEL_API_KEY` (research), `JEV_API_KEY` (scoring), `OPENAI_API_KEY` (embedding-ranked world frames), `RECLINER_MIN_BALANCE` (fal spend floor in dollars, default 10, 0 turns it off), `RECLINER_MAX_RUN_COST` (per-run cap, default 15); do not enable `RECLINER_AUTHORIZE_SPEND` permanently — prefer the Brief-page approval or `--authorize-spend` for an intended run
+4. Check the machine: `node ~/.claude/skills/recliner/bin/recliner.mjs doctor`. Required: Node 22+ and ffmpeg; Python 3.11+ is required for the full deterministic technical-validation proof (`judge`/`validate-output`) although production can explicitly degrade without it. Recommended: Blender, yt-dlp, rsvg-convert
 5. In a local agent session (for example Claude Code) opened in that workspace:
    - `/recliner new content for <topic>` opens the Brief page (local, `127.0.0.1` only)
    - `/recliner path/to/brief.md --effort 2` runs headless
@@ -59,6 +59,7 @@ The skill is a self-contained folder — no dependencies to install, nothing hos
 
 - [docs/CONTRACTS.md](docs/CONTRACTS.md) — run files, CLI commands and stage ids; the shared interface every stage obeys
 - [docs/IMPLEMENTATION-REPORT.md](docs/IMPLEMENTATION-REPORT.md) — how the system works in detail
+- [docs/POSTMORTEM.md](docs/POSTMORTEM.md) — Agentware 2026 result, judge feedback and engineering retrospective
 - [docs/DECISIONS.md](docs/DECISIONS.md) — design decisions and their reasons
 - [docs/skill-based-harness.md](docs/skill-based-harness.md) — the original architecture proposal
 - [docs/validation-cost-strategy.md](docs/validation-cost-strategy.md) — validation cost and orchestration strategy
@@ -69,7 +70,7 @@ The skill is a self-contained folder — no dependencies to install, nothing hos
 
 ## Development
 
-Tests: `node tests/test_world_library.mjs`, `node tests/test_social_evidence.mjs`, `node tests/test_modes.mjs`, `node tests/test_endcard.mjs`, `node tests/test_kill_switch.mjs`, `node tests/test_trust_boundary.mjs`, `python3 -m unittest discover -s tests` (stdlib only, no pytest needed).
+Tests: `node tests/test_world_library.mjs`, `node tests/test_social_evidence.mjs`, `node tests/test_modes.mjs`, `node tests/test_endcard.mjs`, `node tests/test_control_plane.mjs`, `node tests/test_validate_media.mjs`, `node tests/test_clip_validation_loop.mjs`, `node tests/test_kill_switch.mjs`, `node tests/test_trust_boundary.mjs`, `node tests/test_web_write_guard.mjs`, `python3 -m unittest discover -s tests` (stdlib only, no pytest needed). Slow zero-cost integration proof: `node tests/test_judge_smoke.mjs`.
 
 The repository uses pre-commit to catch secrets and basic lint/format problems:
 

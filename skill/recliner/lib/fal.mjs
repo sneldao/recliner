@@ -4,6 +4,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { loadEnv } from './env.mjs';
+import { reserveSpend, settleSpend, releaseSpend, spendAuthorized, spendState } from './spend.mjs';
 
 const QUEUE = 'https://queue.fal.run';
 
@@ -141,13 +142,13 @@ async function withRetry(fn) {
 
 // ---- Spend guard ------------------------------------------------------------------------------
 // Every paid submit checks the account balance first and refuses at or below RECLINER_MIN_BALANCE
-// (USD, default 100, 0 disables). The balance is cached for 20s and shared between parallel calls.
+// (USD, default 10, 0 disables). The balance is cached for 20s and shared between parallel calls.
 const BALANCE_URL = 'https://rest.alpha.fal.ai/billing/user_balance';
 let balanceCache = null; // { value, at } or { promise, at }
 
 export function minBalance() {
   loadEnv();
-  const v = parseFloat(process.env.RECLINER_MIN_BALANCE ?? '100');
+  const v = parseFloat(process.env.RECLINER_MIN_BALANCE ?? '10');
   return Number.isFinite(v) && v > 0 ? v : 0;
 }
 
@@ -173,16 +174,30 @@ export async function getBalance({ maxAgeMs = 20000, force = false } = {}) {
 const usd = (n) => `$${Number(n).toFixed(2)}`;
 export const floorMessage = (balance, floor) => `fal balance ${usd(balance)} is at or below the floor ${usd(floor)}`;
 
-// Throws (err.floor = true) at or below the floor. If the balance cannot be read the call is allowed.
-export async function spendGuard() {
+// Throws (err.floor = true) when the estimated call would leave the account at or below the
+// floor. An unreadable balance is also a refusal: the guard fails closed rather than letting an
+// unchecked paid call through. Estimates are conservative, so this preserves the floor before
+// submission instead of merely noticing after it has already been crossed.
+export async function spendGuard(costEstimate = 0) {
   if (isMock()) return { floor: 0, balance: null, mock: true };
   const floor = minBalance();
   if (!floor) return { floor: 0, balance: null };
   const b = await getBalance();
-  if (b.status === 401) { const e = new Error('fal rejected FAL_KEY (401): the key is wrong or revoked'); e.status = 401; throw e; }
-  if (b.balance === null) return { floor, balance: null, warning: `balance unavailable (${b.status || b.error}); call allowed` };
-  if (b.balance <= floor) { const e = new Error(floorMessage(b.balance, floor)); e.floor = true; e.balance = b.balance; throw e; }
-  return { floor, balance: b.balance };
+  if (b.status === 401) { const e = new Error('fal rejected FAL_KEY (401): the key is wrong or revoked'); e.status = 401; e.notSubmitted = true; throw e; }
+  if (b.balance === null) { const e = new Error(`fal balance unavailable (${b.status || b.error}); paid generation refused because the spend floor cannot be checked`); e.balanceUnavailable = true; e.notSubmitted = true; throw e; }
+  const projected = Math.round((b.balance - (Number(costEstimate) || 0)) * 100) / 100;
+  if (projected <= floor) {
+    const message = b.balance <= floor
+      ? floorMessage(b.balance, floor)
+      : `fal balance ${usd(b.balance)} would fall to ${usd(projected)}, at or below the floor ${usd(floor)}, after estimated $${(Number(costEstimate) || 0).toFixed(2)} reserved/in-flight spend`;
+    const e = new Error(message);
+    e.floor = true;
+    e.balance = b.balance;
+    e.projectedBalance = projected;
+    e.notSubmitted = true;
+    throw e;
+  }
+  return { floor, balance: b.balance, projectedBalance: projected };
 }
 
 export const isFloorError = (err) => !!err?.floor || /is at or below the floor/.test(err?.message || err || '');
@@ -222,9 +237,11 @@ export async function checkAccount({ probe = false } = {}) {
   }
 }
 
-export async function submit(endpoint, args) {
-  await spendGuard();
-  return withRetry(() => request(`${QUEUE}/${endpoint}`, { method: 'POST', body: args }));
+export async function submit(endpoint, args, { skipGuard = false } = {}) {
+  if (!skipGuard) await spendGuard(estimateCost(endpoint, args) ?? 1.0);
+  // Do not retry queue submission itself: fal exposes no idempotency key, so retrying a timed-out
+  // or otherwise ambiguous POST can create two paid jobs. GET polling/result fetches remain retryable.
+  return request(`${QUEUE}/${endpoint}`, { method: 'POST', body: args });
 }
 
 // Polls until COMPLETED. onStatus(status, info) is called on every change.
@@ -288,12 +305,65 @@ export async function download(url, file, { timeoutMs = 120000 } = {}) {
 
 // Submit, poll, fetch result. Never throws: returns the trace record with status ok|failed.
 // `stop` is true for errors after which no other fal call can succeed (401/403, balance floor).
+// With opts.runId the call is budget-authorized and atomically reserved before submission;
+// settled reservations replace the estimate with exact cost whenever fal reports one.
 export async function run(endpoint, args, opts = {}) {
-  if (isMock()) return mockRun(endpoint, args, opts);
+  if (isMock()) {
+    // Mock generation costs nothing, but still exercises the reservation/settlement ledger so tests
+    // and judges see the same control-plane shape as a paid run.
+    let reservation = null;
+    if (opts.runId) {
+      try { reservation = reserveSpend(opts.runId, endpoint, 0, { mock: true }); } catch {}
+    }
+    const mock = await mockRun(endpoint, args, opts);
+    if (reservation) {
+      settleSpend(opts.runId, reservation.id, mock, 'completed-mock');
+      mock.spendRecorded = true;
+      mock.spendOutcome = 'completed-mock';
+    }
+    return mock;
+  }
   const started = Date.now();
   const rec = { endpoint, arguments: args, requestId: null, status: 'submitted', result: null, url: null, cost: null, metrics: null, duration_ms: null, error: null, stop: false };
+  const finish = (note) => { rec.duration_ms = Date.now() - started; if (note) rec.note = note; return rec; };
+  let reservation = null;
+  if (opts.runId) {
+    const auth = spendAuthorized(opts.runId);
+    if (!auth.authorized) {
+      rec.status = 'failed';
+      rec.error = 'paid generation refused: no explicit budget authorization for this run (use the Brief page, --authorize-spend, or set RECLINER_AUTHORIZE_SPEND=1)';
+      rec.authorization = false;
+      return finish();
+    }
+    try {
+      const amount = estimateCost(endpoint, args) ?? 1.0; // unknown endpoints reserve a conservative dollar
+      reservation = reserveSpend(opts.runId, endpoint, amount, { authorizationSource: auth.source });
+      rec.reservationId = reservation?.id || null;
+    } catch (err) {
+      rec.status = 'failed';
+      rec.error = err.message;
+      rec.costCap = !!err.costCap;
+      rec.stop = !!err.costCap;
+      return finish();
+    }
+  }
+
+  let submitted = false;
   try {
-    const sub = await submit(endpoint, args);
+    // The account floor must include in-flight reservations, not only this call: parallel scene
+    // workers would otherwise each pass the same single-call headroom check and collectively
+    // spend through the floor. Reservations represent in-flight spend not yet visible in the
+    // account balance; completed spend is already reflected when the balance is refreshed.
+    // reserveSpend() is atomic, so by this point this call's reservation is visible to every
+    // other worker making the same check.
+    let floorEstimate = estimateCost(endpoint, args) ?? 1.0;
+    if (opts.runId && reservation) {
+      const ledger = spendState(opts.runId);
+      floorEstimate = Math.max(floorEstimate, ledger.reservedUsd);
+    }
+    if (opts.runId) await spendGuard(floorEstimate);
+    const sub = await submit(endpoint, args, { skipGuard: !!opts.runId });
+    submitted = true;
     rec.requestId = sub.request_id;
     opts.onSubmit?.(rec);
     const st = await poll(sub, opts);
@@ -304,22 +374,44 @@ export async function run(endpoint, args, opts = {}) {
     rec.cost = rec.result?.cost ?? rec.result?.billing?.cost ?? st?.cost ?? st?.metrics?.cost ?? null;
     if (rec.cost == null) rec.costEstimated = estimateCost(endpoint, args);
     rec.status = 'ok';
+    if (reservation) {
+      settleSpend(opts.runId, reservation.id, rec, 'completed');
+      rec.spendRecorded = true;
+      rec.spendOutcome = 'completed';
+    }
   } catch (err) {
     rec.status = err.cancelled ? 'cancelled' : 'failed';
     rec.error = err.message;
     rec.stop = isStopError(err);
     rec.timeout = !!err.timeout;
     rec.cancelled = !!err.cancelled;
+    // 4xx/auth/floor errors happen before a job exists. Network failures are ambiguous: a queue
+    // submit may have reached fal even though the response did not reach us. Track that whether or
+    // not a cost cap is enabled; duplicate-submit safety must not depend on budget configuration.
+    const preSubmit = !!err.notSubmitted || err.costCap || err.balanceUnavailable;
+    rec.submitOutcomeUnknown = !preSubmit && !submitted;
+    if (reservation) {
+      if (preSubmit) {
+        releaseSpend(opts.runId, reservation.id, err.message);
+        rec.spendOutcome = 'released-before-submit';
+      } else {
+        const outcome = submitted
+          ? (err.cancelled ? 'cancelled-after-submit' : 'failed-after-submit')
+          : 'submit-outcome-unknown';
+        settleSpend(opts.runId, reservation.id, rec, outcome);
+        rec.spendRecorded = true;
+        rec.spendOutcome = outcome;
+      }
+    }
   }
-  rec.duration_ms = Date.now() - started;
-  return rec;
+  return finish();
 }
 
 // Tool-call shape for traces.json.
 export const toolCall = (rec) => ({
   tool: `fal:${rec.endpoint}`,
   arguments: rec.arguments,
-  result: { requestId: rec.requestId, status: rec.status, url: rec.url, cost: rec.cost, metrics: rec.metrics, error: rec.error, duration_ms: rec.duration_ms },
+  result: { requestId: rec.requestId, status: rec.status, url: rec.url, cost: rec.cost, metrics: rec.metrics, error: rec.error, duration_ms: rec.duration_ms, submitOutcomeUnknown: !!rec.submitOutcomeUnknown },
 });
 
 // Map our generic request onto each video model's argument names and allowed values.

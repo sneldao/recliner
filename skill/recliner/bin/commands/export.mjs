@@ -4,6 +4,7 @@ import { readJson, writeJson, runPath, repoRoot, setStage } from '../../lib/stor
 import { updateJson, appendTraceLocked } from '../../lib/lock.mjs';
 import { recordTasteRun } from '../../lib/taste-memory.mjs';
 import { compactSocialEvidence } from '../../lib/social-evidence.mjs';
+import { safeRunPath } from '../../lib/paths.mjs';
 
 export const describe = 'export <runId> [--slug s]: copy the selected video and traces.json to outputs/<brief-slug>/';
 
@@ -115,11 +116,11 @@ export default async function ([runId], flags) {
   const outDir = path.join(repoRoot(), outRel);
   fs.mkdirSync(outDir, { recursive: true });
 
-  fs.copyFileSync(runPath(runId, selected.file), path.join(outDir, 'final.mp4'));
-  if (selected.thumbnail && fs.existsSync(runPath(runId, selected.thumbnail))) fs.copyFileSync(runPath(runId, selected.thumbnail), path.join(outDir, 'thumbnail.jpg'));
+  fs.copyFileSync(safeRunPath(runId, selected.file, { mustExist: true }), path.join(outDir, 'final.mp4'));
+  if (selected.thumbnail) { const thumb = safeRunPath(runId, selected.thumbnail); if (fs.existsSync(thumb)) fs.copyFileSync(thumb, path.join(outDir, 'thumbnail.jpg')); }
   if (selected.technicalValidation) {
     for (const [key, file] of [['validation_report.json', selected.technicalValidation.report], ['repair_plan.json', selected.technicalValidation.repairPlan], ['contact-sheet.png', selected.technicalValidation.contactSheet]]) {
-      if (file && fs.existsSync(runPath(runId, file))) fs.copyFileSync(runPath(runId, file), path.join(outDir, key));
+      if (file) { const artifact = safeRunPath(runId, file); if (fs.existsSync(artifact)) fs.copyFileSync(artifact, path.join(outDir, key)); }
     }
   }
 
@@ -142,7 +143,9 @@ export default async function ([runId], flags) {
   const finishedAt = new Date().toISOString();
   try { setStage(runId, 'output', 'done', `exported to ${outRel}`); } catch {}
   const startedAt = readJson(runId, 'traces.json', {})?.started_at;
-  appendTraceLocked(runId, {
+  // When the production runner invokes export, it owns the canonical terminal event after
+  // its own journal-closure evidence. Standalone/manual export remains self-terminalizing.
+  if (!flags.deferTerminal) appendTraceLocked(runId, {
     name: 'run:finished', stage: 'output',
     outputs: { status: 'done', output_video: `${outRel}/final.mp4`, finished_at: finishedAt, run_seconds: startedAt ? Math.round((Date.parse(finishedAt) - Date.parse(startedAt)) / 1000) : null },
   });

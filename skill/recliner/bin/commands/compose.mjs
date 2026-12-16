@@ -5,7 +5,7 @@ import { updateJson, appendTraceLocked } from '../../lib/lock.mjs';
 import * as ffmpeg from '../../lib/compositors/ffmpeg.mjs';
 import * as blender from '../../lib/compositors/blender.mjs';
 import { generateAssets, mixBed } from '../../lib/audio.mjs';
-import { assertRunning } from '../../lib/stop.mjs';
+import { assertRunning, isStopped } from '../../lib/stop.mjs';
 
 export const describe = 'compose <runId> [--compositor blender|ffmpeg]: accepted clips + text + audio -> compositions/<n>/final.mp4; adds a result.json entry';
 
@@ -84,7 +84,10 @@ export default async function ([runId], flags) {
     if (!a || !fs.existsSync(runPath(runId, a.file))) { notes.push(`scene ${scene.id}: no usable clip, skipped`); continue; }
     const want = (scene.durationSeconds || config.clipSeconds || 5) + (i < scenes.length - 1 ? sceneX : 0);
     const have = a.durationSeconds || (await ffmpeg.probeDuration(runPath(runId, a.file)));
-    segments.push({ file: runPath(runId, a.file), seconds: Math.round((have ? Math.min(want, have) : want) * 100) / 100, available: have, text: scene.onScreenText || '', xfadeIn: segments.length ? sceneX : 0 });
+    // The scene contract owns the slot length. Both compositors hold the final frame when the generated
+    // clip is short, because silently under-delivering the edit is worse than a visible freeze at the tail.
+    if (have && have < want - 0.05) notes.push(`scene ${scene.id}: clip is ${have.toFixed(2)}s for a ${want.toFixed(2)}s slot; holding final frame`);
+    segments.push({ file: runPath(runId, a.file), seconds: Math.round(want * 100) / 100, available: have, padded: !!(have && have < want - 0.05), text: scene.onScreenText || '', xfadeIn: segments.length ? sceneX : 0 });
     used.push({ sceneId: scene.id, attempt: a.attempt, file: a.file });
   }
   if (!segments.length) throw new Error('No generated clips to compose');
@@ -105,14 +108,14 @@ export default async function ([runId], flags) {
     try {
       const background = await endCardBackground(runId, plan, segments, card, workDir);
       const renderCard = { ...card, seconds: card.seconds + TRANSITION };
-      const file = await ffmpeg.endCardClip(renderCard, { width, height, fps, file: runPath(runId, dir, 'work', 'endcard.mp4'), backgroundImage: background?.file || null });
+      const file = await ffmpeg.endCardClip(renderCard, { width, height, fps, file: runPath(runId, dir, 'work', 'endcard.mp4'), backgroundImage: background?.file || null, shouldStop: () => isStopped(runId) });
       card.background = background && renderCard.backgroundUsed
         ? { mode: background.mode, source: background.source, at: background.at ?? null }
         : { mode: 'solid', intended: background?.mode || card.visualMode };
       if (file) {
         // The last scene now overlaps the card, so it gains the transition (as far as its clip allows).
         const last = segments[segments.length - 1];
-        last.seconds = Math.round(Math.min(last.seconds + TRANSITION, last.available || last.seconds + TRANSITION) * 100) / 100;
+        last.seconds = Math.round((last.seconds + TRANSITION) * 100) / 100;
         segments.push({ file, seconds: card.seconds + TRANSITION, text: '', endCard: true, xfadeIn: TRANSITION });
       } else notes.push('end card skipped: rsvg-convert not found');
     } catch (err) { notes.push(`end card failed: ${err.message}`); }
@@ -147,13 +150,13 @@ export default async function ([runId], flags) {
     try {
       const assets = await generateAssets(runId, plan, config);
       notes.push(...assets.notes);
-      bed = await mixBed({ music: assets.music, voiceover: assets.voiceover, total, outFile: runPath(runId, dir, 'bed.wav') });
+      bed = await mixBed({ music: assets.music, voiceover: assets.voiceover, total, outFile: runPath(runId, dir, 'bed.wav'), shouldStop: () => isStopped(runId) });
       if (!bed) notes.push('no audio: music generation failed');
     } catch (err) { notes.push(`no audio: ${err.message}`); }
   }
   const audioMs = Date.now() - audioStarted;
 
-  const job = { segments, width, height, fps, transition: TRANSITION, bed, outFile: runPath(runId, dir, 'final.mp4'), workDir, plan };
+  const job = { segments, width, height, fps, transition: TRANSITION, bed, outFile: runPath(runId, dir, 'final.mp4'), workDir, plan, shouldStop: () => isStopped(runId) };
   let compositor = flags.compositor || config.compositor || (blender.blenderAvailable() ? 'blender' : 'ffmpeg');
   let out;
   if (compositor === 'blender') {

@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "authorized": true,
+  "source": "produce-authorize-spend",
+  "note": null,
+  "capUsd": 2,
+  "scope": "paid fal generation for this run only",
+  "authorizedAt": "2026-12-16T16:26:58.476Z"
+}

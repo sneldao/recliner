@@ -105,7 +105,7 @@ async function start() {
 
 // ---------- Brief form ----------
 async function briefForm(view, prefill, onStarted, isDone) {
-  const [{ presets, videoModels = [], audienceObjectives = [], creativeModes = [], assuranceModes = [] }, keys] = await Promise.all([api('/api/effort'), api('/api/keys').catch(() => ({}))]);
+  const [{ presets, videoModels = [], audienceObjectives = [], creativeModes = [], assuranceModes = [], maxRunCost = 0 }, keys] = await Promise.all([api('/api/effort'), api('/api/keys').catch(() => ({}))]);
   if (isDone()) return;
   const edited = new Set(ALL_CFG.map(([k]) => k).filter((k) => prefill[k] !== undefined));
   let effort = Number(prefill.effort) || 1;
@@ -166,7 +166,7 @@ async function briefForm(view, prefill, onStarted, isDone) {
           </div>
         </details>
       </details>
-      <div class="start"><button class="btn big" id="go" type="submit">Create video <span class="arrow">→</span></button><span class="falst" id="falst"><span class="tag">fal · checking…</span></span><span class="err" id="err"></span></div>
+      <div class="start"><button class="btn big" id="go" type="submit">Create video <span class="arrow">→</span></button><span class="small muted" id="budget-auth"></span><span class="falst" id="falst"><span class="tag">fal · checking…</span></span><span class="err" id="err"></span></div>
     </div>
   </form>`;
 
@@ -207,6 +207,9 @@ async function briefForm(view, prefill, onStarted, isDone) {
   $('#effort').addEventListener('input', (e) => applyEffort(Number(e.target.value)));
   view.querySelectorAll('#ticks span').forEach((s) => (s.onclick = () => applyEffort(Number(s.dataset.v))));
   applyEffort(effort);
+  $('#budget-auth').textContent = maxRunCost
+    ? `Starting authorizes up to $${Number(maxRunCost).toFixed(2)} of paid generation for this run`
+    : 'Starting authorizes paid generation for this run with no per-run cap (only the account floor)';
   falStatus();
 
   return new Promise((resolve) => {

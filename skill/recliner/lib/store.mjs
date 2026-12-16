@@ -2,6 +2,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { execSync } from 'node:child_process';
+import { sealStep } from './trace-chain.mjs';
 
 export const STAGES = [
   ['brief', 'Brief'],
@@ -93,7 +94,7 @@ export function setStage(runId, stageId, status, note = '') {
 // Append one step to traces.json. Shape follows traces.example.json; extra fields are welcome.
 export function appendTrace(runId, step) {
   const traces = readJson(runId, 'traces.json', { steps: [] });
-  traces.steps.push({
+  const base = {
     id: `step-${traces.steps.length + 1}`,
     name: step.name || 'step',
     stage: step.stage || null,
@@ -106,7 +107,8 @@ export function appendTrace(runId, step) {
     duration_ms: step.duration_ms ?? null,
     at: new Date().toISOString(),
     ...(step.extra || {}),
-  });
+  };
+  traces.steps.push(sealStep(runId, base, traces.steps[traces.steps.length - 1]));
   writeJson(runId, 'traces.json', traces);
   return traces;
 }

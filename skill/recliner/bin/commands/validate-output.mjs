@@ -4,6 +4,8 @@ import { fileURLToPath } from 'node:url';
 import { readJson, runPath, repoRoot } from '../../lib/store.mjs';
 import { updateJson, appendTraceLocked } from '../../lib/lock.mjs';
 import { sh } from '../../lib/compositors/ffmpeg.mjs';
+import { isStopped } from '../../lib/stop.mjs';
+import { containedPath } from '../../lib/paths.mjs';
 
 export const describe = 'validate-output <runId> [--attempt n] [--strict]: run deterministic ffmpeg/audio validation for a composed final.mp4';
 
@@ -34,7 +36,7 @@ export default async function ([runId], flags) {
   const contactFile = path.join(compositionDir, 'contact-sheet.png');
   const brief = readJson(runId, 'brief.json', {}) || {};
   const plan = readJson(runId, 'plan.json', {}) || {};
-  const briefRef = path.resolve(repoRoot(), brief.file || `runs/${runId}/brief.json`);
+  const briefRef = containedPath(repoRoot(), brief.file || `runs/${runId}/brief.json`);
 
   const args = [
     '-m', 'validation.run', compositionDir,
@@ -55,7 +57,7 @@ export default async function ([runId], flags) {
   let cliOut = '';
   let error = null;
   try {
-    const run = await sh('python3', args, { cwd: validationRoot(), timeoutMs: 150000 });
+    const run = await sh('python3', args, { cwd: validationRoot(), timeoutMs: 150000, shouldStop: () => isStopped(runId) });
     cliOut = run.out;
   } catch (err) {
     error = err;

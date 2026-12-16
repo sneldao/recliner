@@ -36,7 +36,7 @@ async function cached(runId, rel, make) {
 async function falToFile(endpoint, args, tmp, runId = null) {
   if (runId && isStopped(runId)) return { endpoint, arguments: args, status: 'cancelled', error: 'run cancelled by kill switch', cancelled: true, duration_ms: 0 };
   if (runId && capHit(runId)) return { endpoint, arguments: args, status: 'failed', error: capMessage(runId), costCap: true, duration_ms: 0 };
-  const rec = await falRun(endpoint, args, { timeoutMs: 4 * 60000, shouldStop: runId ? () => isStopped(runId) : undefined });
+  const rec = await falRun(endpoint, args, { timeoutMs: 4 * 60000, runId, shouldStop: runId ? () => isStopped(runId) : undefined });
   if (runId) recordSpend(runId, rec);
   if (rec.status === 'ok') {
     if (!rec.url) { rec.status = 'failed'; rec.error = 'no audio url in result'; }
@@ -67,8 +67,9 @@ export async function generateAssets(runId, plan, config = {}) {
   const musicJob = cached(runId, `audio/music-${hash(musicPrompt + seconds)}.mp3`, async (tmp) => {
     let rec = await falToFile(primary, musicArgs(primary), tmp, runId);
     trace(runId, 'music', rec, musicPrompt);
-    // Auth errors and the spend floor stop audio at once: no fallback model.
-    if (rec.status !== 'ok' && !rec.stop && !rec.cancelled) {
+    // Auth errors and the spend floor stop audio at once. An unknown submit outcome also means no
+    // fallback model: fal may already have the first job, so a second model call would be a duplicate paid request.
+    if (rec.status !== 'ok' && !rec.stop && !rec.cancelled && !rec.submitOutcomeUnknown) {
       notes.push(`music: ${primary} failed (${rec.error}); trying ${secondary}`);
       rec = await falToFile(secondary, musicArgs(secondary), tmp, runId);
       trace(runId, 'music-fallback', rec, musicPrompt);
@@ -105,7 +106,7 @@ function trace(runId, kind, rec, prompt) {
 }
 
 // Mixes music (ducked under voiceover) to exactly `total` seconds, normalised to -14 LUFS (social platforms).
-export async function mixBed({ music, voiceover, total, outFile }) {
+export async function mixBed({ music, voiceover, total, outFile, shouldStop }) {
   if (!music && !voiceover) return null;
   const inputs = [];
   const parts = [];
@@ -126,6 +127,6 @@ export async function mixBed({ music, voiceover, total, outFile }) {
     out = '[mix]';
   } else out = music ? '[m]' : '[vo]';
   parts.push(`${out}loudnorm=I=-14:TP=-1.5:LRA=11,aresample=48000,apad,atrim=0:${total}[a]`);
-  await ff([...inputs, '-filter_complex', parts.join(';'), '-map', '[a]', '-ac', '2', '-ar', '48000', '-c:a', 'pcm_s16le', outFile]);
+  await ff([...inputs, '-filter_complex', parts.join(';'), '-map', '[a]', '-ac', '2', '-ar', '48000', '-c:a', 'pcm_s16le', outFile], { shouldStop });
   return (await probeDuration(outFile)) ? outFile : null;
 }

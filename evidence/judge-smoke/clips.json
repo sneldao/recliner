@@ -1,0 +1,261 @@
+{
+  "scenes": [
+    {
+      "sceneId": "s1",
+      "acceptedKeyframe": 4,
+      "acceptedAttempt": 4,
+      "attempts": [
+        {
+          "attempt": 1,
+          "file": "clips/s1/1.mp4",
+          "model": "fal-ai/vidu/q3/text-to-video/turbo",
+          "prompt": null,
+          "steering": null,
+          "requestId": null,
+          "status": "pending",
+          "error": null,
+          "durationSeconds": null,
+          "validation": null,
+          "mode": "image-to-video",
+          "keyframe": {
+            "file": "clips/s1/1.keyframe.png",
+            "prompt": "Slow motion macro shot of freshly roasted coffee beans tumbling out of a copper roaster drum, wisps of smoke, warm sunrise light through a window. Style: cinematic macro photography, warm golden morning light, shallow depth of field, 35mm film grain. Continuity: Warm, slow, tactile. No faces. Let steam and light carry it. Text short and confident. Single cinematic still frame, sharp focus on the subject, professional composition, photoreal. No captions, no garbled or fake text, no watermarks.",
+            "model": "fal-ai/flux/schnell",
+            "requestId": "mock-mxqcfc7a-g6vv",
+            "status": "generated",
+            "error": null,
+            "validation": {
+              "score": 10,
+              "passed": false,
+              "reason": "keyframe product is unreadable",
+              "steering": "centre the product in the first frame"
+            },
+            "url": "mock://keyframe-1.png",
+            "productImages": null,
+            "worldAnchor": null
+          }
+        },
+        {
+          "attempt": 2,
+          "file": "clips/s1/2.mp4",
+          "model": "fal-ai/vidu/q3/image-to-video/turbo",
+          "prompt": "Slow motion macro shot of freshly roasted coffee beans tumbling out of a copper roaster drum, wisps of smoke, warm sunrise light through a window. Style: cinematic macro photography, warm golden morning light, shallow depth of field, 35mm film grain. Continuity: Warm, slow, tactile. No faces. Let steam and light carry it. Text short and confident. Keep the subject, framing and look of the start frame; smooth, natural motion. Single continuous take, no cuts. No captions, no garbled or fake text, no watermarks.",
+          "steering": "centre the product in the first frame",
+          "requestId": "mock-mxqcff9b-h1yy",
+          "status": "generated",
+          "error": null,
+          "durationSeconds": 5,
+          "validation": {
+            "score": 10,
+            "passed": false,
+            "reason": "product is unreadable",
+            "steering": "hold the product larger and steadier"
+          },
+          "mode": "image-to-video",
+          "keyframe": {
+            "file": "clips/s1/2.keyframe.png",
+            "prompt": "centre the product in the first frame. This is the required change from the previous attempt. Slow motion macro shot of freshly roasted coffee beans tumbling out of a copper roaster drum, wisps of smoke, warm sunrise light through a window. Style: cinematic macro photography, warm golden morning light, shallow depth of field, 35mm film grain. Continuity: Warm, slow, tactile. No faces. Let steam and light carry it. Text short and confident. Single cinematic still frame, sharp focus on the subject, professional composition, photoreal. No captions, no garbled or fake text, no watermarks.",
+            "model": "fal-ai/flux/schnell",
+            "requestId": "mock-mxqcfdw1-awm6",
+            "status": "generated",
+            "error": null,
+            "validation": {
+              "score": 90,
+              "passed": true,
+              "reason": "keyframe passes",
+              "steering": ""
+            },
+            "url": "mock://keyframe-1.png",
+            "productImages": null,
+            "worldAnchor": null
+          },
+          "notes": []
+        },
+        {
+          "attempt": 3,
+          "file": "clips/s1/3.mp4",
+          "model": "fal-ai/vidu/q3/image-to-video/turbo",
+          "prompt": "hold the product larger and steadier. This is the required change from the previous attempt. Slow motion macro shot of freshly roasted coffee beans tumbling out of a copper roaster drum, wisps of smoke, warm sunrise light through a window. Style: cinematic macro photography, warm golden morning light, shallow depth of field, 35mm film grain. Continuity: Warm, slow, tactile. No faces. Let steam and light carry it. Text short and confident. Keep the subject, framing and look of the start frame; smooth, natural motion. Single continuous take, no cuts. No captions, no garbled or fake text, no watermarks.",
+          "steering": "hold the product larger and steadier",
+          "requestId": "mock-mxqcfh9h-1rqf",
+          "status": "generated",
+          "error": null,
+          "durationSeconds": 5,
+          "validation": {
+            "score": 90,
+            "passed": true,
+            "reason": "retry passes",
+            "steering": ""
+          },
+          "mode": "image-to-video",
+          "keyframe": {
+            "file": "clips/s1/2.keyframe.png",
+            "prompt": "centre the product in the first frame. This is the required change from the previous attempt. Slow motion macro shot of freshly roasted coffee beans tumbling out of a copper roaster drum, wisps of smoke, warm sunrise light through a window. Style: cinematic macro photography, warm golden morning light, shallow depth of field, 35mm film grain. Continuity: Warm, slow, tactile. No faces. Let steam and light carry it. Text short and confident. Single cinematic still frame, sharp focus on the subject, professional composition, photoreal. No captions, no garbled or fake text, no watermarks.",
+            "model": "fal-ai/flux/schnell",
+            "requestId": "mock-mxqcfdw1-awm6",
+            "status": "generated",
+            "error": null,
+            "validation": {
+              "score": 90,
+              "passed": true,
+              "reason": "keyframe passes",
+              "steering": ""
+            },
+            "url": "mock://keyframe-1.png",
+            "productImages": null,
+            "worldAnchor": null,
+            "reusedFrom": 2
+          },
+          "notes": []
+        },
+        {
+          "attempt": 4,
+          "file": "clips/s1/4.mp4",
+          "model": "fal-ai/vidu/q3/image-to-video/turbo",
+          "prompt": "hold the product visibly through the final frame. This is the required change from the previous attempt. Slow motion macro shot of freshly roasted coffee beans tumbling out of a copper roaster drum, wisps of smoke, warm sunrise light through a window. Style: cinematic macro photography, warm golden morning light, shallow depth of field, 35mm film grain. Continuity: Warm, slow, tactile. No faces. Let steam and light carry it. Text short and confident. Keep the subject, framing and look of the start frame; smooth, natural motion. Single continuous take, no cuts. No captions, no garbled or fake text, no watermarks.",
+          "steering": "hold the product visibly through the final frame",
+          "requestId": "mock-mxqcg0r5-jb10",
+          "status": "generated",
+          "error": null,
+          "durationSeconds": 5,
+          "validation": {
+            "score": 90,
+            "passed": true,
+            "reason": "retry passes",
+            "steering": ""
+          },
+          "mode": "image-to-video",
+          "keyframe": {
+            "file": "clips/s1/2.keyframe.png",
+            "prompt": "centre the product in the first frame. This is the required change from the previous attempt. Slow motion macro shot of freshly roasted coffee beans tumbling out of a copper roaster drum, wisps of smoke, warm sunrise light through a window. Style: cinematic macro photography, warm golden morning light, shallow depth of field, 35mm film grain. Continuity: Warm, slow, tactile. No faces. Let steam and light carry it. Text short and confident. Single cinematic still frame, sharp focus on the subject, professional composition, photoreal. No captions, no garbled or fake text, no watermarks.",
+            "model": "fal-ai/flux/schnell",
+            "requestId": "mock-mxqcfdw1-awm6",
+            "status": "generated",
+            "error": null,
+            "validation": {
+              "score": 90,
+              "passed": true,
+              "reason": "keyframe passes",
+              "steering": ""
+            },
+            "url": "mock://keyframe-1.png",
+            "productImages": null,
+            "worldAnchor": null,
+            "reusedFrom": 3
+          },
+          "notes": []
+        }
+      ]
+    },
+    {
+      "sceneId": "s2",
+      "acceptedKeyframe": 3,
+      "acceptedAttempt": 3,
+      "attempts": [
+        {
+          "attempt": 1,
+          "file": "clips/s2/1.mp4",
+          "model": "fal-ai/vidu/q3/text-to-video/turbo",
+          "prompt": null,
+          "steering": null,
+          "requestId": null,
+          "status": "pending",
+          "error": null,
+          "durationSeconds": null,
+          "validation": null,
+          "mode": "image-to-video",
+          "keyframe": {
+            "file": "clips/s2/1.keyframe.png",
+            "prompt": "Close-up of hot water poured in a slow spiral onto ground coffee in a ceramic pour-over dripper, the coffee bed blooms and bubbles, steam rising, golden backlight. Style: cinematic macro photography, warm golden morning light, shallow depth of field, 35mm film grain. Continuity: Warm, slow, tactile. No faces. Let steam and light carry it. Text short and confident. Single cinematic still frame, sharp focus on the subject, professional composition, photoreal. No captions, no garbled or fake text, no watermarks.",
+            "model": "fal-ai/flux/schnell",
+            "requestId": "mock-mxqcfcd8-k1m5",
+            "status": "generated",
+            "error": null,
+            "validation": {
+              "score": 10,
+              "passed": false,
+              "reason": "keyframe product is unreadable",
+              "steering": "centre the product in the first frame"
+            },
+            "url": "mock://keyframe-1.png",
+            "productImages": null,
+            "worldAnchor": null
+          }
+        },
+        {
+          "attempt": 2,
+          "file": "clips/s2/2.mp4",
+          "model": "fal-ai/vidu/q3/image-to-video/turbo",
+          "prompt": "Close-up of hot water poured in a slow spiral onto ground coffee in a ceramic pour-over dripper, the coffee bed blooms and bubbles, steam rising, golden backlight. Style: cinematic macro photography, warm golden morning light, shallow depth of field, 35mm film grain. Continuity: Warm, slow, tactile. No faces. Let steam and light carry it. Text short and confident. Keep the subject, framing and look of the start frame; smooth, natural motion. Single continuous take, no cuts. No captions, no garbled or fake text, no watermarks.",
+          "steering": "centre the product in the first frame",
+          "requestId": "mock-mxqcffbo-4l5x",
+          "status": "generated",
+          "error": null,
+          "durationSeconds": 5,
+          "validation": {
+            "score": 10,
+            "passed": false,
+            "reason": "product is unreadable",
+            "steering": "hold the product larger and steadier"
+          },
+          "mode": "image-to-video",
+          "keyframe": {
+            "file": "clips/s2/2.keyframe.png",
+            "prompt": "centre the product in the first frame. This is the required change from the previous attempt. Close-up of hot water poured in a slow spiral onto ground coffee in a ceramic pour-over dripper, the coffee bed blooms and bubbles, steam rising, golden backlight. Style: cinematic macro photography, warm golden morning light, shallow depth of field, 35mm film grain. Continuity: Warm, slow, tactile. No faces. Let steam and light carry it. Text short and confident. Single cinematic still frame, sharp focus on the subject, professional composition, photoreal. No captions, no garbled or fake text, no watermarks.",
+            "model": "fal-ai/flux/schnell",
+            "requestId": "mock-mxqcfehr-hyh6",
+            "status": "generated",
+            "error": null,
+            "validation": {
+              "score": 90,
+              "passed": true,
+              "reason": "keyframe passes",
+              "steering": ""
+            },
+            "url": "mock://keyframe-1.png",
+            "productImages": null,
+            "worldAnchor": null
+          },
+          "notes": []
+        },
+        {
+          "attempt": 3,
+          "file": "clips/s2/3.mp4",
+          "model": "fal-ai/vidu/q3/image-to-video/turbo",
+          "prompt": "hold the product larger and steadier. This is the required change from the previous attempt. Close-up of hot water poured in a slow spiral onto ground coffee in a ceramic pour-over dripper, the coffee bed blooms and bubbles, steam rising, golden backlight. Style: cinematic macro photography, warm golden morning light, shallow depth of field, 35mm film grain. Continuity: Warm, slow, tactile. No faces. Let steam and light carry it. Text short and confident. Keep the subject, framing and look of the start frame; smooth, natural motion. Single continuous take, no cuts. No captions, no garbled or fake text, no watermarks.",
+          "steering": "hold the product larger and steadier",
+          "requestId": "mock-mxqcfiki-996x",
+          "status": "generated",
+          "error": null,
+          "durationSeconds": 5,
+          "validation": {
+            "score": 90,
+            "passed": true,
+            "reason": "retry passes",
+            "steering": ""
+          },
+          "mode": "image-to-video",
+          "keyframe": {
+            "file": "clips/s2/2.keyframe.png",
+            "prompt": "centre the product in the first frame. This is the required change from the previous attempt. Close-up of hot water poured in a slow spiral onto ground coffee in a ceramic pour-over dripper, the coffee bed blooms and bubbles, steam rising, golden backlight. Style: cinematic macro photography, warm golden morning light, shallow depth of field, 35mm film grain. Continuity: Warm, slow, tactile. No faces. Let steam and light carry it. Text short and confident. Single cinematic still frame, sharp focus on the subject, professional composition, photoreal. No captions, no garbled or fake text, no watermarks.",
+            "model": "fal-ai/flux/schnell",
+            "requestId": "mock-mxqcfehr-hyh6",
+            "status": "generated",
+            "error": null,
+            "validation": {
+              "score": 90,
+              "passed": true,
+              "reason": "keyframe passes",
+              "steering": ""
+            },
+            "url": "mock://keyframe-1.png",
+            "productImages": null,
+            "worldAnchor": null,
+            "reusedFrom": 2
+          },
+          "notes": []
+        }
+      ]
+    }
+  ]
+}

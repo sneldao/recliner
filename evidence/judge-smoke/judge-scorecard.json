@@ -1,0 +1,123 @@
+{
+  "artifact_type": "judge_scorecard",
+  "version": 1,
+  "ok": true,
+  "runId": "judge-smoke",
+  "duration_ms": 47540,
+  "mock": true,
+  "costUsd": 0,
+  "checks": [
+    {
+      "id": "production.completed",
+      "passed": true,
+      "detail": "done"
+    },
+    {
+      "id": "runner.persisted.terminal",
+      "passed": true,
+      "detail": "done"
+    },
+    {
+      "id": "state.noPendingStages",
+      "passed": true,
+      "detail": "terminal"
+    },
+    {
+      "id": "budget.explicitlyAuthorized",
+      "passed": true,
+      "detail": "produce-authorize-spend"
+    },
+    {
+      "id": "killSwitch.propagation measured",
+      "passed": true,
+      "detail": "child 63ms; fal poll 59ms"
+    },
+    {
+      "id": "spend.ledger.settled",
+      "passed": true,
+      "detail": "10 calls, 0 open reservations"
+    },
+    {
+      "id": "artifact.finalVideo.exists",
+      "passed": true,
+      "detail": "compositions/2/final.mp4"
+    },
+    {
+      "id": "technicalValidation.pass",
+      "passed": true,
+      "detail": "pass"
+    },
+    {
+      "id": "validation.keyframeRepair closed",
+      "passed": true,
+      "detail": "steering: centre the product in the first frame"
+    },
+    {
+      "id": "validation.clipRepair closed",
+      "passed": true,
+      "detail": "steering: hold the product larger and steadier"
+    },
+    {
+      "id": "validation.finalRepair closed",
+      "passed": true,
+      "detail": "comp-1 -> comp-2"
+    },
+    {
+      "id": "validation.creativeEvidence available",
+      "passed": true,
+      "detail": "score 90"
+    },
+    {
+      "id": "trace.runChain intact",
+      "passed": true,
+      "detail": "63 events"
+    },
+    {
+      "id": "trace.exportedChain intact",
+      "passed": true,
+      "detail": "63 events"
+    },
+    {
+      "id": "trace.exportedChain matchesRun",
+      "passed": true,
+      "detail": "heads match"
+    },
+    {
+      "id": "trace.terminalHead anchored",
+      "passed": true,
+      "detail": "matched"
+    },
+    {
+      "id": "artifact.traceAnchor exported",
+      "passed": true,
+      "detail": "outputs/judge-smoke/trace-anchor.json"
+    }
+  ],
+  "traceHead": "5ebca388d060b21412e7820aa531dc02f21cedb3dcebfd00e7cc812cef370099",
+  "exportedTraceHead": "5ebca388d060b21412e7820aa531dc02f21cedb3dcebfd00e7cc812cef370099",
+  "traceAnchor": {
+    "head": "5ebca388d060b21412e7820aa531dc02f21cedb3dcebfd00e7cc812cef370099",
+    "status": "matched",
+    "registryRows": 2
+  },
+  "finalVideoSha256": "d734d8097d8a59f44295642bd10ede4430751b758b7b817e134d0d5f000f77ef",
+  "finalVideoBytes": 791227,
+  "technicalValidation": {
+    "status": "pass",
+    "report": "compositions/2/validation_report.json",
+    "repairPlan": "compositions/2/repair_plan.json",
+    "contactSheet": "compositions/2/contact-sheet.png",
+    "blockerCount": 0,
+    "majorCount": 0,
+    "minorCount": 0,
+    "wallTimeMs": 1927,
+    "mode": "video-only"
+  },
+  "killbench": {
+    "runId": "killbench-smoke",
+    "passed": true,
+    "childProcessLatencyMs": 63,
+    "falQueuePollLatencyMs": 59,
+    "cancelHits": 1
+  }
+}

@@ -1,0 +1,138 @@
+{
+  "results": [
+    {
+      "id": "comp-1",
+      "attempt": 1,
+      "file": "compositions/1/final.mp4",
+      "thumbnail": "compositions/1/thumb.jpg",
+      "compositor": "ffmpeg",
+      "durationSeconds": 11.9,
+      "width": 720,
+      "height": 1280,
+      "clips": [
+        {
+          "sceneId": "s1",
+          "attempt": 3,
+          "file": "clips/s1/3.mp4"
+        },
+        {
+          "sceneId": "s2",
+          "attempt": 3,
+          "file": "clips/s2/3.mp4"
+        }
+      ],
+      "endCard": {
+        "headline": "Dawn Roasters",
+        "subline": "Small-batch coffee, roasted at first light",
+        "seconds": 1.5,
+        "visualMode": "final-frame",
+        "typography": "editorial",
+        "palette": [],
+        "background": {
+          "mode": "final-frame",
+          "source": "clips/s2/3.mp4",
+          "at": 4.82
+        }
+      },
+      "audio": {
+        "present": true,
+        "bed": "compositions/1/bed.wav",
+        "lufs": -14.2,
+        "truePeak": -1.4,
+        "audible": true
+      },
+      "notes": [],
+      "validation": {
+        "score": 20,
+        "passed": false,
+        "reason": "product missing from the ending",
+        "biggestProblem": "product missing from the ending",
+        "repairs": [
+          {
+            "sceneId": "s1",
+            "steering": "hold the product visibly through the final frame"
+          }
+        ],
+        "breakdown": {},
+        "gateResults": [],
+        "slopHits": []
+      },
+      "technicalValidation": {
+        "status": "pass",
+        "report": "compositions/1/validation_report.json",
+        "repairPlan": "compositions/1/repair_plan.json",
+        "contactSheet": "compositions/1/contact-sheet.png",
+        "blockerCount": 0,
+        "majorCount": 0,
+        "minorCount": 0,
+        "wallTimeMs": 1876,
+        "mode": "video-only"
+      }
+    },
+    {
+      "id": "comp-2",
+      "attempt": 2,
+      "file": "compositions/2/final.mp4",
+      "thumbnail": "compositions/2/thumb.jpg",
+      "compositor": "ffmpeg",
+      "durationSeconds": 11.9,
+      "width": 720,
+      "height": 1280,
+      "clips": [
+        {
+          "sceneId": "s1",
+          "attempt": 4,
+          "file": "clips/s1/4.mp4"
+        },
+        {
+          "sceneId": "s2",
+          "attempt": 3,
+          "file": "clips/s2/3.mp4"
+        }
+      ],
+      "endCard": {
+        "headline": "Dawn Roasters",
+        "subline": "Small-batch coffee, roasted at first light",
+        "seconds": 1.5,
+        "visualMode": "final-frame",
+        "typography": "editorial",
+        "palette": [],
+        "background": {
+          "mode": "final-frame",
+          "source": "clips/s2/3.mp4",
+          "at": 4.82
+        }
+      },
+      "audio": {
+        "present": true,
+        "bed": "compositions/2/bed.wav",
+        "lufs": -14.2,
+        "truePeak": -1.4,
+        "audible": true
+      },
+      "notes": [],
+      "validation": {
+        "score": 90,
+        "passed": true,
+        "reason": "repaired film passes",
+        "biggestProblem": null,
+        "repairs": [],
+        "breakdown": {},
+        "gateResults": [],
+        "slopHits": []
+      },
+      "technicalValidation": {
+        "status": "pass",
+        "report": "compositions/2/validation_report.json",
+        "repairPlan": "compositions/2/repair_plan.json",
+        "contactSheet": "compositions/2/contact-sheet.png",
+        "blockerCount": 0,
+        "majorCount": 0,
+        "minorCount": 0,
+        "wallTimeMs": 1927,
+        "mode": "video-only"
+      }
+    }
+  ],
+  "selectedId": "comp-2"
+}

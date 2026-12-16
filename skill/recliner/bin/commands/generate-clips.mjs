@@ -10,6 +10,7 @@ import { generateAssets } from '../../lib/audio.mjs';
 import { skillRoot } from '../../lib/modes.mjs';
 import { isStopped } from '../../lib/stop.mjs';
 import { recordSpend, capHit, capMessage, spendState, maxRunCost } from '../../lib/spend.mjs';
+import { checkProductionPlan } from '../../lib/policy.mjs';
 import path from 'node:path';
 
 export const describe = 'generate-clips <runId> [--keyframes-only] [--scene id | --scenes a,b] [--steering "..."] [--no-keyframes] [--world-frame path]: keyframe stills (product photos plus an optional world-library anchor frame as references), then image-to-video per scene in parallel; updates clips.json';
@@ -149,6 +150,13 @@ export default async function ([runId], flags) {
   if (!plan) throw new Error(`No plan.json in run ${runId}`);
   const config = readJson(runId, 'config.json', {});
   const started = Date.now();
+  const policy = checkProductionPlan(plan, { runId, config });
+  appendTraceLocked(runId, {
+    name: policy.allowed ? 'policy:allow' : 'policy:deny', stage: 'clips',
+    inputs: { action: 'paid-generation', policyVersion: policy.policyVersion },
+    outputs: { allowed: policy.allowed, errors: policy.errors, warnings: policy.warnings },
+  });
+  if (!policy.allowed) throw new Error(`production policy denied plan: ${policy.errors.map((x) => `${x.rule} ${x.message}`).join('; ')}`);
   const account = await checkAccount();
   if (!account.ok) {
     appendTraceLocked(runId, { name: 'generate-clips:refused', stage: 'clips', inputs: { scene: flags.scene || null }, outputs: { ok: false, reason: account.reason, balance: account.balance, floor: account.floor } });
@@ -248,14 +256,16 @@ export default async function ([runId], flags) {
     update(sid, job.attempt, {}, { status: 'generating', model: useRefs ? productModel : imageModel, prompt, productImages: withProduct ? products : undefined, worldAnchor: anchor ? { id: anchor.id || null, file: anchor.file, world: anchor.world || null } : undefined });
     // Without a product photo the plain image model has no edit input, so anchors only apply to the edit model.
     const m1 = useRefs ? productModel : imageModel;
-    let rec = await falRun(m1, imageArgs(m1, { prompt, aspectRatio }, useRefs), { timeoutMs: 3 * 60000 });
+    let rec = await falRun(m1, imageArgs(m1, { prompt, aspectRatio }, useRefs), { timeoutMs: 3 * 60000, runId, shouldStop: () => isStopped(runId) });
     rec.prompt = prompt;
     if (useRefs) rec.arguments = { ...rec.arguments, image_urls: [...(withProduct ? products : []), ...(anchor ? [anchor.file] : [])] }; // trace the paths, not the data URIs
     const calls = [rec];
-    // A failed product edit falls back to a plain text-to-image still.
-    if (rec.status !== 'ok' && useRefs && !rec.stop) {
+    // A failed product edit falls back to a plain text-to-image still — except when the first
+    // submit's outcome is unknown. In that case fal may already have the job, and a fallback would
+    // be an unsafe duplicate paid request rather than a retry of a known failure.
+    if (rec.status !== 'ok' && useRefs && !rec.stop && !rec.submitOutcomeUnknown) {
       const plain = keyframePrompt(plan, job.scene, steering);
-      rec = await falRun(imageModel, imageArgs(imageModel, { prompt: plain, aspectRatio }), { timeoutMs: 3 * 60000 });
+      rec = await falRun(imageModel, imageArgs(imageModel, { prompt: plain, aspectRatio }), { timeoutMs: 3 * 60000, runId, shouldStop: () => isStopped(runId) });
       rec.prompt = plain;
       calls.push(rec);
     }
@@ -268,7 +278,10 @@ export default async function ([runId], flags) {
         still = { file: rel, url: rec.url, prompt: rec.prompt, model: rec.endpoint, requestId: rec.requestId, productImages: rec.endpoint === productModel ? products : null, worldAnchor: anchor ? { id: anchor.id || null, file: anchor.file, world: anchor.world || null } : null };
       } catch (err) { rec.error = `download: ${err.message}`; }
     }
-    update(sid, job.attempt, {}, still ? { ...still, status: 'generated', error: null } : { status: 'failed', error: rec.error || 'no image url' });
+    job.keyframeSubmitOutcomeUnknown = !!rec.submitOutcomeUnknown;
+    update(sid, job.attempt, {}, still
+      ? { ...still, status: 'generated', error: null, submitOutcomeUnknown: rec.submitOutcomeUnknown || undefined }
+      : { status: 'failed', error: rec.error || 'no image url', submitOutcomeUnknown: rec.submitOutcomeUnknown || undefined });
     for (const c of calls) recordSpend(runId, c);
     appendTraceLocked(runId, {
       ...traceBase, name: `keyframe:${sid}#${job.attempt}`, model: rec.endpoint, prompt: rec.prompt, requestId: rec.requestId || null,
@@ -301,7 +314,10 @@ export default async function ([runId], flags) {
     if (useKeyframes && !job.keyframe) {
       job.keyframe = await makeKeyframe(job, traceBase);
       if (stopError) return fail(job, stopError);
-      if (!job.keyframe) notes.push('keyframe failed');
+      if (!job.keyframe) {
+        notes.push('keyframe failed');
+        if (job.keyframeSubmitOutcomeUnknown) return fail(job, 'keyframe submit outcome unknown; refusing duplicate paid generation', notes);
+      }
     }
     if (keyframesOnly) {
       if (!job.keyframe) return fail(job, 'keyframe failed', notes);
@@ -319,6 +335,7 @@ export default async function ([runId], flags) {
       const args = imageMode ? imageToVideoArgs(m, opts, imageUrl) : videoArgs(m, opts);
       const rec = await falRun(m, args, {
         timeoutMs: clipTimeoutSeconds * 1000,
+        runId,
         shouldStop: () => isStopped(runId),
         onSubmit: (r) => update(sid, job.attempt, { requestId: r.requestId, model: m, prompt, mode: imageMode ? 'image-to-video' : 'text-to-video' }),
       });
@@ -337,12 +354,13 @@ export default async function ([runId], flags) {
     // Fallbacks, never after a stop error or a timeout (another fal call would blow the time budget):
     // unknown endpoint (404) -> effort default; image-to-video failure -> text-to-video.
     const fallback = VIDEO_MODELS[config.effort || 3];
-    if (rec.status === 'failed' && !rec.stop && !rec.timeout && !rec.cancelled && / -> 404:/.test(rec.error || '') && fallback && fallback !== model) {
+    if (rec.status === 'failed' && !rec.stop && !rec.timeout && !rec.cancelled && !rec.submitOutcomeUnknown && / -> 404:/.test(rec.error || '') && fallback && fallback !== model) {
       notes.push(`${rec.endpoint} not found; used ${fallback}`);
       const fi2v = job.keyframe ? imageToVideoModel(fallback) : null;
       rec = await videoCall(fi2v || fallback, !!fi2v);
     }
-    if (rec.status === 'failed' && !rec.stop && !rec.timeout && rec.imageMode) { notes.push(`image-to-video failed (${rec.error}); fell back to text-to-video`); rec = await videoCall(model, false); }
+    if (rec.status === 'failed' && !rec.stop && !rec.timeout && rec.imageMode && !rec.submitOutcomeUnknown) { notes.push(`image-to-video failed (${rec.error}); fell back to text-to-video`); rec = await videoCall(model, false); }
+    else if (rec.submitOutcomeUnknown) notes.push('paid submit outcome unknown; refused duplicate/fallback paid generation for this scene');
     let durationSeconds = null;
     if (rec.status === 'ok' && rec.url) {
       try {
@@ -355,7 +373,7 @@ export default async function ([runId], flags) {
     if (rec.status !== 'ok' && !rec.stop && !rec.cancelled && job.keyframe && hasFile(runId, job.keyframe.file)) {
       try {
         const { width, height } = dimensions(aspectRatio, 1280);
-        await kenBurns(runPath(runId, job.keyframe.file), runPath(runId, job.file), { seconds: job.seconds + 0.5, width, height, variant: order(sid) });
+        await kenBurns(runPath(runId, job.keyframe.file), runPath(runId, job.file), { seconds: job.seconds + 0.5, width, height, variant: order(sid), shouldStop: () => isStopped(runId) });
         durationSeconds = await probeDuration(runPath(runId, job.file));
         notes.push(`fal video failed (${rec.error}); used a Ken Burns move over the keyframe`);
         rec = { ...rec, status: 'ok', error: null, endpoint: 'local:ffmpeg-ken-burns' };

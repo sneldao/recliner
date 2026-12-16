@@ -11,17 +11,31 @@ export function which(bin) {
   try { return execFileSync('/usr/bin/which', [bin], { stdio: ['ignore', 'pipe', 'ignore'] }).toString().trim() || null; } catch { return null; }
 }
 
-export function sh(bin, args, { timeoutMs = 10 * 60000, cwd = undefined, env = undefined } = {}) {
+export function sh(bin, args, { timeoutMs = 10 * 60000, cwd = undefined, env = undefined, shouldStop = undefined } = {}) {
   return new Promise((resolve, reject) => {
     const p = spawn(bin, args, { stdio: ['ignore', 'pipe', 'pipe'], cwd, env: env ? { ...process.env, ...env } : process.env });
     let out = '', err = '';
+    let cancelled = false;
     p.stdout.on('data', (d) => (out += d));
     p.stderr.on('data', (d) => (err += d));
     const t = setTimeout(() => p.kill('SIGKILL'), timeoutMs);
-    p.on('error', (e) => { clearTimeout(t); reject(e); });
+    // Cancellation is checked in the process owner, not left to a shell command finishing first.
+    // A killed child rejects with err.cancelled so callers can distinguish a stop from a render failure.
+    const stopTimer = shouldStop ? setInterval(() => {
+      let stop = false;
+      try { stop = !!shouldStop(); } catch {}
+      if (stop && !cancelled) { cancelled = true; p.kill('SIGKILL'); }
+    }, 100) : null;
+    stopTimer?.unref?.();
+    const clear = () => { clearTimeout(t); if (stopTimer) clearInterval(stopTimer); };
+    p.on('error', (e) => { clear(); reject(e); });
     p.on('close', (code) => {
-      clearTimeout(t);
-      if (code === 0) resolve({ out, err });
+      clear();
+      if (cancelled) {
+        const e = new Error(`${path.basename(bin)} cancelled by kill switch`);
+        e.cancelled = true;
+        reject(e);
+      } else if (code === 0) resolve({ out, err });
       else reject(new Error(`${path.basename(bin)} exited ${code}: ${(`${err}\n${out}`).split('\n').filter(Boolean).slice(-20).join(' | ')}`));
     });
   });
@@ -178,7 +192,7 @@ export async function textCard(text, width, height, file) {
 }
 
 // Normalise one clip: cover-scale and crop to WxH, constant fps, exact length, text card faded in.
-async function normalise(seg, i, { width, height, fps, workDir }) {
+async function normalise(seg, i, { width, height, fps, workDir, shouldStop }) {
   const out = path.join(workDir, `seg_${i}.mp4`);
   const card = seg.text ? await textCard(seg.text, width, height, path.join(workDir, `text_${i}.png`)) : null;
   const len = seg.seconds;
@@ -193,17 +207,17 @@ async function normalise(seg, i, { width, height, fps, workDir }) {
     const tout = Math.max(tin + 0.6, seg.textOut ?? len - 0.5);
     filter = `${base}[v];[1:v]format=rgba,fade=in:st=${tin.toFixed(2)}:d=0.3:alpha=1,fade=out:st=${(tout - 0.25).toFixed(2)}:d=0.25:alpha=1[t];[v][t]overlay=0:0:format=auto,format=yuv420p[o]`;
   } else filter = `${base}[o]`;
-  await ff([...args, '-filter_complex', filter, '-map', '[o]', '-an', '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '17', '-r', String(fps), out]);
+  await ff([...args, '-filter_complex', filter, '-map', '[o]', '-an', '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '17', '-r', String(fps), out], { shouldStop });
   return { out, card };
 }
 
-export async function compose({ segments, width, height, fps = 30, transition = 0.4, bed = null, outFile, workDir }) {
+export async function compose({ segments, width, height, fps = 30, transition = 0.4, bed = null, outFile, workDir, shouldStop }) {
   fs.mkdirSync(workDir, { recursive: true });
   fs.mkdirSync(path.dirname(outFile), { recursive: true });
   const notes = [];
   if (!which('rsvg-convert') && segments.some((s) => s.text)) notes.push('rsvg-convert not found: on-screen text skipped');
   const norm = [];
-  for (let i = 0; i < segments.length; i++) norm.push(await normalise(segments[i], i, { width, height, fps, workDir }));
+  for (let i = 0; i < segments.length; i++) norm.push(await normalise(segments[i], i, { width, height, fps, workDir, shouldStop }));
 
   // Join: each segment's `xfadeIn` (seconds of overlap with the previous one) is a cross-dissolve; 0 is a hard
   // cut (concat). Without per-segment values every join uses `transition`.
@@ -244,12 +258,12 @@ export async function compose({ segments, width, height, fps = 30, transition = 
     '-c:v', 'libx264', '-preset', 'medium', '-crf', '19', '-profile:v', 'high', '-level', '4.1', '-pix_fmt', 'yuv420p', '-r', String(fps),
     '-movflags', '+faststart', '-t', total.toFixed(3), outFile];
   if (process.env.RECLINER_DEBUG_FILTER) console.error('FILTER:', filter, '\nARGS:', final.join(' '));
-  await ff(final);
+  await ff(final, { shouldStop });
   return { file: outFile, durationSeconds: await probeDuration(outFile), notes, commands: ['ffmpeg ' + final.join(' ')] };
 }
 
 // Ensure a delivered file is web-safe H.264/AAC with faststart (used after Blender renders).
-export async function finalize(input, outFile, { bed = null, fps = 30, copyVideo = false } = {}) {
+export async function finalize(input, outFile, { bed = null, fps = 30, copyVideo = false, shouldStop } = {}) {
   const total = await probeDuration(input);
   const args = ['-i', input];
   const video = copyVideo ? ['-c:v', 'copy'] : ['-c:v', 'libx264', '-preset', 'medium', '-crf', '19', '-profile:v', 'high', '-pix_fmt', 'yuv420p', '-r', String(fps)];
@@ -258,7 +272,7 @@ export async function finalize(input, outFile, { bed = null, fps = 30, copyVideo
       '-c:a', 'aac', '-b:a', '192k', '-ar', '48000', '-ac', '2');
   } else args.push('-map', '0:v:0', '-an');
   args.push(...video, '-movflags', '+faststart', '-t', String(total), outFile);
-  await ff(args);
+  await ff(args, { shouldStop });
   return outFile;
 }
 
@@ -325,7 +339,7 @@ async function endCardBackgroundData(image, { width, height, file }) {
   return fs.readFileSync(bgFile).toString('base64');
 }
 
-export async function endCardClip(spec, { width, height, fps = 30, file, backgroundImage = null }) {
+export async function endCardClip(spec, { width, height, fps = 30, file, backgroundImage = null, shouldStop }) {
   if (!which('rsvg-convert')) return null;
   const vertical = height > width;
   const bold = spec.typography === 'bold';
@@ -395,13 +409,13 @@ export async function endCardClip(spec, { width, height, fps = 30, file, backgro
   // A slow 3% push-in so the card is not a dead frame; the cross-fade into it is the fade-in.
   const n = Math.round(spec.seconds * fps);
   await ff(['-loop', '1', '-i', png, '-vf', `scale=${width * 2}:${height * 2},zoompan=z='1+0.03*on/${n}':x='(iw-iw/zoom)/2':y='(ih-ih/zoom)/2':d=${n}:s=${width}x${height}:fps=${fps},format=yuv420p`,
-    '-frames:v', String(n), '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '16', '-r', String(fps), file]);
+    '-frames:v', String(n), '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '16', '-r', String(fps), file], { shouldStop });
   return file;
 }
 
 // Ken Burns move over a still (the fallback when fal video times out): a slow push-in or pull-out with a
 // slight drift, rendered at 2x then downsampled so the motion does not jitter. `variant` picks the move.
-export async function kenBurns(image, outFile, { seconds = 5, width = 720, height = 1280, fps = 30, variant = 0 } = {}) {
+export async function kenBurns(image, outFile, { seconds = 5, width = 720, height = 1280, fps = 30, variant = 0, shouldStop } = {}) {
   fs.mkdirSync(path.dirname(outFile), { recursive: true });
   const n = Math.round(seconds * fps);
   const W2 = width * 2, H2 = height * 2;
@@ -410,7 +424,7 @@ export async function kenBurns(image, outFile, { seconds = 5, width = 720, heigh
   const dx = [0.5, 0.42, 0.58][variant % 3];
   const zoompan = `zoompan=z='${z}':x='(iw-iw/zoom)*${dx}':y='(ih-ih/zoom)/2':d=${n}:s=${width}x${height}:fps=${fps}`;
   await ff(['-loop', '1', '-i', image, '-vf', `scale=${W2}:${H2}:force_original_aspect_ratio=increase,crop=${W2}:${H2},${zoompan},format=yuv420p`,
-    '-frames:v', String(n), '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '17', '-r', String(fps), outFile]);
+    '-frames:v', String(n), '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '17', '-r', String(fps), outFile], { shouldStop });
   return outFile;
 }
 

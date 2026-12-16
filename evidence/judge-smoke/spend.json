@@ -1,0 +1,111 @@
+{
+  "estimatedUsd": 0,
+  "reservedUsd": 0,
+  "calls": 10,
+  "capUsd": 2,
+  "byEndpoint": {},
+  "reservations": {},
+  "outcomes": [
+    {
+      "id": "32fb46ba-8dc6-41a4-b547-4ec83f634c48",
+      "endpoint": "fal-ai/flux/schnell",
+      "outcome": "completed-mock",
+      "amountUsd": 0,
+      "costKnown": true,
+      "status": "ok",
+      "requestId": "mock-mxqcfc7a-g6vv",
+      "at": "2026-12-16T16:26:59.165Z"
+    },
+    {
+      "id": "0e6b2fda-fe17-46ef-bdad-1692178849af",
+      "endpoint": "fal-ai/flux/schnell",
+      "outcome": "completed-mock",
+      "amountUsd": 0,
+      "costKnown": true,
+      "status": "ok",
+      "requestId": "mock-mxqcfcd8-k1m5",
+      "at": "2026-12-16T16:26:59.409Z"
+    },
+    {
+      "id": "db671b6c-7009-4b51-aa7f-edb0364f5250",
+      "endpoint": "fal-ai/flux/schnell",
+      "outcome": "completed-mock",
+      "amountUsd": 0,
+      "costKnown": true,
+      "status": "ok",
+      "requestId": "mock-mxqcfdw1-awm6",
+      "at": "2026-12-16T16:27:01.368Z"
+    },
+    {
+      "id": "8d493dd4-09f2-4234-875b-9a966cb1768d",
+      "endpoint": "fal-ai/flux/schnell",
+      "outcome": "completed-mock",
+      "amountUsd": 0,
+      "costKnown": true,
+      "status": "ok",
+      "requestId": "mock-mxqcfehr-hyh6",
+      "at": "2026-12-16T16:27:02.213Z"
+    },
+    {
+      "id": "c4d27fda-4549-4ada-8059-a4d686385ace",
+      "endpoint": "fal-ai/vidu/q3/image-to-video/turbo",
+      "outcome": "completed-mock",
+      "amountUsd": 0,
+      "costKnown": true,
+      "status": "ok",
+      "requestId": "mock-mxqcffbo-4l5x",
+      "at": "2026-12-16T16:27:03.054Z"
+    },
+    {
+      "id": "201eebd6-df56-4c3f-8bf7-ee59f71d2e56",
+      "endpoint": "fal-ai/vidu/q3/image-to-video/turbo",
+      "outcome": "completed-mock",
+      "amountUsd": 0,
+      "costKnown": true,
+      "status": "ok",
+      "requestId": "mock-mxqcff9b-h1yy",
+      "at": "2026-12-16T16:27:03.108Z"
+    },
+    {
+      "id": "cdac2428-f483-4681-b981-8fb965153a8f",
+      "endpoint": "fal-ai/stable-audio-25/text-to-audio",
+      "outcome": "completed-mock",
+      "amountUsd": 0,
+      "costKnown": true,
+      "status": "ok",
+      "requestId": "mock-mxqcff71-cocj",
+      "at": "2026-12-16T16:27:03.152Z"
+    },
+    {
+      "id": "0fa692b7-b41e-4bbe-bfd2-44be568fcd60",
+      "endpoint": "fal-ai/vidu/q3/image-to-video/turbo",
+      "outcome": "completed-mock",
+      "amountUsd": 0,
+      "costKnown": true,
+      "status": "ok",
+      "requestId": "mock-mxqcfh9h-1rqf",
+      "at": "2026-12-16T16:27:05.700Z"
+    },
+    {
+      "id": "8e2c91d1-25f3-45df-a332-f19ae47279f9",
+      "endpoint": "fal-ai/vidu/q3/image-to-video/turbo",
+      "outcome": "completed-mock",
+      "amountUsd": 0,
+      "costKnown": true,
+      "status": "ok",
+      "requestId": "mock-mxqcfiki-996x",
+      "at": "2026-12-16T16:27:07.554Z"
+    },
+    {
+      "id": "26823147-ca50-4dab-8657-e5f90b1018c1",
+      "endpoint": "fal-ai/vidu/q3/image-to-video/turbo",
+      "outcome": "completed-mock",
+      "amountUsd": 0,
+      "costKnown": true,
+      "status": "ok",
+      "requestId": "mock-mxqcg0r5-jb10",
+      "at": "2026-12-16T16:27:31.149Z"
+    }
+  ],
+  "updatedAt": "2026-12-16T16:27:31.167Z"
+}

@@ -8,6 +8,7 @@ import { loadEnv } from '../../lib/env.mjs';
 import { loadModeCatalog, loadObjectiveCatalog, ASSURANCE_MODES } from '../../lib/modes.mjs';
 import { isStopped, markStopped } from '../../lib/stop.mjs';
 import { spendState, maxRunCost } from '../../lib/spend.mjs';
+import { safeJoinOrNull } from '../../lib/paths.mjs';
 
 export const describe = 'serve [--port 4600]: serve the Brief, Steps and Result pages and the API on 127.0.0.1';
 
@@ -44,10 +45,16 @@ function sendFile(req, res, file) {
   fs.createReadStream(file).pipe(res);
 }
 
-// Resolve a path under root, refusing anything that escapes it.
-function safeJoin(root, rel) {
-  const p = path.resolve(root, '.' + path.sep + decodeURIComponent(rel));
-  return p === root || p.startsWith(root + path.sep) ? p : null;
+// Resolve a path under root, refusing traversal and symlinks that escape it.
+const safeJoin = safeJoinOrNull;
+
+// Mutating endpoints require a custom header. A cross-site browser form/fetch cannot add
+// one without a CORS preflight (which this server never grants), so merely visiting a hostile
+// page cannot submit a brief, write keys or stop runs through the loopback UI. Local scripts
+// can still set the header; the boundary here is browser CSRF, not a malicious local process.
+const LOCAL_WRITE_HEADER = 'x-recliner-local-write';
+function assertLocalWrite(req) {
+  if (req.headers[LOCAL_WRITE_HEADER] !== '1') throw Object.assign(new Error('local write header missing'), { code: 403 });
 }
 
 function readBody(req, limit = 1e6) {
@@ -145,6 +152,7 @@ async function handle(req, res) {
     if (p === '/api/runs' && req.method === 'GET') return send(res, 200, { runs: listRuns() });
     if (p === '/api/compare' && req.method === 'GET') return send(res, 200, { groups: compareGroups() });
     if (p === '/api/runs' && req.method === 'POST') {
+      assertLocalWrite(req);
       const body = await readBody(req);
       const runId = newRunId(body.slug || 'run');
       createRun(runId, body.prefill || {});
@@ -156,6 +164,7 @@ async function handle(req, res) {
       audienceObjectives: loadObjectiveCatalog().map((o) => ({ id: o.id, label: o.label })),
       creativeModes: loadModeCatalog().map((m) => ({ id: m.id, label: m.label, oneLine: m.oneLine })),
       assuranceModes: ASSURANCE_MODES,
+      maxRunCost: maxRunCost(),
     });
     if (p === '/api/keys' && req.method === 'GET') {
       // Presence only; key values are never sent to the page.
@@ -165,6 +174,7 @@ async function handle(req, res) {
     if (p === '/api/preflight' && req.method === 'GET') return send(res, 200, await preflight(url.searchParams.has('fresh')));
     let m = p.match(/^\/api\/runs\/([^/]+)\/brief$/);
     if (m && req.method === 'POST') {
+      assertLocalWrite(req);
       if (!RUN_ID.test(m[1])) return send(res, 400, { error: 'Bad run id' });
       const body = await readBody(req);
       const out = submitBrief(m[1], body, 'page');
@@ -174,6 +184,7 @@ async function handle(req, res) {
     }
     m = p.match(/^\/api\/runs\/([^/]+)\/stop$/);
     if (m && req.method === 'POST') {
+      assertLocalWrite(req);
       if (!RUN_ID.test(m[1])) return send(res, 400, { error: 'Bad run id' });
       if (!fs.existsSync(runDir(m[1]))) return send(res, 404, { error: 'No such run' });
       return send(res, 200, markStopped(m[1], { source: 'web' }));

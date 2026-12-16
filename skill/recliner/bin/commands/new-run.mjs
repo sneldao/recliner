@@ -4,7 +4,7 @@ import { fileURLToPath } from 'node:url';
 import { createRun, newRunId, runDir, readJson, writeJson, repoRoot } from '../../lib/store.mjs';
 import { parseBriefMarkdown, submitBrief } from '../../lib/effort.mjs';
 
-export const describe = 'new-run [--slug s] [--prefill file.json] [--brief brief.md] [--effort n] [--audience-objective id] [--creative-mode id] [--assurance-mode id] [--sample] [--port 4600]: create a run, print { runId, url }';
+export const describe = 'new-run [--slug s] [--prefill file.json] [--brief brief.md] [--authorize-spend] [--effort n] [--audience-objective id] [--creative-mode id] [--assurance-mode id] [--sample] [--port 4600]: create a run, print { runId, url }';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const SAMPLE = path.join(here, '../../examples/sample-run');
@@ -37,7 +37,7 @@ export default async function (args, flags) {
     ].filter(([, v]) => v !== undefined));
     // `file`: the brief path relative to the repo root (export uses it for outputs/<brief-slug>/).
     const file = path.relative(repoRoot(), path.resolve(flags.brief)).split(path.sep).join('/');
-    submitBrief(runId, { brief: { ...prefill, ...parsed, file }, config: { ...prefill, ...modeOverrides, effort } }, 'file');
+    submitBrief(runId, { brief: { ...prefill, ...parsed, file }, config: { ...prefill, ...modeOverrides, effort } }, 'file', { authorizeSpend: flags['authorize-spend'] === true || flags['authorize-spend'] === 'true' });
     return { runId, url, headless: true };
   }
   return { runId, url };
