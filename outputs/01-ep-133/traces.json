@@ -3806,7 +3806,7 @@
         {
           "tool": "ffmpeg",
           "arguments": {
-            "command": "ffmpeg -i /Users/udingethe/Dev/recliner/runs/20261130-131318-01-ep-133/compositions/1/work/seg_0.mp4 -i /Users/udingethe/Dev/recliner/runs/20261130-131318-01-ep-133/compositions/1/work/seg_1.mp4 -i /Users/udingethe/Dev/recliner/runs/20261130-131318-01-ep-133/compositions/1/work/seg_2.mp4 -i /Users/udingethe/Dev/recliner/runs/20261130-131318-01-ep-133/compositions/1/work/seg_3.mp4 -i /Users/udingethe/Dev/recliner/runs/20261130-131318-01-ep-133/compositions/1/work/seg_4.mp4 -i /Users/udingethe/Dev/recliner/runs/20261130-131318-01-ep-133/compositions/1/bed.wav -filter_complex [0:v]settb=1/30000,setpts=PTS-STARTPTS,fps=30[s0];[1:v]settb=1/30000,setpts=PTS-STARTPTS,fps=30[s1];[2:v]settb=1/30000,setpts=PTS-STARTPTS,fps=30[s2];[3:v]settb=1/30000,setpts=PTS-STARTPTS,fps=30[s3];[4:v]settb=1/30000,setpts=PTS-STARTPTS,fps=30[s4];[s0][s1]concat=n=2:v=1:a=0,settb=1/30000,fps=30[x1];[x1][s2]concat=n=2:v=1:a=0,settb=1/30000,fps=30[x2];[x2][s3]concat=n=2:v=1:a=0,settb=1/30000,fps=30[x3];[x3][s4]xfade=transition=fade:duration=0.4:offset=19.607,settb=1/30000,fps=30[x4];[x4]fade=in:st=0:d=0.25,fade=out:st=21.540:d=0.5,format=yuv420p[v];[5:a]atrim=0:22.040,apad=whole_dur=22.040,aresample=48000[a] -map [v] -map [a] -c:a aac -b:a 192k -ar 48000 -ac 2 -c:v libx264 -preset medium -crf 19 -profile:v high -level 4.1 -pix_fmt yuv420p -r 30 -movflags +faststart -t 22.040 /Users/udingethe/Dev/recliner/runs/20261130-131318-01-ep-133/compositions/1/final.mp4"
+            "command": "ffmpeg -i /Users/udingethe/Dev/media/recliner/runs/20261130-131318-01-ep-133/compositions/1/work/seg_0.mp4 -i /Users/udingethe/Dev/media/recliner/runs/20261130-131318-01-ep-133/compositions/1/work/seg_1.mp4 -i /Users/udingethe/Dev/media/recliner/runs/20261130-131318-01-ep-133/compositions/1/work/seg_2.mp4 -i /Users/udingethe/Dev/media/recliner/runs/20261130-131318-01-ep-133/compositions/1/work/seg_3.mp4 -i /Users/udingethe/Dev/media/recliner/runs/20261130-131318-01-ep-133/compositions/1/work/seg_4.mp4 -i /Users/udingethe/Dev/media/recliner/runs/20261130-131318-01-ep-133/compositions/1/bed.wav -filter_complex [0:v]settb=1/30000,setpts=PTS-STARTPTS,fps=30[s0];[1:v]settb=1/30000,setpts=PTS-STARTPTS,fps=30[s1];[2:v]settb=1/30000,setpts=PTS-STARTPTS,fps=30[s2];[3:v]settb=1/30000,setpts=PTS-STARTPTS,fps=30[s3];[4:v]settb=1/30000,setpts=PTS-STARTPTS,fps=30[s4];[s0][s1]concat=n=2:v=1:a=0,settb=1/30000,fps=30[x1];[x1][s2]concat=n=2:v=1:a=0,settb=1/30000,fps=30[x2];[x2][s3]concat=n=2:v=1:a=0,settb=1/30000,fps=30[x3];[x3][s4]xfade=transition=fade:duration=0.4:offset=19.607,settb=1/30000,fps=30[x4];[x4]fade=in:st=0:d=0.25,fade=out:st=21.540:d=0.5,format=yuv420p[v];[5:a]atrim=0:22.040,apad=whole_dur=22.040,aresample=48000[a] -map [v] -map [a] -c:a aac -b:a 192k -ar 48000 -ac 2 -c:v libx264 -preset medium -crf 19 -profile:v high -level 4.1 -pix_fmt yuv420p -r 30 -movflags +faststart -t 22.040 /Users/udingethe/Dev/media/recliner/runs/20261130-131318-01-ep-133/compositions/1/final.mp4"
           },
           "result": {
             "file": "compositions/1/final.mp4"
@@ -3910,7 +3910,7 @@
       "inputs": {
         "file": "compositions/1/final.mp4",
         "mode": "video-only",
-        "sourceBrief": "/Users/udingethe/Dev/recliner/briefs/01-ep-133.md",
+        "sourceBrief": "/Users/udingethe/Dev/media/recliner/briefs/01-ep-133.md",
         "targetDurationSeconds": 20
       },
       "prompt": null,
@@ -3918,7 +3918,7 @@
         {
           "tool": "validation.run",
           "arguments": {
-            "command": "python3 -m validation.run /Users/udingethe/Dev/recliner/runs/20261130-131318-01-ep-133/compositions/1 --video /Users/udingethe/Dev/recliner/runs/20261130-131318-01-ep-133/compositions/1/final.mp4 --write /Users/udingethe/Dev/recliner/runs/20261130-131318-01-ep-133/compositions/1/validation_report.json --repair-write /Users/udingethe/Dev/recliner/runs/20261130-131318-01-ep-133/compositions/1/repair_plan.json --contact-sheet /Users/udingethe/Dev/recliner/runs/20261130-131318-01-ep-133/compositions/1/contact-sheet.png --video-only --source-brief /Users/udingethe/Dev/recliner/briefs/01-ep-133.md --duration-min 18 --duration-max 24"
+            "command": "python3 -m validation.run /Users/udingethe/Dev/media/recliner/runs/20261130-131318-01-ep-133/compositions/1 --video /Users/udingethe/Dev/media/recliner/runs/20261130-131318-01-ep-133/compositions/1/final.mp4 --write /Users/udingethe/Dev/media/recliner/runs/20261130-131318-01-ep-133/compositions/1/validation_report.json --repair-write /Users/udingethe/Dev/media/recliner/runs/20261130-131318-01-ep-133/compositions/1/repair_plan.json --contact-sheet /Users/udingethe/Dev/media/recliner/runs/20261130-131318-01-ep-133/compositions/1/contact-sheet.png --video-only --source-brief /Users/udingethe/Dev/media/recliner/briefs/01-ep-133.md --duration-min 18 --duration-max 24"
           },
           "result": {
             "ok": true,
@@ -4404,7 +4404,7 @@
         {
           "tool": "ffmpeg",
           "arguments": {
-            "command": "ffmpeg -i /Users/udingethe/Dev/recliner/runs/20261130-131318-01-ep-133/compositions/2/work/seg_0.mp4 -i /Users/udingethe/Dev/recliner/runs/20261130-131318-01-ep-133/compositions/2/work/seg_1.mp4 -i /Users/udingethe/Dev/recliner/runs/20261130-131318-01-ep-133/compositions/2/work/seg_2.mp4 -i /Users/udingethe/Dev/recliner/runs/20261130-131318-01-ep-133/compositions/2/work/seg_3.mp4 -i /Users/udingethe/Dev/recliner/runs/20261130-131318-01-ep-133/compositions/2/work/seg_4.mp4 -i /Users/udingethe/Dev/recliner/runs/20261130-131318-01-ep-133/compositions/2/bed.wav -filter_complex [0:v]settb=1/30000,setpts=PTS-STARTPTS,fps=30[s0];[1:v]settb=1/30000,setpts=PTS-STARTPTS,fps=30[s1];[2:v]settb=1/30000,setpts=PTS-STARTPTS,fps=30[s2];[3:v]settb=1/30000,setpts=PTS-STARTPTS,fps=30[s3];[4:v]settb=1/30000,setpts=PTS-STARTPTS,fps=30[s4];[s0][s1]concat=n=2:v=1:a=0,settb=1/30000,fps=30[x1];[x1][s2]concat=n=2:v=1:a=0,settb=1/30000,fps=30[x2];[x2][s3]concat=n=2:v=1:a=0,settb=1/30000,fps=30[x3];[x3][s4]xfade=transition=fade:duration=0.4:offset=19.607,settb=1/30000,fps=30[x4];[x4]fade=in:st=0:d=0.25,fade=out:st=21.540:d=0.5,format=yuv420p[v];[5:a]atrim=0:22.040,apad=whole_dur=22.040,aresample=48000[a] -map [v] -map [a] -c:a aac -b:a 192k -ar 48000 -ac 2 -c:v libx264 -preset medium -crf 19 -profile:v high -level 4.1 -pix_fmt yuv420p -r 30 -movflags +faststart -t 22.040 /Users/udingethe/Dev/recliner/runs/20261130-131318-01-ep-133/compositions/2/final.mp4"
+            "command": "ffmpeg -i /Users/udingethe/Dev/media/recliner/runs/20261130-131318-01-ep-133/compositions/2/work/seg_0.mp4 -i /Users/udingethe/Dev/media/recliner/runs/20261130-131318-01-ep-133/compositions/2/work/seg_1.mp4 -i /Users/udingethe/Dev/media/recliner/runs/20261130-131318-01-ep-133/compositions/2/work/seg_2.mp4 -i /Users/udingethe/Dev/media/recliner/runs/20261130-131318-01-ep-133/compositions/2/work/seg_3.mp4 -i /Users/udingethe/Dev/media/recliner/runs/20261130-131318-01-ep-133/compositions/2/work/seg_4.mp4 -i /Users/udingethe/Dev/media/recliner/runs/20261130-131318-01-ep-133/compositions/2/bed.wav -filter_complex [0:v]settb=1/30000,setpts=PTS-STARTPTS,fps=30[s0];[1:v]settb=1/30000,setpts=PTS-STARTPTS,fps=30[s1];[2:v]settb=1/30000,setpts=PTS-STARTPTS,fps=30[s2];[3:v]settb=1/30000,setpts=PTS-STARTPTS,fps=30[s3];[4:v]settb=1/30000,setpts=PTS-STARTPTS,fps=30[s4];[s0][s1]concat=n=2:v=1:a=0,settb=1/30000,fps=30[x1];[x1][s2]concat=n=2:v=1:a=0,settb=1/30000,fps=30[x2];[x2][s3]concat=n=2:v=1:a=0,settb=1/30000,fps=30[x3];[x3][s4]xfade=transition=fade:duration=0.4:offset=19.607,settb=1/30000,fps=30[x4];[x4]fade=in:st=0:d=0.25,fade=out:st=21.540:d=0.5,format=yuv420p[v];[5:a]atrim=0:22.040,apad=whole_dur=22.040,aresample=48000[a] -map [v] -map [a] -c:a aac -b:a 192k -ar 48000 -ac 2 -c:v libx264 -preset medium -crf 19 -profile:v high -level 4.1 -pix_fmt yuv420p -r 30 -movflags +faststart -t 22.040 /Users/udingethe/Dev/media/recliner/runs/20261130-131318-01-ep-133/compositions/2/final.mp4"
           },
           "result": {
             "file": "compositions/2/final.mp4"
@@ -4457,7 +4457,7 @@
       "inputs": {
         "file": "compositions/2/final.mp4",
         "mode": "video-only",
-        "sourceBrief": "/Users/udingethe/Dev/recliner/briefs/01-ep-133.md",
+        "sourceBrief": "/Users/udingethe/Dev/media/recliner/briefs/01-ep-133.md",
         "targetDurationSeconds": 20
       },
       "prompt": null,
@@ -4465,7 +4465,7 @@
         {
           "tool": "validation.run",
           "arguments": {
-            "command": "python3 -m validation.run /Users/udingethe/Dev/recliner/runs/20261130-131318-01-ep-133/compositions/2 --video /Users/udingethe/Dev/recliner/runs/20261130-131318-01-ep-133/compositions/2/final.mp4 --write /Users/udingethe/Dev/recliner/runs/20261130-131318-01-ep-133/compositions/2/validation_report.json --repair-write /Users/udingethe/Dev/recliner/runs/20261130-131318-01-ep-133/compositions/2/repair_plan.json --contact-sheet /Users/udingethe/Dev/recliner/runs/20261130-131318-01-ep-133/compositions/2/contact-sheet.png --video-only --source-brief /Users/udingethe/Dev/recliner/briefs/01-ep-133.md --duration-min 18 --duration-max 24"
+            "command": "python3 -m validation.run /Users/udingethe/Dev/media/recliner/runs/20261130-131318-01-ep-133/compositions/2 --video /Users/udingethe/Dev/media/recliner/runs/20261130-131318-01-ep-133/compositions/2/final.mp4 --write /Users/udingethe/Dev/media/recliner/runs/20261130-131318-01-ep-133/compositions/2/validation_report.json --repair-write /Users/udingethe/Dev/media/recliner/runs/20261130-131318-01-ep-133/compositions/2/repair_plan.json --contact-sheet /Users/udingethe/Dev/media/recliner/runs/20261130-131318-01-ep-133/compositions/2/contact-sheet.png --video-only --source-brief /Users/udingethe/Dev/media/recliner/briefs/01-ep-133.md --duration-min 18 --duration-max 24"
           },
           "result": {
             "ok": true,
