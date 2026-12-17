@@ -72,6 +72,9 @@ export async function ingestBrief(runId, { briefFile, briefText, attachments = [
   }
 
   if (!readJson(runId, 'brief.json')) {
+    // --aspect-ratio is a brief-field override: markdown has no syntax for it, and
+    // brief.json is what generate-clips/compose consult after config and plan.
+    if (typeof flags['aspect-ratio'] === 'string') parsed.aspectRatio = flags['aspect-ratio'];
     submitBrief(runId, {
       brief: parsed,
       config: {

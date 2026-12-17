@@ -150,7 +150,7 @@ export default async function ([runId], flags) {
     try {
       const assets = await generateAssets(runId, plan, config);
       notes.push(...assets.notes);
-      bed = await mixBed({ music: assets.music, voiceover: assets.voiceover, total, outFile: runPath(runId, dir, 'bed.wav'), shouldStop: () => isStopped(runId) });
+      bed = await mixBed({ music: assets.music, voiceover: assets.voiceover, sfx: assets.sfx || [], total, outFile: runPath(runId, dir, 'bed.wav'), shouldStop: () => isStopped(runId) });
       if (!bed) notes.push('no audio: music generation failed');
     } catch (err) { notes.push(`no audio: ${err.message}`); }
   }

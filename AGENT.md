@@ -98,7 +98,11 @@ state, spend ledger, validation report, killbench result, complete trace and tra
 - Video: fal.ai Vidu Q3 Turbo (effort 1–2), ByteDance Seedance v1 Pro Fast (3),
   LTX-2.3 Fast (4), Kling v3 Pro (5) — measured cost/latency table in `lib/fal.mjs`
 - Keyframes: flux-schnell; nano-banana/edit when real product photos exist
-- Music: stable-audio-2.5 (effort 1–3), ElevenLabs Music v2.5 (4–5); TTS: ElevenLabs turbo-v2.5
+- Music: stable-audio-2.5 (effort 1–3), ElevenLabs Music v2.5 (4–5); TTS: ElevenLabs.
+  With `ELEVENLABS_API_KEY` the audio path uses the ElevenLabs API directly — expressive
+  eleven_v3/v4 voiceover with delivery tags, music_v2_5 composition plans that follow the
+  film's act structure, and text-to-sound-v3 foley cues at scene timestamps — falling back
+  to the fal-hosted models when the key is absent
 - LLM jury/scoring/planning: the agent host's own models (Claude Haiku-class
   sub-agents in the reference implementation); `lib/llm.mjs` quarantined JSON-only
   client when `RECLINER_LLM_API_KEY`/`GEMINI_API_KEY`/`OPENAI_API_KEY` is set
