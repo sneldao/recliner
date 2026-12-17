@@ -1,19 +1,21 @@
 import http from 'node:http';
+import { spawn } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { runsDir, runDir, readJson, createRun, newRunId } from '../../lib/store.mjs';
+import { runsDir, runDir, readJson, writeJson, createRun, newRunId } from '../../lib/store.mjs';
 import { PRESETS, VIDEO_MODEL_OPTIONS, submitBrief, writeKeys } from '../../lib/effort.mjs';
 import { loadEnv } from '../../lib/env.mjs';
 import { loadModeCatalog, loadObjectiveCatalog, ASSURANCE_MODES } from '../../lib/modes.mjs';
-import { isStopped, markStopped } from '../../lib/stop.mjs';
+import { isStopped, markStopped, stopFile } from '../../lib/stop.mjs';
+import { appendTraceLocked } from '../../lib/lock.mjs';
 import { spendState, maxRunCost } from '../../lib/spend.mjs';
 import { safeJoinOrNull } from '../../lib/paths.mjs';
 
 export const describe = 'serve [--port 4600]: serve the Brief, Steps and Result pages and the API on 127.0.0.1';
 
 const WEB = path.join(path.dirname(fileURLToPath(import.meta.url)), '../../web');
-const TYPES = { '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.mjs': 'text/javascript; charset=utf-8', '.json': 'application/json; charset=utf-8', '.svg': 'image/svg+xml', '.png': 'image/png', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.webp': 'image/webp', '.gif': 'image/gif', '.mp4': 'video/mp4', '.webm': 'video/webm', '.mov': 'video/quicktime', '.mp3': 'audio/mpeg', '.wav': 'audio/wav', '.txt': 'text/plain; charset=utf-8', '.md': 'text/markdown; charset=utf-8' };
+const TYPES = { '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.mjs': 'text/javascript; charset=utf-8', '.json': 'application/json; charset=utf-8', '.svg': 'image/svg+xml', '.woff2': 'font/woff2', '.woff': 'font/woff', '.png': 'image/png', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.webp': 'image/webp', '.gif': 'image/gif', '.mp4': 'video/mp4', '.webm': 'video/webm', '.mov': 'video/quicktime', '.mp3': 'audio/mpeg', '.wav': 'audio/wav', '.txt': 'text/plain; charset=utf-8', '.md': 'text/markdown; charset=utf-8' };
 const RUN_ID = /^[A-Za-z0-9._-]+$/;
 
 function send(res, code, body, headers = {}) {
@@ -100,13 +102,59 @@ function compareGroups() {
     .sort((a, b) => (b.runs.length - a.runs.length) || a.key.localeCompare(b.key));
 }
 
+// A run that claims to be active but has written nothing — state, journal, ledger, clips —
+// for this long is not active: its process is gone. The longest legitimate silence is a single
+// paid generation call (~5-10 min at high effort), so 20 minutes is a comfortable margin.
+const STALE_MS = Number(process.env.RECLINER_STALE_MINUTES || 20) * 60 * 1000;
+function lastActivity(id) {
+  let latest = 0;
+  try {
+    for (const f of fs.readdirSync(runDir(id))) {
+      try {
+        const st = fs.statSync(path.join(runDir(id), f));
+        if (st.isFile() && st.mtimeMs > latest) latest = st.mtimeMs;
+      } catch {}
+    }
+  } catch {}
+  return latest;
+}
+function pidAlive(pid) {
+  if (!Number.isInteger(pid) || pid <= 0) return false;
+  try { process.kill(pid, 0); return true; } catch (err) { return err.code === 'EPERM'; }
+}
+function runLiveness(id, state) {
+  if (!state || state.status !== 'running') return { interrupted: false };
+  const age = Date.now() - lastActivity(id);
+  const silentMinutes = Math.round(age / 60000);
+  // Primary signal: the runner journal records its pid. A running journal whose process is
+  // gone means the run died mid-step — no timeout needed, it cannot write ever again.
+  const journal = readJson(id, 'runner.json', null);
+  if (journal?.status === 'running' && Number.isInteger(journal?.pid)) {
+    if (!pidAlive(journal.pid)) return { interrupted: true, silentMinutes, via: 'dead-runner-pid' };
+    return { interrupted: false }; // a live runner owns this run; silence is just a long generation
+  }
+  // Fallback for journal-less or terminal-journal runs: long total silence.
+  return { interrupted: age > STALE_MS, silentMinutes };
+}
+
 function listRuns() {
   let ids = [];
   try { ids = fs.readdirSync(runsDir()).filter((d) => fs.existsSync(path.join(runsDir(), d, 'state.json'))); } catch {}
   return ids.sort().reverse().map((id) => {
     const full = readJson(id, 'result.json');
     const results = full?.results?.map((r) => ({ id: r.id, file: r.file, thumbnail: r.thumbnail, durationSeconds: r.durationSeconds, validation: r.validation ? { score: r.validation.score, passed: r.validation.passed } : null })) || [];
-    return { runId: id, state: readJson(id, 'state.json'), brief: readJson(id, 'brief.json'), result: full ? { selectedId: full.selectedId, results } : null, stopped: isStopped(id), spend: { ...spendState(id), capUsd: maxRunCost() } };
+    const state = readJson(id, 'state.json');
+    const cfg = readJson(id, 'config.json', {}) || {};
+    const status = state?.status;
+    const live = runLiveness(id, state);
+    return {
+      runId: id, state, brief: readJson(id, 'brief.json'), result: full ? { selectedId: full.selectedId, results } : null,
+      stopped: isStopped(id), spend: { ...spendState(id), capUsd: maxRunCost() },
+      interrupted: live.interrupted, silentMinutes: live.silentMinutes ?? null,
+      resumable: live.interrupted || status === 'failed' || status === 'cancelled',
+      archived: fs.existsSync(path.join(runDir(id), 'archive.json')),
+      config: { mock: cfg.mock === true, effort: cfg.effort ?? null },
+    };
   });
 }
 
@@ -189,10 +237,64 @@ async function handle(req, res) {
       if (!fs.existsSync(runDir(m[1]))) return send(res, 404, { error: 'No such run' });
       return send(res, 200, markStopped(m[1], { source: 'web' }));
     }
+    m = p.match(/^\/api\/runs\/([^/]+)\/archive$/);
+    if (m && req.method === 'POST') {
+      assertLocalWrite(req);
+      if (!RUN_ID.test(m[1])) return send(res, 400, { error: 'Bad run id' });
+      if (!fs.existsSync(runDir(m[1]))) return send(res, 404, { error: 'No such run' });
+      const body = await readBody(req);
+      const marker = path.join(runDir(m[1]), 'archive.json');
+      if (body.archived === false) {
+        try { fs.unlinkSync(marker); } catch {}
+        return send(res, 200, { runId: m[1], archived: false });
+      }
+      writeJson(m[1], 'archive.json', { at: new Date().toISOString(), note: 'hidden from the gallery workshop; delete runs/<id>/archive.json or POST {archived:false} to restore' });
+      return send(res, 200, { runId: m[1], archived: true });
+    }
+    m = p.match(/^\/api\/runs\/([^/]+)\/resume$/);
+    if (m && req.method === 'POST') {
+      assertLocalWrite(req);
+      if (!RUN_ID.test(m[1])) return send(res, 400, { error: 'Bad run id' });
+      if (!fs.existsSync(path.join(runDir(m[1]), 'state.json'))) return send(res, 404, { error: 'No such run' });
+      const body = await readBody(req);
+      const state = readJson(m[1], 'state.json');
+      const live = runLiveness(m[1], state);
+      const status = state?.status;
+      const resumable = live.interrupted || status === 'failed' || status === 'cancelled';
+      if (!resumable) return send(res, 409, { error: `run is ${status || 'unknown'} and still writing — resume is only for interrupted, failed or cancelled runs` });
+      // The UI's two-click confirm is the spend consent: it arrives as confirm:true only after the
+      // user has seen the remaining cap headroom and clicked a second time.
+      if (body.confirm !== true) return send(res, 400, { error: 'resume requires confirm:true — the UI sends it only after explicit confirmation' });
+      if (!fs.existsSync(path.join(runDir(m[1]), 'brief.json'))) return send(res, 409, { error: 'run has no brief.json — nothing coherent to resume' });
+      // A cancelled run is stopped by the STOP file, which the pipeline never removes itself.
+      // A confirmed human resume is the explicit override of that human decision.
+      const wasStopped = isStopped(m[1]);
+      if (wasStopped) try { fs.unlinkSync(stopFile(m[1])); } catch {}
+      const cfg = readJson(m[1], 'config.json', {}) || {};
+      const bin = path.join(WEB, '..', 'bin', 'recliner.mjs');
+      const env = { ...process.env, RECLINER_MOCK: cfg.mock === true ? '1' : '0' };
+      const child = spawn(process.execPath, [bin, 'run', '--run-id', m[1], '--authorize-spend'], { detached: true, stdio: 'ignore', env });
+      child.unref();
+      appendTraceLocked(m[1], {
+        name: 'run:resumed', stage: null,
+        inputs: { source: 'web', confirmed: true, pid: child.pid },
+        outputs: { wasStopped, mock: cfg.mock === true, priorStatus: status, silentMinutes: live.silentMinutes ?? null },
+      });
+      return send(res, 200, { runId: m[1], resumed: true, pid: child.pid, mock: cfg.mock === true, wasStopped });
+    }
     m = p.match(/^\/api\/runs\/([^/]+)$/);
     if (m && req.method === 'GET') {
       if (!RUN_ID.test(m[1])) return send(res, 400, { error: 'Bad run id' });
-      return send(res, 200, { runId: m[1], stopped: isStopped(m[1]), spend: { ...spendState(m[1]), capUsd: maxRunCost() } });
+      const state = readJson(m[1], 'state.json');
+      const cfg = readJson(m[1], 'config.json', {}) || {};
+      const live = runLiveness(m[1], state);
+      const status = state?.status;
+      return send(res, 200, {
+        runId: m[1], stopped: isStopped(m[1]), spend: { ...spendState(m[1]), capUsd: maxRunCost() },
+        interrupted: live.interrupted, silentMinutes: live.silentMinutes ?? null,
+        resumable: live.interrupted || status === 'failed' || status === 'cancelled',
+        config: { mock: cfg.mock === true, effort: cfg.effort ?? null },
+      });
     }
     m = p.match(/^\/runs\/([^/]+)\/(.+)$/);
     if (m && (req.method === 'GET' || req.method === 'HEAD')) {

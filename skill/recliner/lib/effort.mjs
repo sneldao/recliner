@@ -73,6 +73,9 @@ export function submitBrief(runId, { brief = {}, config = {} } = {}, source = 'p
     note: authorized ? null : 'no affirmative paid-generation budget authorization was recorded',
   });
   // config first, brief last: brief.json existing is the signal wait-brief watches for.
+  // mock mode is run identity recorded at first start (run.mjs); the effort resolution must not erase it.
+  const priorCfg = readJson(runId, 'config.json', null);
+  if (priorCfg?.mock === true) cfg.mock = true;
   writeJson(runId, 'config.json', cfg);
   writeJson(runId, 'brief.json', clean);
   const traces = readJson(runId, 'traces.json', { steps: [] });

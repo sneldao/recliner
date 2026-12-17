@@ -103,7 +103,99 @@ export function video(src, { ar = '9:16', poster = '', controls = true, autoplay
 const STATUS_TAG = { pending: '', running: 'run', retrying: 'retry', done: 'ok', failed: 'bad', skipped: '', awaiting_brief: 'info', cancelled: 'bad' };
 export const statusTag = (s) => `<span class="tag ${STATUS_TAG[s] ?? ''}">${esc(String(s || 'unknown').replace('_', ' '))}</span>`;
 
-// Header: "36 Labs x fal", product name, page nav (run-scoped).
+// The recliner, drawn once. Side view, line-art: pedestal, seat, a backrest that
+// tips backward and a footrest that swings up as --recline goes 0 → 1. The chair is
+// the brand: you settle into it, the agent does the work.
+export function chairSvg(cls = '', size = 44) {
+  return `<svg class="${cls}" width="${size}" height="${size * 0.79}" viewBox="0 0 56 44" fill="none" aria-hidden="true">
+    <line x1="5" y1="40" x2="51" y2="40" stroke="currentColor" stroke-width="2" stroke-linecap="round" opacity="0.4"/>
+    <path d="M22 40 L24.5 33.5 L31.5 33.5 L34 40" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+    <g style="transform: rotate(calc(var(--recline, 0.35) * -30deg)); transform-origin: 16px 30px">
+      <line x1="16" y1="30" x2="10.5" y2="11.5" stroke="currentColor" stroke-width="5" stroke-linecap="round"/>
+    </g>
+    <line x1="14.5" y1="30" x2="36" y2="30" stroke="currentColor" stroke-width="5" stroke-linecap="round"/>
+    <line x1="24" y1="23.5" x2="34.5" y2="23.5" stroke="currentColor" stroke-width="4" stroke-linecap="round" opacity="0.85"/>
+    <g style="transform: rotate(calc(var(--recline, 0.35) * -56deg)); transform-origin: 36px 30px">
+      <line x1="36" y1="30" x2="43.5" y2="37" stroke="currentColor" stroke-width="5" stroke-linecap="round"/>
+    </g>
+  </svg>`;
+}
+
+// Resume, in two clicks. The first arms the control and shows the cost truth;
+// the second is the explicit consent the server requires before it spawns the runner.
+// Artifact checks in the pipeline mean a resume only pays for work that never finished.
+export function resumeControl(run, { onResumed } = {}) {
+  const btn = document.createElement('button');
+  btn.type = 'button';
+  btn.className = 'resume-btn';
+  const headroom = Math.max(0, (run.spend?.capUsd ?? 0) - (run.spend?.estimatedUsd ?? 0) - (run.spend?.reservedUsd ?? 0));
+  const costLine = run.config?.mock
+    ? 'mock run — no cost'
+    : headroom > 0 ? `up to $${headroom.toFixed(2)} more under its cap` : 'no spend headroom left — it will finish what is free';
+  btn.textContent = 'Resume';
+  let armed = false;
+  let disarmTimer = 0;
+  btn.onclick = async (e) => {
+    e.preventDefault();
+    e.stopPropagation();
+    if (btn.disabled) return;
+    if (!armed) {
+      armed = true;
+      btn.classList.add('armed');
+      btn.textContent = `Resume for real? ${costLine}`;
+      clearTimeout(disarmTimer);
+      disarmTimer = setTimeout(() => { armed = false; btn.classList.remove('armed'); btn.textContent = 'Resume'; }, 5000);
+      return;
+    }
+    clearTimeout(disarmTimer);
+    btn.disabled = true;
+    btn.classList.remove('armed');
+    btn.textContent = 'Resuming…';
+    try {
+      await api(`/api/runs/${encodeURIComponent(run.runId)}/resume`, { confirm: true });
+      btn.textContent = 'Resumed';
+      onResumed ? onResumed() : setTimeout(() => { location.href = `/?run=${encodeURIComponent(run.runId)}`; }, 600);
+    } catch (err) {
+      btn.disabled = false;
+      armed = false;
+      btn.textContent = err.message || 'Resume failed';
+      setTimeout(() => { btn.textContent = 'Resume'; }, 3000);
+    }
+  };
+  return btn;
+}
+
+// The brand moment: the brief is in, the lights lower, the chair leans back.
+// A short warm interstitial while the live view spins up underneath.
+export function settleIn() {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const el = document.createElement('div');
+  el.className = 'settle-overlay';
+  el.innerHTML = `<div class="settle-inner">${chairSvg('settle-chair', 120)}<div class="settle-word">Settling in<span class="settle-dots"><i>·</i><i>·</i><i>·</i></span></div><div class="settle-sub">the machine has it from here</div></div>`;
+  document.body.appendChild(el);
+  const settleChair = el.querySelector('.settle-chair');
+  // The real chair leans back as the lights lower — the SVG carries the moment when WebGL cannot.
+  import('/chair3d.js').then(({ createChairScene }) => {
+    if (!el.isConnected) return;
+    const canvas = document.createElement('canvas');
+    canvas.className = 'settle-3d';
+    const scene = createChairScene(canvas, { recline: 0.04, angle: -0.7, distance: 2.4 });
+    if (!scene) return;
+    settleChair.replaceWith(canvas);
+    setTimeout(() => scene.setRecline(0.66), 400);
+  }).catch(() => {});
+  settleChair.style.setProperty('--recline', '0.05');
+  requestAnimationFrame(() => {
+    el.classList.add('on');
+    requestAnimationFrame(() => settleChair.style?.setProperty('--recline', '0.6'));
+  });
+  setTimeout(() => {
+    el.classList.add('off');
+    setTimeout(() => el.remove(), 700);
+  }, 1900);
+}
+
+// Header: the chair and the word, page nav (run-scoped).
 export function header(active) {
   const q = runId ? `?run=${encodeURIComponent(runId)}` : '';
   const off = runId ? '' : 'off';
@@ -111,9 +203,9 @@ export function header(active) {
   el.className = 'top';
   el.innerHTML = `<div class="top-in">
     <a class="brand" href="/${q}" title="Recliner">
-      <span class="wm">36 Labs</span><span class="x">×</span>
-      <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="5.2" fill="none" stroke="currentColor" stroke-width="2.4"/></svg><span class="wm" style="margin-left:-4px">fal</span>
-      <span class="prod">No Slop Allowed</span><span class="prod2">· Recliner</span>
+      ${chairSvg('chair', 26)}
+      <span class="wm">Recliner</span>
+      <span class="prod">autonomous video production</span>
     </a>
     <nav class="nav">
       <a href="/" class="${active === 'runs' ? 'on' : ''}">Gallery</a>
@@ -172,7 +264,8 @@ export function flow(container) {
           <div class="pc-title">Preparing…</div>
           <div class="pc-note">Waiting for the run state.</div>
         </div>
-        <div class="pc-meta"><span class="status"></span><span class="total"></span><span class="cost" title="Estimated paid-generation spend so far, per-call conservative estimates, and the run cost cap enforced in code"></span><button type="button" class="killswitch" hidden>Stop run</button></div>
+        ${chairSvg('pc-chair', 58)}
+        <div class="pc-meta"><span class="status"></span><span class="total"></span><span class="cost" title="Estimated paid-generation spend so far, per-call conservative estimates, and the run cost cap enforced in code"></span><span class="pc-resume"></span><button type="button" class="killswitch" hidden>Stop run</button></div>
       </div>
       <div class="pc-bar"><i></i></div>
       <div class="phases"></div>
@@ -181,6 +274,18 @@ export function flow(container) {
   </div>`;
   const $f = (s) => container.querySelector(s);
   let last = null;
+  // The real chair, when WebGL is there for it: it reclines as the run progresses.
+  let chair3dScene = null;
+  import('/chair3d.js').then(({ createChairScene }) => {
+    const svg = $f('.pc-chair');
+    if (!svg || !container.isConnected) return;
+    const canvas = document.createElement('canvas');
+    canvas.className = 'pc-chair-3d';
+    const scene = createChairScene(canvas, { recline: 0.05, angle: -0.7, distance: 2.55 });
+    if (!scene) return;
+    svg.replaceWith(canvas);
+    chair3dScene = scene;
+  }).catch(() => {});
 
   const phaseFor = (state, phase) => {
     const stages = phase.stages.map((id) => state.stages.find((s) => s.id === id)).filter(Boolean);
@@ -191,6 +296,7 @@ export function flow(container) {
     return 'pending';
   };
 
+  let meta = null;
   const draw = () => {
     const state = last;
     if (!state) {
@@ -198,6 +304,7 @@ export function flow(container) {
       $f('.pc-note').textContent = 'Waiting for state.json…';
       return;
     }
+    const interrupted = !!meta?.interrupted;
     const stages = state.stages || [];
     const cur = stages.find((s) => s.id === state.currentStage) || stages.find((s) => ['running', 'retrying', 'failed'].includes(s.status));
     const active = stages.some((s) => ['running', 'retrying'].includes(s.status));
@@ -208,13 +315,15 @@ export function flow(container) {
     const complete = outputDone || (state.status === 'done' && !active);
     const awaiting = state.status === 'awaiting_brief';
     const cancelled = state.status === 'cancelled';
-    const title = cancelled ? 'Run stopped' : complete ? 'Your video is ready' : failed ? 'The run needs attention' : awaiting ? 'Ready when you are' : active ? 'Creating your video' : 'Finishing the last stages';
+    const title = interrupted ? 'Run interrupted' : cancelled ? 'Run stopped' : complete ? 'Your video is ready' : failed ? 'The run needs attention' : awaiting ? 'Ready when you are' : active ? 'Creating your video' : 'Finishing the last stages';
     const doneCount = stages.filter(terminalStage).length;
     const progress = complete ? 100 : stages.length ? Math.min(96, Math.round(((doneCount + (active ? 0.45 : 0)) / stages.length) * 100)) : 0;
     const end = state.status === 'running' || awaiting ? null : state.updatedAt;
 
     $f('.pc-title').textContent = title;
-    $f('.pc-note').textContent = cancelled
+    $f('.pc-note').textContent = interrupted
+      ? `The runner process stopped writing ${meta?.silentMinutes != null ? (meta.silentMinutes >= 120 ? `${Math.round(meta.silentMinutes / 60 / 24)} days` : meta.silentMinutes >= 90 ? `${Math.round(meta.silentMinutes / 60)} hours` : `${meta.silentMinutes} minutes`) : 'a while'} ago — nothing is happening. Resume picks up where it left off; finished scenes are not paid for twice.`
+      : cancelled
       ? 'The kill switch was engaged: queued generation jobs were cancelled and pending work was skipped. The trace records the stop.'
       : failed
       ? `${HUMAN_STAGE[cur?.id] || cur?.label || 'A stage'} hit a problem. Open pipeline detail for the exact failure.`
@@ -225,9 +334,22 @@ export function flow(container) {
           : cur
             ? `${HUMAN_STAGE[cur.id] || cur.label}${cur.note ? ` — ${cur.note}` : ''}`
             : 'Coordinating the next stage.';
-    $f('.status').innerHTML = cancelled ? statusTag('cancelled') : statusTag(complete ? 'done' : failed ? 'failed' : active ? 'running' : state.status);
+    $f('.status').innerHTML = interrupted ? statusTag('interrupted') : cancelled ? statusTag('cancelled') : statusTag(complete ? 'done' : failed ? 'failed' : active ? 'running' : state.status);
+    const resumeSlot = $f('.pc-resume');
+    if (resumeSlot) {
+      const offer = meta?.resumable && (interrupted || failed || cancelled) && !complete;
+      resumeSlot.replaceChildren(offer ? resumeControl({ runId: state.runId || runId, spend: meta.spend, config: meta.config }, { onResumed: () => { meta.resumable = false; } }) : '');
+    }
     $f('.total').textContent = `${progress}% · ${fmtMs(elapsed(state.createdAt, end)) || '0s'}`;
     $f('.pc-bar i').style.width = `${progress}%`;
+    // The chair reclines with progress: upright while the machine works, fully back when the cut is delivered.
+    const chair = $f('.pc-chair');
+    const t = cancelled || failed ? 0.15 : progress / 100;
+    if (chair) {
+      chair.style.setProperty('--recline', t.toFixed(3));
+      chair.closest('.progress-card')?.style.setProperty('--recline', t.toFixed(3));
+    }
+    if (chair3dScene) chair3dScene.setRecline(t);
     $f('.phases').innerHTML = FLOW_PHASES.map((p) => `<span class="phase ${phaseFor(state, p)}"><i></i>${esc(p.label)}</span>`).join('');
 
     $f('.flow').innerHTML = stages.map((s, i) => {
@@ -285,7 +407,7 @@ export function flow(container) {
       }
     });
   }
-  return { render(state) { last = state; draw(); } };
+  return { render(state, runMeta) { last = state; if (runMeta !== undefined) meta = runMeta; draw(); } };
 }
 
 export function needRun() {

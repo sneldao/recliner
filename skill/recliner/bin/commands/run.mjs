@@ -31,7 +31,6 @@ function ensureTerminalTrace(runId, err) {
 
 export default async function ([briefArg], flags) {
   if (truthy(flags.mock)) process.env.RECLINER_MOCK = '1';
-  const mock = truthy(flags.mock) || process.env.RECLINER_MOCK === '1';
   const offline = truthy(flags.offline);
 
   let runId = flags['run-id'] || null;
@@ -41,6 +40,18 @@ export default async function ([briefArg], flags) {
     if (!briefArg) throw new Error('usage: run <brief.md> [--mock] [--offline] [--run-id id] ...');
     runId = newRunId(flags.slug || path.basename(String(briefArg)).replace(/\.md$/, '') || 'run');
     createRun(runId, { briefFile: briefArg });
+  }
+  // Mock mode is part of the run's identity: a fixtured run must never resume into real paid
+  // generation (or the reverse). The first start records it; a resume with no explicit flag
+  // inherits what the run already is.
+  const cfgPath = path.join(runDir(runId), 'config.json');
+  let cfg = {};
+  try { cfg = JSON.parse(fs.readFileSync(cfgPath, 'utf8')); } catch {}
+  let mock = truthy(flags.mock) || process.env.RECLINER_MOCK === '1';
+  if (!mock && cfg.mock === true) { mock = true; process.env.RECLINER_MOCK = '1'; }
+  if (mock && cfg.mock !== true) {
+    cfg.mock = true;
+    try { fs.writeFileSync(cfgPath, JSON.stringify(cfg, null, 2) + '\n'); } catch {}
   }
   const briefFile = briefArg && fs.existsSync(path.resolve(String(briefArg))) ? path.resolve(String(briefArg)) : null;
   const attachments = [flags.attach].flat().filter((x) => typeof x === 'string');

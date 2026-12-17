@@ -1,0 +1,18 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+body { margin: 0; background: radial-gradient(120% 100% at 50% 0%, #2a1708 0%, #180f08 70%); min-height: 100vh; display: grid; grid-template-columns: 1fr 1fr; gap: 0; }
+figure { margin: 0; position: relative; }
+canvas { width: 100%; height: 420px; display: block; }
+figcaption { color: #a88f6b; font: 13px monospace; text-align: center; padding: 4px; }
+</style></head><body>
+<figure><canvas id="c0"></canvas><figcaption>upright 0.05 · cognac</figcaption></figure>
+<figure><canvas id="c1"></canvas><figcaption>mid 0.45 · cognac</figcaption></figure>
+<figure><canvas id="c2"></canvas><figcaption>full 1.0 · cognac</figcaption></figure>
+<figure><canvas id="c3"></canvas><figcaption>mid 0.45 · bouclé</figcaption></figure>
+<script type="module">
+import { createChairScene } from '/chair3d.js';
+for (const [id, r, u] of [['c0', 0.05, 'cognac'], ['c1', 0.45, 'cognac'], ['c2', 1.0, 'cognac'], ['c3', 0.45, 'boucle']]) {
+  const el = document.getElementById(id);
+  const s = createChairScene(el, { recline: r, upholstery: u });
+  if (!s) document.getElementById(id).parentElement.innerHTML = 'no webgl';
+}
+</script></body></html>

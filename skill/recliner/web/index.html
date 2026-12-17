@@ -3,18 +3,20 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Recliner · 36 Labs x fal</title>
+<title>Recliner</title>
 <link rel="stylesheet" href="/style.css">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 22'%3E%3Crect width='22' height='22' rx='2' fill='%230a0a0a'/%3E%3Cpath d='M5 15.5 L11 5.5 L17 15.5' stroke='%23adff00' stroke-width='2' fill='none'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 44'%3E%3Crect width='44' height='44' rx='11' fill='%23180f08'/%3E%3Cg stroke='%23cf8c46' stroke-width='3.8' stroke-linecap='round' fill='none'%3E%3Cpath d='M13 30 L10 15'/%3E%3Cpath d='M13 30 L30 30'/%3E%3Cpath d='M30 30 L37 23'/%3E%3C/g%3E%3C/svg%3E">
 </head>
 <body>
 <main>
   <div id="flow"></div>
   <div id="view"></div>
 </main>
-<footer>Recliner · local only · runs/<span id="fr"></span></footer>
+<footer>Recliner · everything stays on this machine · runs/<span id="fr"></span></footer>
 <script type="module">
-import { runId, esc, $, api, getJson, getRun, poll, changed, flow, header, fileUrl, video, statusTag, fmtNum, arClass, scoreBar, mediaStage, withKeyframeValidations, metrics, socialMetrics, refImages, isBrand, refBadge, verdictHead } from '/app.js';
+import { runId, esc, $, api, getJson, getRun, poll, changed, flow, header, fileUrl, video, statusTag, fmtNum, arClass, scoreBar, mediaStage, withKeyframeValidations, metrics, socialMetrics, refImages, isBrand, refBadge, verdictHead, chairSvg, settleIn } from '/app.js';
+import { createChairScene, swatchRow, savedUpholstery } from '/chair3d.js';
+import { resumeControl } from '/app.js';
 
 header(runId ? 'brief' : 'runs');
 $('#fr').textContent = runId || '';
@@ -43,16 +45,27 @@ const PLATFORMS = ['TikTok', 'Instagram Reels', 'YouTube Shorts', 'YouTube', 'Li
 if (!runId) {
   $('#flow').remove();
   const view = $('#view');
-  view.innerHTML = `<div class="head slim gallery-head"><div><span class="eyebrow">Recliner</span><h1>Make a promo video</h1>
-    <p>Describe the outcome once. Recliner studies proven references, writes the creative direction, generates the scenes, checks quality, and delivers a finished cut.</p>
-    <div class="links"><button class="btn big" id="new">Create video <span class="arrow">→</span></button></div></div></div>
-    <div class="gallery-title"><h2>Your videos</h2><span class="small muted">Newest first</span></div>
-    <div class="run-gallery" id="list"><div class="empty">Loading…</div></div>`;
+  view.innerHTML = `<div class="head slim gallery-head">${chairSvg('hero-chair', 300)}<canvas class="hero-3d" aria-hidden="true"></canvas><div class="hero-copy"><span class="eyebrow">Recliner</span><h1>Sink in. <em>Brief once.</em></h1>
+    <p>Describe the outcome, then settle back. Recliner studies what performs, writes the creative direction, generates every scene, checks the quality, and hands you a finished cut.</p>
+    <div class="links"><button class="btn big" id="new">Sink in <span class="arrow">→</span></button></div></div></div>
+    <div class="gallery-title"><h2>Your films</h2><span class="small muted">Newest first</span></div>
+    <div class="run-gallery" id="list"><div class="empty">Loading…</div></div>
+    <div id="workshop"></div>`;
   $('#new').onclick = async () => { const { runId } = await api('/api/runs', {}); location.href = `/?run=${encodeURIComponent(runId)}`; };
+  // The chair itself, in its studio: lounging, because on this page the work is already done for you.
+  const heroCanvas = view.querySelector('.hero-3d');
+  const heroScene = heroCanvas && createChairScene(heroCanvas, { recline: 0.62, angle: -0.72, distance: 2.45 });
+  if (heroScene) {
+    view.querySelector('.hero-chair')?.remove(); // the flat watermark yields to the real thing
+    const sw = swatchRow(savedUpholstery(), (key) => heroScene.setUpholstery(key));
+    sw.classList.add('hero-swatches');
+    view.querySelector('.gallery-head').appendChild(sw);
+  }
   const { runs } = await api('/api/runs');
   const STAGE_HUMAN = { references: 'Studying references', goals: 'Writing directions', scoring: 'Choosing direction', clips: 'Generating scenes', clip_validation: 'Reviewing scenes', composition: 'Assembling edit', final_validation: 'Checking quality', output: 'Preparing delivery' };
   const humanStatus = (r) => {
     const st = r.state?.status || 'unknown';
+    if (r.interrupted) return 'Interrupted';
     if (st === 'done' && r.result?.results?.length) return 'Ready to watch';
     if (st === 'done') return 'Finished';
     if (st === 'running') return STAGE_HUMAN[r.state?.currentStage] || 'Creating';
@@ -67,19 +80,61 @@ if (!runId) {
     return Math.round((stages.filter((s) => ['done', 'skipped'].includes(s.status)).length / stages.length) * 100);
   };
   const bestOf = (r) => r.result?.results?.find((x) => x.id === r.result.selectedId) || [...(r.result?.results || [])].sort((a, z) => (z.validation?.score ?? -1) - (a.validation?.score ?? -1))[0];
-  $('#list').innerHTML = runs.length ? runs.map((r) => {
+  // The shelf is a showroom: a run earns its tile only when there is a real video to watch.
+  // Everything else — still cooking, needs attention, abandoned drafts — waits in the workshop.
+  const hasVideo = (r) => { const b = bestOf(r); return !!(b?.thumbnail || b?.file); };
+  const visible = runs.filter((r) => !r.archived);
+  const films = visible.filter(hasVideo);
+  const workshop = visible.filter((r) => !hasVideo(r));
+  $('#list').innerHTML = films.length ? films.map((r) => {
     const best = bestOf(r);
     const title = r.brief?.promote || r.brief?.objective?.slice(0, 80) || 'Untitled brief';
     const score = best?.validation?.score;
     const stateCls = r.state?.status === 'done' ? 'ok' : r.state?.status === 'failed' ? 'bad' : r.state?.status === 'running' ? 'run' : 'info';
     return `<a class="run-card" href="/?run=${encodeURIComponent(r.runId)}">
-      <div class="run-thumb">${best?.thumbnail ? `<img src="${fileUrl(best.thumbnail, r.runId)}" alt="" loading="lazy">` : best?.file ? `<video src="${fileUrl(best.file, r.runId)}#t=0.5" preload="metadata" muted playsinline></video>` : `<div class="run-empty"><span>${esc((title || 'R')[0] || 'R')}</span></div>`}
+      <div class="run-thumb">${best?.thumbnail ? `<img src="${fileUrl(best.thumbnail, r.runId)}" alt="" loading="lazy">` : `<video src="${fileUrl(best.file, r.runId)}#t=0.5" preload="metadata" muted playsinline></video>`}
         <span class="tag ${stateCls}">${esc(humanStatus(r))}</span></div>
       <div class="run-body"><h3>${esc(title)}</h3>
         <p>${esc(r.brief?.objective || 'No objective yet')}</p>
         <div class="run-meta"><span>${best?.durationSeconds ? `${esc(best.durationSeconds)}s` : esc(r.brief?.platform || 'draft')}</span>${score != null ? `<span>${esc(score)}/100 quality</span>` : r.state?.status === 'running' ? `<span>${progressOf(r)}% complete</span>` : ''}<span>${esc(r.runId.slice(0, 15))}</span></div>
       </div></a>`;
-  }).join('') : '<div class="empty">No videos yet. Create your first one above, or run <code>recliner new-run --sample</code>.</div>';
+  }).join('') : `<div class="empty">${workshop.length ? 'Nothing finished yet — your first film is still in the workshop below.' : 'The chair is empty. Make your first film above, or run <code>recliner new-run --sample</code>.'}</div>`;
+  $('#workshop').innerHTML = workshop.length ? `<div class="workshop-title"><h3>In the workshop</h3><span class="small muted">${workshop.length} run${workshop.length === 1 ? '' : 's'} off the shelf</span></div>
+    <div class="workshop-list">${workshop.map((r) => {
+      const title = r.brief?.promote || r.brief?.objective?.slice(0, 80) || 'Untitled brief';
+      const stateCls = r.state?.status === 'done' ? 'ok' : r.state?.status === 'failed' ? 'bad' : r.state?.status === 'running' ? 'run' : 'info';
+      return `<a class="workshop-row" href="/?run=${encodeURIComponent(r.runId)}" data-run="${esc(r.runId)}">
+        <span class="tag ${stateCls}">${esc(humanStatus(r))}</span>
+        <span class="wr-title">${esc(title)}</span>
+        <span class="wr-meta">${r.state?.status === 'running' && !r.interrupted ? `${progressOf(r)}% · ` : ''}${esc(r.runId.slice(0, 15))}</span>
+        <span class="wr-actions" data-actions="${esc(r.runId)}"></span>
+        <span class="wr-arrow">→</span></a>`;
+    }).join('')}</div>` : '';
+  // Row actions are real controls, not links: resume needs two clicks of explicit consent; archive just tidies.
+  for (const row of view.querySelectorAll('.workshop-row')) {
+    const id = row.dataset.run;
+    const run = workshop.find((r) => r.runId === id);
+    const slot = row.querySelector('.wr-actions');
+    if (!run || !slot) continue;
+    if (run.resumable) slot.appendChild(resumeControl(run, {}));
+    const arch = document.createElement('button');
+    arch.type = 'button';
+    arch.className = 'archive-btn';
+    arch.title = 'Archive — hide from the workshop (nothing is deleted)';
+    arch.textContent = 'Archive';
+    arch.onclick = async (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      arch.disabled = true;
+      try {
+        await api(`/api/runs/${encodeURIComponent(id)}/archive`, { archived: true });
+        row.style.transition = 'opacity 0.3s ease';
+        row.style.opacity = '0';
+        setTimeout(() => row.remove(), 320);
+      } catch { arch.disabled = false; arch.textContent = 'Retry'; }
+    };
+    slot.appendChild(arch);
+  }
 } else {
   start();
 }
@@ -95,8 +150,8 @@ async function start() {
   // One loop: diagram every second from the start, live detail once a brief exists.
   // If the brief lands from elsewhere (headless, another tab), the form gives way to the live view.
   poll(async () => {
-    const state = await getJson('state.json');
-    if (state) diagram.render(state);
+    const [state, meta] = await Promise.all([getJson('state.json'), api(`/api/runs/${encodeURIComponent(runId)}`).catch(() => null)]);
+    if (state) diagram.render(state, meta);
     if (!briefDone && state?.stages?.[0]?.status === 'done') briefDone = true;
     if (briefDone) { $('#flow').hidden = false; await live(view, state); }
   }, 1000);
@@ -123,8 +178,8 @@ async function briefForm(view, prefill, onStarted, isDone) {
   };
 
   view.innerHTML = `
-  <div class="head slim create-head"><div><span class="eyebrow">Create</span><h1>Describe the video you want to make</h1>
-    <p>Start simple. Recliner will infer the structure, style, references, and technical settings. You only need to fine-tune if you want to.</p></div></div>
+  <div class="head slim create-head"><div><span class="eyebrow">Create</span><h1>One brief, then you're <em>off duty.</em></h1>
+    <p>Say it in plain words. Recliner infers the structure, style, references, and technical settings — you only fine-tune if you feel like it.</p></div></div>
   <form class="form" id="f" autocomplete="off">
     <div class="card">
       <div class="field"><label for="promote">What are you promoting?</label><input id="promote" type="text" placeholder="Product, brand, event or idea"></div>
@@ -226,6 +281,7 @@ async function briefForm(view, prefill, onStarted, isDone) {
       try {
         await api(`/api/runs/${encodeURIComponent(runId)}/brief`, { brief, config, keys: keysBody });
         $('#k-fal').value = ''; $('#k-jev').value = '';
+        settleIn();
         onStarted();
         resolve();
       } catch (e) {
@@ -249,7 +305,7 @@ async function falStatus(fresh) {
     if (r.balance != null) label += ` · $${r.balance.toFixed(2)}`;
     // At or below the floor (RECLINER_MIN_BALANCE, enforced in lib/fal.mjs) every paid fal call is refused.
     if (r.low) { r.status = 'low'; r.reason = `${r.reason || `Balance is at or below the $${r.floor} floor`}: generation will be refused. Top up at fal.ai or lower RECLINER_MIN_BALANCE`; }
-    el.innerHTML = `<span class="tag ${cls}" title="${esc(r.reason || '')}">${esc(label)}</span>${r.status === 'accepted' || r.status === 'present' ? '' : `<span class="small" style="color:#ff6b85">${esc(r.reason || '')}${r.status === 'missing' ? ' · add it under Advanced' : ''}</span>`}`;
+    el.innerHTML = `<span class="tag ${cls}" title="${esc(r.reason || '')}">${esc(label)}</span>${r.status === 'accepted' || r.status === 'present' ? '' : `<span class="small" style="color:#f0856a">${esc(r.reason || '')}${r.status === 'missing' ? ' · add it under Advanced' : ''}</span>`}`;
   } catch (e) {
     el.innerHTML = `<span class="tag">fal · status unknown</span>`;
   }

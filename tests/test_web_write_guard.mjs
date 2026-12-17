@@ -41,6 +41,17 @@ try {
   assert.strictEqual(local.status, 201, 'the UI\'s local-write header must still work');
   const created = await local.json();
   assert.ok(created.runId);
+
+  // Archive and resume are mutating endpoints too: the same CSRF guard must cover them.
+  for (const action of ['archive', 'resume']) {
+    const bare = await fetch(`${base}/api/runs/${created.runId}/${action}`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: '{}' });
+    assert.strictEqual(bare.status, 403, `${action} without the local-write header must be refused`);
+  }
+  const arch = await fetch(`${base}/api/runs/${created.runId}/archive`, { method: 'POST', headers: { 'Content-Type': 'application/json', 'x-recliner-local-write': '1' }, body: '{}' });
+  assert.strictEqual(arch.status, 200, 'archive with the header must succeed');
+  // Resume must never fire on a bare POST: the server requires the UI's explicit confirm.
+  const unconfirmed = await fetch(`${base}/api/runs/${created.runId}/resume`, { method: 'POST', headers: { 'Content-Type': 'application/json', 'x-recliner-local-write': '1' }, body: '{}' });
+  assert.ok([400, 409].includes(unconfirmed.status), 'resume without confirm:true must not spawn anything');
   console.log('web write guard test ok');
 } finally {
   child.kill('SIGTERM');
