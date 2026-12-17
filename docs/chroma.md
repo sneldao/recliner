@@ -20,13 +20,40 @@ The BTS case nobody else can make: an *autonomous* process with hash-chained, ve
 ## The product: Jejak
 
 Live product, zero IP risk (ours). jejak.base44.app — scan a product, guess what the label
-doesn't tell you, reveal the evidence-backed journey and cost split. The emotional spine for a
-moving/sentimental ad: *a £120 hoodie crossed six countries; under £3 reached the people who
-sewed it*. Never preachy — revelation, not guilt (the product's own constitution).
+doesn't tell you, reveal the evidence-backed journey and cost split, then test the purchase
+decision under your own assumptions. The emotional spine for a moving/sentimental ad: *a £120
+hoodie crossed six countries; under £3 reached the people who sewed it*. Never preachy —
+revelation, not guilt (the product's own constitution).
 
 - Brief: `briefs/10-jejak-chroma.md` — written, format spec: cinematic 16:9, 45–55s
 - Reference assets staged: `briefs/jejak-assets/` (field-journal key art, torn receipt, app screenshot, og-image)
-- Key brand facts: honest first-person voice, confidence levels never verdicts, cost-per-wear as the quiet anti-waste metric, "What is it really worth?"
+- Key brand facts: honest first-person voice, confidence levels never verdicts, cost-per-wear as the quiet anti-waste metric, "How many wears make it worth it?"
+
+### Product-truth canon (updated 2026-12-17 — read before revising the brief)
+
+Jejak's docs were reorganized; ownership is now unambiguous. In the jejak repo `docs/`:
+
+- `progress.md` — **operational truth**: what is live, verified, open, next. Check this first.
+- `burn-the-chat.md` — the featured demo spec (Lucy & Yak curated flow) + evidence gates.
+- `price-desk.md` — `/market` Price Desk technical behaviour spec.
+- `unified-build-plan.md` no longer exists (folded into burn-the-chat.md).
+
+What evolved since the brief was first written (brief updated same day):
+
+1. **The payoff sharpened into a reversible verdict.** The Price Desk is now the hero
+   interaction: delivered cost vs editable cost-per-wear, and changing one assumption
+   (wears, alternative cost, resale) can reverse the verdict. "The point is not that the
+   expensive garment wins — the point is that you can see when it does." The film's second
+   product beat is now this reversal: a hand nudges the wears number, the answer flips.
+2. **The app shows its work.** The interface reasons visibly in first person, step by step,
+   with confidence labels, and missing evidence stays a visible gap. Part of the product world.
+3. **Featured garment decision — the film keeps the generic £120 hoodie.** Jejak's canonical
+   demo is now Lucy & Yak Original Dungarees (£59 + £4.95 UK delivery, 52-wear break-even,
+   Re:Yak £25 voucher-not-cash), but Lucy & Yak is a real third-party brand and Chroma
+   disqualifies third-party IP used without permission. The hoodie is a real scan flow in the
+   product (the Burn the Chat fallback evidence) and carries no IP risk. If the user obtains
+   Lucy & Yak's written permission before the run, reconsider — the dungarees maths
+   (£63.95 delivered, 20-vs-60-wear reversal) is genuinely cinematic.
 
 ## State: ready to run, one blocker
 
@@ -95,6 +122,11 @@ auto-fetches og-image + page photos; `plan.productImages` (run-relative paths, m
 every keyframe via nano-banana/edit. Operator move: after stage 1 completes, copy chosen assets
 from `briefs/jejak-assets/` into `runs/<id>/references/brand-*` and list them in the brand
 reference's `screenshots` before stage 4 starts.
+
+Fresh-capture note (added 2026-12-17): the staged `app-home.png` predates the Price Desk. At run
+time, capture the live `/market` desk — ideally mid cost-per-wear edit — plus the current scan
+flow from jejak.base44.app and stage those instead; the desk UI is now a hero beat in the brief
+(the verdict-reversal gesture), so the conditioning assets should include it.
 
 ## After the run
 
